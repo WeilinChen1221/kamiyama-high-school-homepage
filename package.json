@@ -1,0 +1,19 @@
+{
+  "name": "kanya-festival-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A faithful reconstruction of the school festival homepage in Hyouka episode 12.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "assets": "node scripts/extract-assets.mjs",
+    "test": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
