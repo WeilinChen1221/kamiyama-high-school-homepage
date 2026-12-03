@@ -9,7 +9,7 @@ test('the festival intro ends on one stationary header', async ({ page }) => {
   const settled = await header.screenshot();
   await page.waitForTimeout(1200); // The former countdown loop flashed once a second.
   expect(await header.screenshot()).toEqual(settled);
-  await expect(header.locator('a, button, video[loop]')).toHaveCount(0);
+  await expect(header.locator('button, video[loop]')).toHaveCount(0);
 });
 
 test('the school sign swings only while the mouse is over it', async ({ page }) => {
@@ -42,6 +42,8 @@ test('the school sign leads to the festival homepage', async ({ page }) => {
   await expect(page.getByRole('navigation')).toContainText('通信販売');
   await expect(page.getByRole('heading', { name: '更新履歴' })).toBeVisible();
   await expect(page.locator('footer, form')).toHaveCount(0);
+  await page.getByRole('link', { name: '神高ホームページへ' }).click();
+  await expect(page).toHaveURL(/\/school\.html$/);
 });
 
 test('phone layout and reduced motion display the still artwork', async ({ page }) => {

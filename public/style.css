@@ -12,6 +12,8 @@ body {
   background: #ccd4d8;
 }
 .festival-header { position: relative; }
+.school-return { position: absolute; top: 0; right: 1%; width: 29%; height: 6%; }
+.school-return:focus-visible { outline-offset: -2px; }
 .header-poster { display: block; width: 100%; height: auto; }
 #intro { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sr-only {

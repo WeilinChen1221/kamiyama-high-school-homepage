@@ -23,23 +23,6 @@ function readFrame(name, number) {
   return readFileSync(join(temp, `${name}-${String(number).padStart(3, '0')}.rgb`));
 }
 
-// The emblem touches the film's top edge. Recover the clear sky from the
-// preceding frame and continue the sloping edge behind the emblem up to it.
-function clearReturnLabel(frame, sky, hasIllustration) {
-  for (let y = 0; y < 58; y++) {
-    for (let x = 1114; x < 1574; x++) {
-      const dst = y * stride + x * 3;
-      if (hasIllustration && x < 1260) {
-        const sampleX = x + Math.round((58 - y) * 0.64);
-        const src = 58 * stride + sampleX * 3;
-        frame.copy(frame, dst, src, src + 3);
-      } else {
-        sky.copy(frame, dst, dst, dst + 3);
-      }
-    }
-  }
-}
-
 const encode = ['-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an'];
 mkdirSync(assets, {recursive: true});
 try {
@@ -96,7 +79,6 @@ try {
         clean.copy(frame, row * stride + x * 3, src, src + 70 * 3);
       }
     }
-    if (n >= 75 && n <= 80) clearReturnLabel(frame, sky, n >= 76);
     if (n <= 81) frame.copy(header, offset * stride, 0, (height - offset) * stride);
     else updateLowerArtwork(frame, offset);
     saveFrame();
