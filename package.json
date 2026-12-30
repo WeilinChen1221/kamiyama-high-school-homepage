@@ -1,0 +1,23 @@
+{
+  "name": "kanya-festival-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kamiyama school and festival homepages from Hyouka episodes 12 and 15.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "assets": "node scripts/extract-assets.mjs",
+    "fonts": "uv run scripts/lettering.py",
+    "test": "playwright test",
+    "compare": "node scripts/compare.mjs",
+    "timing": "node scripts/timing.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "pngjs": "^7.0.0"
+  }
+}

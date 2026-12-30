@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1594" height="2646" viewBox="0 0 1594 2646">
+  <!-- Light added to the dark colours of the wide festival shot. -->
+  <linearGradient id="lift" gradientUnits="userSpaceOnUse" x1="0" y1="1120" x2="0" y2="1380">
+    <stop stop-color="#0d0d0d"/>
+    <stop offset="1" stop-color="#0c0c0c"/>
+  </linearGradient>
+  <radialGradient id="sun">
+    <stop stop-color="#101010"/>
+    <stop offset="1" stop-color="#101010" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1594" height="2646" fill="url(#lift)"/>
+  <ellipse cx="1320" cy="1140" rx="675" ry="260" fill="url(#sun)"/>
+</svg>

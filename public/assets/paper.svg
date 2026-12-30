@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Stretch the flat centre, retaining the falloff on all four sides. -->
+  <filter id="paper" x="-32%" y="-32%" width="164%" height="164%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="1.38"/>
+  </filter>
+  <rect x="6" y="6" width="20" height="20" fill="#e7b5ba" fill-opacity="0.46" filter="url(#paper)"/>
+</svg>

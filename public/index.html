@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="ja" data-page="festival">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第54回 カンヤ祭特設ホームページ</title>
+  <link rel="icon" href="/assets/crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/festival.css">
+  <script src="/screen.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="viewport">
+    <div class="screen page" id="top">
+      <div class="arc-window" aria-hidden="true"><div class="lower-arc"></div></div>
+      <div class="lights" aria-hidden="true"></div>
+      <header class="festival-header">
+        <span class="bubble" aria-hidden="true"></span>
+        <span class="reflected-light" aria-hidden="true"></span>
+        <a class="school-return" href="/school.html"><img src="/assets/crest.svg" alt="" width="54" height="54">神高ホームページへ</a>
+        <div class="ink-window"><div>
+          <h1 class="masthead">第54回県立神山高等学校文化祭特設ホームページ</h1>
+        </div></div>
+        <svg class="logo" viewBox="0 0 1594 722" width="1594" height="722" role="img" aria-label="KANYA FESTIVAL 54">
+          <defs>
+            <!-- The thin purple heading has more horizontal spread than
+                 vertical blur. Preserve the slits between the bars of 県. -->
+            <filter id="masthead-lens" x="-1%" y="-6%" width="102%" height="112%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5"
+                kernelMatrix="0 0 0 0 0  3 13 22 7 5  8 29 41 17 3  2 15 24 6 3  0 0 0 0 1"/>
+            </filter>
+            <filter id="return-lens" x="-2%" y="-12%" width="104%" height="124%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5"
+                kernelMatrix="2 5 7 7 0  1 23 50 23 6  7 49 104 49 13  2 20 49 16 0  0 2 10 4 0"/>
+            </filter>
+            <!-- The heading has a softer edge than the blue body type.
+                 Separate horizontal and vertical passes keep the first
+                 scroll from stalling on the ink below the fold. -->
+            <filter id="copy-lens" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5 1" kernelMatrix="20 133 222 110 15"/>
+              <feConvolveMatrix edgeMode="none" order="1 5" kernelMatrix="6 87 224 155 28"/>
+            </filter>
+            <filter id="wide-copy-lens" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5"
+                kernelMatrix="0 0 0 0 0  5 20 39 16 6  2 61 107 52 0  0 11 57 9 0  1 7 1 3 3"/>
+            </filter>
+            <filter id="raised-lens" x="-7%" y="-7%" width="114%" height="114%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation=".75 1.4"/>
+            </filter>
+            <!-- In the wide shot the orange spreads farther than the
+                 bevel. Keep the fine edges on a separate pass. -->
+            <filter id="wide-raised-lens" x="-7%" y="-7%" width="114%" height="114%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix order="5" edgeMode="none"
+                kernelMatrix="0 11 15 9 5  3 30 45 27 15  11 40 57 28 2  7 32 43 21 1  1 16 21 10 11" result="printed"/>
+              <feColorMatrix in="SourceGraphic" values="0.889 -0.041 -0.053 0 0.167  -0.063 0.983 0.068 0 0.012  -0.209 0.07 1.167 0 -0.001  0 0 0 1 0"/>
+              <feGaussianBlur stdDeviation="4 4.55"/>
+              <feComposite in2="printed" operator="arithmetic" k2=".29" k3=".71"/>
+            </filter>
+            <!-- The fine outline of カンヤ祭 stays sharper than the rim
+                 of the orange letters. Its shadow sits a little higher
+                 relative to the screen grille in the wider shot. -->
+            <filter id="count-lens" x="-4%" y="-9%" width="108%" height="118%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix order="5" edgeMode="none"
+                kernelMatrix="1 0 1 0 3  1 15 19 11 4  8 22 45 20 8  7 22 31 17 5  0 4 7 0 5"/>
+            </filter>
+            <filter id="wide-count-lens" x="-4%" y="-9%" width="108%" height="118%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix order="5" edgeMode="none"
+                kernelMatrix="0 0 2 0 4  4 18 37 12 6  6 26 51 25 7  4 12 30 3 7  0 0 0 0 0"/>
+            </filter>
+            <!-- Share the horizontal pass. The original baseline pitch
+                 is just under 54px. Resolve the vertical fraction on
+                 each line without breaking the selectable paragraph. -->
+            <filter id="paragraph-lens" x="-2%" y="-4%" width="104%" height="108%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix result="across" edgeMode="none" order="5 1" kernelMatrix="6 132 241 112 8"/>
+              <feConvolveMatrix in="across" y="-5" height="59" result="first" edgeMode="none" order="1 5" kernelMatrix="5 106 235 143 11"/>
+              <feConvolveMatrix in="across" y="54" height="54" result="second" edgeMode="none" order="1 5" kernelMatrix="11 128 236 116 9"/>
+              <feConvolveMatrix in="across" y="108" height="54" result="third" edgeMode="none" order="1 5" kernelMatrix="24 168 218 87 3"/>
+              <feConvolveMatrix in="across" y="162" height="62" result="fourth" edgeMode="none" order="1 5" kernelMatrix="30 177 221 70 2"/>
+              <feMerge>
+                <feMergeNode in="first"/><feMergeNode in="second"/>
+                <feMergeNode in="third"/><feMergeNode in="fourth"/>
+              </feMerge>
+            </filter>
+            <filter id="mascot-lens" color-interpolation-filters="sRGB">
+              <feConvolveMatrix order="5" edgeMode="none"
+                kernelMatrix="1 6 11 6 1  6 36 66 36 6  11 66 121 66 11  6 36 66 36 6  1 6 11 6 1"/>
+            </filter>
+            <!-- Mix a little sharp ink back into the animated titles.
+                 A full convolution on every pose is expensive in Blink. -->
+            <filter id="heading-lens" x="-5%" y="-32%" width="110%" height="180%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="1" result="soft"/>
+              <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2=".15" k3=".85"/>
+            </filter>
+            <!-- WebKit softens a one-pixel blur further. Give the double
+                 rules and the feet of the waving figures room below. -->
+            <filter id="heading-detail" x="-5%" y="-32%" width="110%" height="180%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5"
+                kernelMatrix="1 1 4 1 2  0 14 22 14 0  4 22 36 23 4  1 12 20 11 1  0 1 2 1 0"/>
+            </filter>
+            <!-- The third and sixth baselines fall between screen rows.
+                 Shift their soft edges without moving the text or the rules. -->
+            <filter id="history-lens" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5 1" kernelMatrix="27 120 237 93 23"/>
+              <feConvolveMatrix edgeMode="none" order="1 5" kernelMatrix="12 83 215 147 43"/>
+            </filter>
+            <filter id="history-rise" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5 1" kernelMatrix="28 122 234 93 23"/>
+              <feConvolveMatrix edgeMode="none" order="1 5" kernelMatrix="30 142 221 90 17"/>
+            </filter>
+            <filter id="history-drop" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5 1" kernelMatrix="25 124 231 99 21"/>
+              <feConvolveMatrix edgeMode="none" order="1 5" kernelMatrix="9 53 212 180 46"/>
+            </filter>
+            <!-- Isolate red ink by its red–green difference, leaving the
+                 grey rules and selection background alone. The fringe is
+                 wider on the right. Keep the lights visible through it. -->
+            <filter id="history-ink" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
+              <feColorMatrix in="SourceGraphic" result="red"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 -3 0 0 -.1"/>
+              <feComposite in="SourceGraphic" in2="red" operator="in" result="ink"/>
+              <feConvolveMatrix in="ink" order="3" edgeMode="none"
+                kernelMatrix="0 1 0  0 -6 4  0 1 0" divisor="6"/>
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .86  0 0 0 1 0" result="fringe"/>
+              <feConvolveMatrix in="ink" order="3" edgeMode="none"
+                kernelMatrix="0 -1 0  0 6 -4  0 -1 0" divisor="6"/>
+              <feColorMatrix values=".24 .76 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+              <feComposite in2="SourceGraphic" operator="atop"/>
+              <feComposite in2="fringe" operator="arithmetic" k2="1" k3="1"/>
+            </filter>
+            <filter id="scroll-lens" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5 1" kernelMatrix="22 110 227 109 32"/>
+              <feConvolveMatrix edgeMode="none" order="1 5" kernelMatrix="29 89 206 129 47"/>
+            </filter>
+            <filter id="blog-lens" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix edgeMode="none" order="5 1" kernelMatrix="25 119 236 88 32"/>
+              <feConvolveMatrix edgeMode="none" order="1 5" kernelMatrix="14 59 196 178 53"/>
+            </filter>
+            <!-- The red ink on the paper rolls has a narrow colour fringe.
+                 Offset only the red–green difference, then restore the alpha
+                 of the curls and translucent drop shadow. -->
+            <filter id="scroll-ink" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB">
+              <feColorMatrix in="SourceGraphic" result="paper"
+                values=".72 .28 0 0 -.07  .058 .942 0 0 -.04  .024 -.024 1 0 -.04  0 0 0 0 1"/>
+              <feColorMatrix in="SourceGraphic" result="red"
+                values=".28 -.28 0 0 .07  -.058 .058 0 0 .04  -.024 .024 0 0 .04  0 0 0 0 1"/>
+              <feOffset in="red" dx="1" result="edge"/>
+              <feComposite in="paper" in2="edge" operator="arithmetic" k2="1" k3="1"/>
+              <feComposite in2="SourceGraphic" operator="in"/>
+            </filter>
+            <filter id="wide-paragraph-lens" x="-2%" y="-4%" width="104%" height="108%" color-interpolation-filters="sRGB">
+              <!-- At the wider shot's scale the line advance is 57.82px.
+                   Distribute the rounding error across adjacent rows. -->
+              <feConvolveMatrix in="SourceGraphic" y="-5" height="59" result="first"
+                edgeMode="none" order="5" kernelMatrix="1 0 0 0 1  0 12 43 13 1  1 47 103 43 2  0 13 47 12 0  0 0 0 0 1"/>
+              <feConvolveMatrix in="SourceGraphic" y="54" height="54" result="second"
+                edgeMode="none" order="5" kernelMatrix="2 1 0 0 0  0 25 63 21 3  0 47 99 37 0  0 11 23 6 0  0 1 0 0 2"/>
+              <feConvolveMatrix in="SourceGraphic" y="108" height="54" result="third"
+                edgeMode="none" order="5" kernelMatrix="2 1 0 1 2  0 0 7 0 0  2 38 84 35 1  0 33 86 29 0  0 2 13 2 2"/>
+              <feConvolveMatrix in="SourceGraphic" y="162" height="62" result="fourth"
+                edgeMode="none" order="5" kernelMatrix="2 0 0 0 0  1 4 21 6 1  1 42 100 41 2  1 22 70 23 1  0 0 2 0 2"/>
+              <feMerge>
+                <feMergeNode in="first"/><feMergeNode in="second"/>
+                <feMergeNode in="third"/><feMergeNode in="fourth"/>
+              </feMerge>
+            </filter>
+            <!-- Correct the one-pixel rounding of the last two baselines in Gecko. -->
+            <filter id="line-rise" x="-2%" y="-4%" width="104%" height="108%" color-interpolation-filters="sRGB">
+              <feOffset in="SourceGraphic" dy="0" y="-5" height="113" result="top"/>
+              <feOffset in="SourceGraphic" dy="-1" y="108" height="116" result="bottom"/>
+              <feMerge><feMergeNode in="top"/><feMergeNode in="bottom"/></feMerge>
+            </filter>
+            <!-- A soft inner shadow leaves a bright lip on the left of
+                 each stroke, including the inside of the O in TOP. -->
+            <filter id="menu-bevel" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="4 5.1"/>
+              <feOffset dx="6.1" dy="-.69" result="shade"/>
+              <feFlood flood-color="#dc7b8b"/>
+              <feComposite operator="in" in2="shade"/>
+              <feComposite in2="SourceGraphic" operator="atop"/>
+            </filter>
+            <!-- The four wider characters have a longer highlight before
+                 the mail order card flips and turns green. -->
+            <filter id="post-bevel" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="4 5"/>
+              <feOffset dx="7.4" result="shade"/>
+              <feFlood flood-color="#db808d"/>
+              <feComposite operator="in" in2="shade"/>
+              <feComposite in2="SourceGraphic" operator="atop"/>
+              <feDropShadow dx="1.49" dy="2.99" stdDeviation=".26" flood-color="#6c5260"/>
+            </filter>
+            <filter id="nav-bevel" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+              <feOffset dx="5.5" result="shade"/>
+              <feFlood flood-color="#de7f8e"/>
+              <feComposite operator="in" in2="shade"/>
+              <feComposite in2="SourceGraphic" operator="atop"/>
+            </filter>
+            <filter id="menu-shadow" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="1.75" dy="3.55" stdDeviation=".32" flood-color="#775c68"/>
+            </filter>
+            <filter id="wide-shadow" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="1.64" dy="3.12" stdDeviation=".32" flood-color="#6d5562"/>
+            </filter>
+            <filter id="request-shadow" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="1.71" dy="6.5" stdDeviation=".35" flood-color="#735965"/>
+            </filter>
+            <filter id="nav-shadow" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="1.65" dy="3.35" stdDeviation=".32" flood-color="#735b67"/>
+            </filter>
+            <filter id="line-shadow" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="1.65" dy="5.85" stdDeviation=".35" flood-color="#745b66"/>
+            </filter>
+            <!-- Carry three tenths of a scanline of the pink face and
+                 its shadow down together after rounding at 1×. -->
+            <filter id="sale-edge" color-interpolation-filters="sRGB">
+              <feConvolveMatrix order="1 3" edgeMode="none" kernelMatrix="0 7 3"/>
+            </filter>
+            <filter id="sale-shadow" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB">
+              <feDropShadow dx="1.39" dy="3" stdDeviation=".22" flood-color="#665854"/>
+            </filter>
+            <!-- The figures and parcels above the rule share its focus. -->
+            <filter id="menu-lens" x="-2%" y="-150%" width="104%" height="270%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix order="3" edgeMode="none" kernelMatrix="2 3 2  2 5 4  3 4 3"/>
+            </filter>
+            <!-- All seven cards move together for six frames. Native blur
+                 keeps up with the bounce. Leave some horizontal detail
+                 in the compressed strokes before softening vertically. -->
+            <filter id="rising-card" x="-8%" width="116%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="1 0"/>
+              <feComposite in2="SourceGraphic" operator="arithmetic" k2=".85" k3=".15"/>
+              <feGaussianBlur stdDeviation="0 1"/>
+            </filter>
+            <!-- The pink ink is softer across rows than across columns. -->
+            <filter id="card-lens" x="-8%" width="116%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix order="5 1" edgeMode="none" kernelMatrix="6 22 44 22 6"/>
+              <feConvolveMatrix order="1 5" edgeMode="none" kernelMatrix="7 25 36 25 7"/>
+              <!-- The dark bevel reflects the blue of the band. Adjust
+                   its colour on the paper, before sampling the grille. -->
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues="0 .0433 .085 .1267 .1683 .2101 .2516 .2925 .3325 .3719 .4108 .4496 .4896 .5328 .5805 .6299 .6752 .7142 .7505 .7996 .8409 .8746 .9134 .9587 1"/>
+                <feFuncG type="table" tableValues="0 .0433 .085 .1267 .1683 .2108 .256 .3042 .3522 .3953 .4323 .4645 .5002 .541 .585 .6286 .6736 .7154 .748 .7917 .8379 .8807 .9205 .9604 1"/>
+                <feFuncB type="table" tableValues="0 .0433 .085 .1267 .1683 .2103 .2538 .2999 .3475 .3937 .4378 .4764 .509 .5423 .5816 .6249 .6697 .7139 .7577 .7988 .8319 .8708 .9148 .9594 1"/>
+              </feComponentTransfer>
+            </filter>
+            <filter id="wide-card-lens" x="-8%" width="116%" color-interpolation-filters="sRGB">
+              <feConvolveMatrix order="5 1" edgeMode="none" kernelMatrix="6 20 48 21 5"/>
+              <feConvolveMatrix order="1 5" edgeMode="none" kernelMatrix="8 20 45 19 8"/>
+              <!-- The daylight shot lifts the darkest blues further
+                   and rolls off the red highlights in the pink ink. -->
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues="0 .0433 .085 .1267 .1683 .21 .2515 .2929 .3341 .3754 .4168 .4586 .5011 .5459 .5906 .6305 .6756 .7181 .7483 .8029 .8349 .8616 .9073 .9578 1"/>
+                <feFuncG type="table" tableValues="0 .0433 .085 .1267 .1683 .2111 .2572 .3071 .3564 .3991 .4339 .464 .4991 .5423 .5877 .6298 .672 .714 .7464 .7877 .832 .8756 .9183 .9601 1"/>
+                <feFuncB type="table" tableValues="0 .0433 .085 .1267 .1683 .2104 .2544 .3016 .3505 .3975 .4418 .4792 .5084 .5419 .5829 .6271 .6689 .7088 .7492 .7954 .833 .8724 .9158 .9596 1"/>
+              </feComponentTransfer>
+            </filter>
+            <filter id="close-shadow" x="-15%" y="-20%" width="130%" height="140%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+              <feDropShadow dx=".00953" dy=".04259" stdDeviation=".00054 .00204" flood-color="#5e5445"/>
+            </filter>
+            <!-- The three lines cast 15px shadows at insert scale. Define
+                 their offsets relative to the type so they scale with CSS
+                 zoom too. The two lines on the left are half-height. -->
+            <filter id="close-lines" x="-15%" y="-25%" width="130%" height="150%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+              <feDropShadow dx=".00951" dy=".0864" stdDeviation=".00131 .00571" flood-color="#685364"/>
+              <feGaussianBlur stdDeviation=".0013 .008"/>
+            </filter>
+            <filter id="close-request" x="-15%" y="-25%" width="130%" height="150%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+              <feDropShadow dx=".01515" dy=".08885" stdDeviation=".00219 .00571" flood-color="#625066"/>
+              <feGaussianBlur stdDeviation=".0014 .0155"/>
+            </filter>
+            <filter id="close-links" x="-15%" y="-25%" width="130%" height="150%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+              <feDropShadow dx=".01233" dy=".042" stdDeviation=".00193 .00329" flood-color="#654558"/>
+              <feGaussianBlur stdDeviation=".00438 .0131"/>
+            </filter>
+            <!-- In the insert the pink and green spread further than the
+                 dark edges. Keep the monitor grille outside this filter. -->
+            <filter id="close-lens" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation=".00395 .01203" result="ink"/>
+              <feGaussianBlur in="ink" stdDeviation=".01787 .04391"/>
+              <feOffset dy="-.0116" result="bleed"/>
+              <feColorMatrix in="ink" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .755 0" result="light"/>
+              <feBlend in="light" in2="bleed" mode="luminosity"/>
+              <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .45 0"/>
+              <feComposite in2="ink" operator="atop"/>
+              <!-- The green paper reflects into the shadow. Cool the dark
+                   reds and lift the pink midtones before the grille. -->
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues="0 .0518 .1018 .1518 .2014 .2481 .2905 .3337 .3805 .4347 .4938 .5484 .6006 .6545 .7132 .7641 .8075 .8427 .8911 .9487 1"/>
+                <feFuncG type="table" tableValues="0 .0518 .1018 .1518 .2024 .2567 .3136 .3656 .4096 .4466 .4912 .5444 .6051 .6534 .7044 .759 .8021 .851 .9011 .9516 1"/>
+                <feFuncB type="table" tableValues="0 .0518 .1018 .1518 .2026 .2582 .315 .3632 .4007 .4436 .496 .5497 .6031 .6544 .7015 .7516 .8017 .8517 .9018 .9518 1"/>
+              </feComponentTransfer>
+            </filter>
+            <!-- On either side of the sale card, spread the pink ink
+                 while preserving the shadows and the gap between cards. -->
+            <filter id="side-lens" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation=".00423 .0101" result="ink"/>
+              <feGaussianBlur stdDeviation=".018 .039" result="tint"/>
+              <feBlend in="ink" in2="tint" mode="luminosity"/>
+              <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .46 0"/>
+              <feComposite in2="ink" operator="atop"/>
+              <!-- The adjacent cards have a violet cast in the shadows. -->
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues="0 .0522 .1022 .1522 .2024 .254 .3075 .3602 .4109 .4577 .5016 .5506 .6058 .6573 .7007 .7517 .8034 .8493 .8992 .9513 1"/>
+                <feFuncG type="table" tableValues="0 .0522 .1022 .1522 .2032 .2599 .3184 .3667 .4026 .4411 .4921 .548 .6016 .6528 .7001 .7572 .8092 .8584 .905 .9526 1"/>
+                <feFuncB type="table" tableValues="0 .0522 .1022 .1522 .2025 .2556 .3118 .3662 .4162 .4585 .4973 .5434 .5955 .647 .7 .7558 .8054 .8496 .8991 .9513 1"/>
+              </feComponentTransfer>
+            </filter>
+            <!-- Compute coverage once for the pink silhouette. The negative
+                 product prevents the soft halo from bleaching the centre. -->
+            <filter id="walker-lens" filterUnits="userSpaceOnUse" x="-32" y="-11" width="64" height="101" color-interpolation-filters="sRGB">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3.75" result="glow"/>
+              <feComposite in="SourceAlpha" in2="glow" operator="arithmetic" k1="-.22" k2=".735" k3=".475" result="silhouette"/>
+              <feFlood flood-color="var(--cutout-pink)"/>
+              <feComposite in2="silhouette" operator="in"/>
+            </filter>
+            <filter id="tilt-blur" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation=".2 1.35"/>
+            </filter>
+            <!-- The axis stays sharpest. Fade from the central strokes to
+                 the vertical streaks at both tips without duplicating the text. -->
+            <filter primitiveUnits="objectBoundingBox" id="tilt-ink" y="-60%" height="220%" color-interpolation-filters="sRGB">
+              <feFlood x="0" y=".30" width="1" height=".40" result="strip"/>
+              <feGaussianBlur in="strip" stdDeviation=".00005 .08333" result="core"/>
+              <feComposite in="SourceGraphic" in2="core" operator="in" result="middle"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation=".00005 .05952" result="edges"/>
+              <feComposite in="edges" in2="core" operator="out"/>
+              <feComposite in2="middle" operator="arithmetic" k2="1" k3="1"/>
+            </filter>
+            <filter primitiveUnits="objectBoundingBox" id="flip-ink" y="-60%" height="220%" color-interpolation-filters="sRGB">
+              <feFlood x="0" y=".30" width="1" height=".40" result="strip"/>
+              <feGaussianBlur in="strip" stdDeviation=".00005 .10714" result="core"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation=".00005 .01786" result="ink"/>
+              <feComposite in="ink" in2="core" operator="in" result="middle"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation=".00005 .10714" result="edges"/>
+              <feComposite in="edges" in2="core" operator="out"/>
+              <feComposite in2="middle" operator="arithmetic" k2="1" k3="1"/>
+            </filter>
+            <filter primitiveUnits="objectBoundingBox" id="turn-ink" y="-60%" height="220%" color-interpolation-filters="sRGB">
+              <feFlood x="0" y=".26" width="1" height=".48" result="strip"/>
+              <feGaussianBlur in="strip" stdDeviation=".00005 .07143" result="core"/>
+              <feComposite in="SourceGraphic" in2="core" operator="in" result="middle"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation=".00005 .02381" result="edges"/>
+              <feComposite in="edges" in2="core" operator="out"/>
+              <feComposite in2="middle" operator="arithmetic" k2="1" k3="1"/>
+            </filter>
+            <!-- The heading opens vertically. Its first exposure has a
+                 sharp core and a long trail, both measured before scaling. -->
+            <filter id="count-fold" y="-95%" height="290%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="1.12 6" result="ink"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation="1 27"/>
+              <feOffset dy="-13"/>
+              <feComposite in2="ink" operator="arithmetic" k2=".54" k3=".46"/>
+            </filter>
+            <filter id="count-turn" y="-30%" height="160%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="1.2 1.8" result="ink"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation="1 5"/>
+              <feOffset dy="-5"/>
+              <feComposite in2="ink" operator="arithmetic" k2=".22" k3=".78"/>
+            </filter>
+            <filter id="fold-blur" y="-90%" height="280%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="1 21"/>
+            </filter>
+            <filter id="flip-blur" y="-50%" height="200%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation=".55 7"/>
+            </filter>
+            <filter id="turn-blur" y="-20%" height="140%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation=".32 2.5"/>
+            </filter>
+            <!-- 日 turns on its vertical axis. The smear is horizontal
+                 in the glyph's own coordinates, before foreshortening. -->
+            <!-- The bright bevel of 日 stays narrow while a softer red
+                 reflection reaches into both counters and the blue sky. -->
+            <filter id="day-ink" color-interpolation-filters="sRGB">
+              <feColorMatrix in="SourceGraphic" result="face"
+                values="1.203 -.057 .175 0 -.234  .014 .777 .396 0 -.065  .095 -.592 1.703 0 -.113  0 0 0 1 0"/>
+              <feColorMatrix in="SourceGraphic"
+                values=".909 .205 -.601 0 .324  .055 1.245 -.062 0 -.255  -.03 .414 1.071 0 -.354  0 0 0 1 0"/>
+              <feGaussianBlur stdDeviation="3.4"/>
+              <feComposite in2="face" operator="arithmetic" k2=".31" k3=".69"/>
+            </filter>
+            <filter id="day-edge" x="-55%" width="210%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="18 2.1"/>
+            </filter>
+            <filter id="day-half" x="-20%" width="140%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="5.9 .7"/>
+            </filter>
+            <filter id="day-front" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="2 .65"/>
+            </filter>
+            <!-- The light comes in six bands. Each transition straddles the
+                 same row on both the pink letters and the red numerals. -->
+            <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="380" y2="680">
+              <stop offset=".03" stop-opacity="0"/>
+              <stop offset=".038" stop-opacity=".1"/>
+              <stop offset=".286" stop-opacity=".1"/>
+              <stop offset=".289" stop-opacity=".193"/>
+              <stop offset=".477" stop-opacity=".193"/>
+              <stop offset=".484" stop-opacity=".276"/>
+              <stop offset=".662" stop-opacity=".276"/>
+              <stop offset=".666" stop-opacity=".35"/>
+              <stop offset=".822" stop-opacity=".35"/>
+              <stop offset=".829" stop-opacity=".416"/>
+              <stop offset=".915" stop-opacity=".416"/>
+              <stop offset=".919" stop-opacity=".476"/>
+            </linearGradient>
+            <linearGradient id="festival-pink">
+              <stop stop-color="var(--pink-left, #d92c95)"/>
+              <stop offset=".6" stop-color="var(--pink-right, #d93298)"/>
+            </linearGradient>
+            <linearGradient id="festival-edge" gradientUnits="userSpaceOnUse" x1="96" x2="985">
+              <stop stop-color="var(--edge-left, #6c695c)"/>
+              <stop offset=".6" stop-color="var(--edge-right, #6e6a61)"/>
+            </linearGradient>
+            <linearGradient id="festival-green">
+              <stop stop-color="var(--green-left, #9ebd75)"/>
+              <stop offset=".6" stop-color="var(--green-right, #9fbd79)"/>
+            </linearGradient>
+            <!-- The paper, dark bevel and coloured face each have two
+                 matching sets of control points. At first the bevel is
+                 nearly flat but its outside corners already curve. -->
+            <path id="k-backing" fill="var(--ink, #a0be76)" data-unlit="#9cbc75"
+              data-fold="M61.75 347.5Q61.75 241 94.5 246.25L126 246.75Q145 258.5 149.25 294.75L151.25 295Q156.5 348 185.75
+                  297.25L229.5 243.25Q242 230.25 262 233.25L291.5 236Q319.75 263.5 316.5 365.5L262 393.5Q262 394.5 265.5
+                  399.25L316.75 476.5Q357.5 530.25 333 614.75 329.5 633 273.25 636.5 260 627.5 240.75 603.25L191.5 553Q175.25
+                  521.75 171.75 596.75 162.5 649.75 129.5 649.75L114.5 650Q95 645.25 83.25 539.25Z"
+              d="M54.5 310.875Q56 284.625 86.25 281.5L123 282.625Q150.875 285.375 157.375 311.375L159.875 332.125Q160.875 359.5
+                  176.625 339L223 284.75Q234.75 267 259 268.25L287.75 270.75Q331.625 275.875 315.25 312.375L222.875 407.75Q218.125
+                  417 222.125 423.375L342.25 543.375Q365 573.125 333.75 589 286 602.125 271.5 597.25 257.5 598.625 238.625
+                  573.25L193.25 520.5Q171.375 493.5 177.75 543.25 188.25 601.75 154.5 607.5L123 613.75Q95.625 614.625 87.5 591.25Z"/>
+            <path id="a-backing" fill="var(--ink, #a1be77)" data-unlit="#9ebd78"
+              data-fold="M233 527 341.75 246.75Q348 223.75 373.75 222.5L409.5 234Q421 271 424.25 267L434.5 320.75Q473.25 438.25
+                  488.75 528.25L500.5 552.75 429.25 611.5Q414 607 408.75 562.5L401.25 551.75Q394 564.75 376.5 554.75L349.5
+                  554.25Q340 549.75 339.25 556L312.5 626.75 248.75 593.75Q231.25 584.75 233 527Z"
+              d="M234.5 527.25 340.75 275.25Q354.5 258.75 376.25 259.75L409.5 269.75Q436.875 280.75 432.375 308L436.125 331Q472.375
+                  477.375 500.875 580.375L499.5 588.625 423.125 573.875Q407.25 568.625 400.625 550.375L395.5 529.875Q392.375 517.375
+                  373.75 517L346.25 514.75Q333.5 512.5 325.625 523.5L308.375 563.875 245.625 558.875Q222.25 550.25 234.5 527.25ZM370
+                  435Q372.375 426.25 376 427.25 379.875 428.125 379.5 435.625C379.875 441.5 366.5 442.5 370 435Z"/>
+            <path id="n-backing" fill="var(--ink, #a1be7b)" data-unlit="#9ebd79"
+              data-fold="M412.5 309.75 491 276.25Q498.25 294.5 508.75 299.75L577.5 404.75Q598.75 454 599 366.75L605 344.75Q602.5
+                  295.75 620 259L669.25 267.25Q683.5 265.5 684.5 413.75L681.25 521Q677.75 651.75 650 655.25L633 658.25Q617.75
+                  654 602 632.75L542 560.5Q525 531.5 521 597.5 513.75 662 482.25 659.5L469 658.5Q451 646.75 441 560.5L422.75
+                  428Z"
+              d="M403.875 343 485.625 327.5Q508.25 324.75 522.125 343L574 427.5Q599 470 595.375 425.875L593.625 351.25Q595.5 323.375
+                  622.875 320.875L668.5 321.5Q695.25 323 702.5 359.75L682.375 585.25Q677 612.5 652.75 615.625L635.625 617.75Q616.75
+                  618.125 601.5 603.125L548.625 538.5Q523.5 498.875 526 544 535.75 614 500.375 617.5L475.5 620.75Q446.5 619.375
+                  440.25 588.625L423.5 389.75Z"/>
+            <path id="y-backing" fill="var(--ink, #9fbe79)" data-unlit="#9dbd78"
+              data-fold="M598 246.25Q596.25 197.5 658 202.25 676 197.75 690.25 224L719.25 290.75Q733.25 336.75 760.25 285.25L813.75
+                  212.5Q823 204.5 831.5 203.75L851.5 208.25Q877.25 236.25 868.5 314.5 864.5 336.75 858 353.25L798 455.5Q788.25
+                  476.25 780 522.5 771.5 588.25 742.5 580.5L704.25 597.75Q681.25 609.25 680 524.25L673.5 486.75 607.75
+                  340.75Q593.25 314.5 598 246.25Z"
+              d="M587.625 259.5Q584.375 241.75 655 238.75 679.75 234.625 694.625 254L727.125 326.875Q735.125 354.375 751.75
+                  332.375L806 257.75Q815.5 242.25 832.75 241.875L851.25 244.75Q894.75 254 872.5 297 870.25 296.75 862.75
+                  313.75L803.625 419.5Q792.125 435 791.875 453.25 784.25 539 764.25 542.25L721.125 555.375Q686.25 547.625 679.375
+                  517.625L669.25 441 594.125 288.125Q585.625 274.5 587.625 259.5Z"/>
+            <path id="last-a-backing" fill="var(--ink, #a0bd79)" data-unlit="#9ebc78"
+              data-fold="M697 469.5 810.75 351.75Q827.25 348.25 838.75 337.25L888 345.5Q906.25 365.5 910.75 384L984.5 496.75Q1013
+                  532.75 993.75 642.75 993 663.25 962.5 658.5L934.5 660.75Q922.25 653.5 909.75 633.25L899.25 620.75Q897.25
+                  618.25 875.75 617.5L816.75 616Q799.5 612.25 783.75 626.75L764.75 644.5Q758.25 650 747.25 648L724.5
+                  651.75Q708.25 643.25 697 469.5Z"
+              d="M700.75 570.25 807.75 386.25Q821.25 373.75 837 375.5L893.75 385.625Q917.875 394.375 920.125 427.5L1010.5
+                  588.75Q1028.25 620.25 995.5 622.875 938 621.625 924 621.375L908.875 609.5Q899.75 599.75 893.125 585.125L889
+                  582.25Q885.125 580 872.25 578.5L812.5 575.875Q805.5 574.5 795.5 582.75L777.5 602.375Q763.125 612.125 744.5
+                  611.375L720.75 607.875Q694 605.25 700.75 570.25ZM854 507.5C854.75 500.75 861 494.875 864.25 502.625Q870.25 512.875
+                  859.75 512.75 852.5 513 854 507.5Z"/>
+            <!-- The green paper wraps around the end of L while the word is
+                 compressed. Its notch between I and V follows a separate curve. -->
+            <path id="festival-backing" fill-rule="nonzero" data-unlit="#9dbc76" fill="var(--ink, url(#festival-green))" transform="translate(-8 -8)"
+              data-fold="M101.25 618Q98.75 612 117.5 601L127 596Q141 587 145 567L160.875 568Q164.75 577 163.75 587 161.75 599 176.875
+                  602.125 206 608.25 237 604.75L304.125 606.125Q325.125 612 326 618.125 356.625 595.375 414 605.625 437.25 621 507.75
+                  590.25C539.5 590.25 558.125 646.75 536 663Q526.25 669.25 516.5 681 503 700.25 488.5 701.625 469 693.25 458.25
+                  673.75 449.25 652.25 444.25 673.75C436.75 701 398.5 712.75 332.25 692.5Q307.5 703.75 246.5 701.75 228 700.25 213.75
+                  676.5L181.75 687.25C152.25 684 164.625 697.25 130.25 701.25Q107.25 691.5 104 655.5ZM571 630.25Q572.625 607.875
+                  599.125 603 621.125 598 625 621L630.25 650.125Q625.75 697.25 598 701.5 574 698.75 569 654.5ZM650.25 627Q649.5 590.5
+                  665.75 588L684.25 601.875 713 618.25Q721.5 607.75 739.25 595.25L769.75 600.625 773 624.875Q802.5 594 835.375
+                  606.625L857.5 623.25 872.75 624.25Q875.125 607.5 896.375 602.5L914.25 590Q932 604.75 930.125 617.75 929.25 621.75
+                  926.75 625.75L979.25 629.25C1010 632.5 998.5 696.25 967.5 700.625L854 700.25C832 702.5 839 692.25 803.25
+                  696.5Q773.25 708.5 756.75 675.625 727.25 701.25 707.5 702 684 695.25 660 670Z"
+              d="M96.125 617.875Q94.75 606.75 112.625 604.875L144 602.5Q170.25 600 166.625 580.875L184.625 571Q189.125 581.125
+                  188.25 595.25 188.5 602.5 198.75 603.5 217 606.875 242 605.125L311.875 602.75Q330.25 602.625 336.5 611 369.625
+                  597.75 413.625 605 428.625 612.625 526.375 595.5C555.625 606.75 567.125 635.625 537.5 646.25Q521.625 650.375 521
+                  667.5 516.875 700.125 489.5 701 459.125 701.5 456.375 657.25 448 648.125 448.75 664C448.625 693.75 412 714.75
+                  334.875 696Q317.25 704.125 247 701.5 221.25 702.25 210.375 672.875L180.125 677C155.625 676.25 163.625 701 130.875
+                  700.875Q103.875 697.875 102.625 657.75ZM567 628.5Q576 610.375 600.25 596.75 629.75 600.5 639.875 618.5L631.125
+                  652.625Q630.875 699.875 597.625 701.125 568.625 700.25 567 665.5ZM634.875 622.625Q634 593 665.875 599.75L686.25
+                  598.75 709.875 622Q715.5 596.25 737.25 601L777 601.5 789.375 610.125Q809.375 597.375 838.875 610.25L860.125 632.125
+                  868.125 622Q867.75 601.25 900.375 602.5L914.625 601.375Q929.375 611.25 928.375 643 928.5 656 939.875 656.125L970.75
+                  656.375C1013.5 655.375 1008.38 700.375 970.375 702L853.5 701.125C833 700 832.25 687.125 804.375 692.375Q763.25
+                  715.125 750.75 672.75 731.625 697.875 714.25 700.25 692.875 701.375 678.375 681.875ZM242.25 605Q263.625 605 256.625
+                  593.625L245.375 580.25 259.125 579.75Q273.5 604.625 312.125 603.375L307.375 614.25 242.125 614.125ZM777 601 776
+                  594Q792.5 595 800.75 579.875L809.375 585.625Q792.375 603.25 797.125 604.5L797.875 612 775 612ZM890.25
+                  603.125Q906.625 603.5 899.75 591.625L893.75 580.125 908.875 577.125 922 607.5 900.125 609ZM916 615 946 620 945
+                  629.625Q928.875 627.625 928.625 640.875L911 640ZM965.875 618 990.125 613.125 998.75 648.75Q988.375 630.375 965.75
+                  629.875Z"/>
+            <!-- Matching control points on each pair of contours let the
+                 strokes of the 5 thin out as the paper springs open. -->
+            <!-- The bar and bowl of the 5 overlap while flattened.
+                 Their two gaps open at different points on the rebound. -->
+            <path id="five-backing" fill="var(--ink, #a1bc75)" fill-rule="nonzero" data-unlit="#9ebc75"
+              data-fold="M981.25 438.75 993.25 292.375Q999 215 1027.75 219.25L1048.25 218.5Q1066.25 223 1075.25 229.75L1083.25 233.5 1187.75
+                  220.5Q1217 232 1214.75 320.25L1214 327.5Q1215.75 386 1187.75 409.5L1113.5 402.5Q1088.75 421.5 1086.5 479.25L1077.5
+                  558.375Q1059.75 564.875 1022 575.875L997.5 569.5Q968.625 527 981.25 438.75ZM1011.5 420Q1071.75 346.75 1123.25
+                  327.25C1201.75 345.25 1252.5 436.25 1255.25 516.75 1244 654.25 1192 745.375 1099.75 740.625 1051.5 741.625 1015.88
+                  712.5 992.125 677 983.25 664 976 650 970.25 636.25Q952 582.75 973.25 540.25L992.75 512Q1016 469.25 1033.12
+                  524C1051.75 568.25 1074 550.75 1104.75 558.75 1120 558.75 1133 556.25 1133 548 1133 536 1118 525 1105.75 525Q1084
+                  525 1060 518.25L1033.75 462.5Z"
+              d="M973 474.875 987.125 288.5Q994.625 259 1020.5 256.875L1049.25 256Q1066 257.75 1076 264.5L1084.25 269.75 1191
+                  258.5Q1215 260.5 1220.25 287.75L1221.38 328Q1216 356.25 1188.12 358.625L1091.88 359Q1074.88 358.25 1073.25
+                  374.125L1064.12 492.625Q1059.88 522.625 1032.12 522.25L1000.25 514.75Q972.875 505.75 973 474.875ZM1024.5
+                  439.125Q1069.12 391.125 1123.88 397.25C1196.88 401 1250.5 460.875 1253.25 538 1248.62 634.25 1189 700.75 1100.62
+                  701.25 1054.88 701.375 1016.75 677.625 990.125 646.125 982.375 633.375 974.5 619.75 965.25 607.25Q953.375 583.875
+                  971.25 570.75L991.25 560.875Q1018.38 551.75 1034.38 568.5C1055.25 598.5 1074.25 610.625 1099.5 610.875 1134.88
+                  610.25 1150.12 583.625 1151.12 545.625 1150.62 500.125 1132 480.5 1105.88 480.375Q1083.38 479.625 1057 515L1018.38
+                  493.25Z"/>
+            <!-- The 4 has a square red face, rounded bevel and a separate
+                 green silhouette. Their counters have different shapes. -->
+            <linearGradient id="four-edge">
+              <stop stop-color="#5e4948" stop-opacity=".73"/>
+              <stop offset=".15" stop-color="#60494b" stop-opacity=".75"/>
+              <stop offset=".24" stop-color="#716656"/>
+              <stop offset=".78" stop-color="#716656"/>
+              <stop offset="1" stop-color="#5d6554"/>
+            </linearGradient>
+            <!-- The lower left edge tucks under the 5 on the rebound. -->
+            <clipPath id="paper-corner">
+              <path d="M0 0H1594V722H1270L1263 633Q1242 615 1225 615L0 607Z"/>
+            </clipPath>
+            <path id="four-backing" data-unlit="#9cba71" fill="var(--ink, #9fbb72)" transform="translate(-8 -8)"
+              data-fold="M1212.75 545.25Q1285.25 397 1332 267.5 1344.62 233.625 1355.25 227.375L1397.12 234.375Q1422.38 246.875 1428.12
+                  302L1431 310Q1431 315 1434 315L1438 318.5C1464.5 335.25 1466.75 385 1466.75 423L1467.75 451Q1469.5 475.5 1478.5 477
+                  1510.25 483 1511 565L1511 571.25Q1512 641.5 1484 656.5 1461.5 654.75 1451 695.75C1440.5 726.25 1427.25 718.25
+                  1397.5 725.75Q1374.25 716.25 1366.5 668.5L1366.25 664.5Q1362 657 1348.25 657.5L1253 663Q1239.5 659.5 1222.5 682Z
+                  M1357 485Q1357 485 1357 485L1357 485Q1357 485 1357 485L1357 485Q1357 485 1357 485Z"
+              d="M1211 557.25Q1280.38 426.5 1327.12 275.25 1335.75 253.75 1356.25 256.875L1396.62 268.125Q1434.62 281.125 1420
+                  328L1412.75 349Q1408.12 361.5 1421.25 362.625L1434.75 365.375C1457.75 369.125 1463.38 386 1461.12 419.5L1458.38
+                  514.25Q1456.75 532.25 1470.25 533.75 1501.75 536.375 1503.5 567.25L1503.5 600Q1500.5 629.25 1468.75 631.875 1455.75
+                  633.25 1454.88 647C1454.38 684.75 1447.25 697.5 1401.5 703.25Q1364 708 1363.38 666.5L1362.88 647Q1362.25 630.625
+                  1344.75 632.5L1251.5 631.25Q1237.62 629.375 1227.25 645.75ZM1351.38 479.75Q1361.88 462.125 1362.88 488.125L1363.25
+                  523Q1362 538 1350.25 539.375L1331.5 540.25Q1320 539 1327.5 524Z"/>
+            <g id="letters" fill-rule="evenodd">
+              <path id="k" data-unlit="#d6b289" fill="var(--ink, #e3ba89)"
+                data-fold="M70.75 306.75 138 307.75 147.25 408.25 240 291.75 310.5 298.25 188.75 417.75 342.5 562.5 270.5 578.25 154.25
+                    447.5Q151 442.25 151 444L151.5 448 152 455 163.25 581.75 105.5 591.25Z"
+                d="M71.125 299 138.375 300.375 147.75 406.25 240.375 284 310.875 290.5 189.125 416.5 342.5 569 270.75 585 161
+                    455.25Q156.625 448.75 154.25 452.25L152 455.25 152.875 464.125 163.75 589 106 599.25Z"/>
+              <path id="a" data-unlit="#d47ac1" fill="var(--ink, #e07bc9)"
+                data-fold="M249.75 532.25 359.75 279 420.25 296.75 411 313.5 479.5 551 418.5 550.25 409.75 497 317.75 489.25 290.5
+                    539.5Z M334 458.5 403.25 458 387 358.5Z"
+                d="M250.125 538.375 359.875 272.875 420.125 291.125 411.125 309.125 479.5 558.125 418.5 558 409.875 502 317.75 494
+                    290.875 547ZM333.875 462 403.5 461.625 387.125 356.75Z"/>
+              <path id="n" data-unlit="#8bb8da" fill="var(--ink, #8fbfe5)"
+                data-fold="M428.5 364.25 499.75 347.5 616.25 526.75 610.5 345.5 671.75 350.25 664.25 592 623.5 597.5 504.25 455 511
+                    594.75 461 599.5 444.5 384.75Z"
+                d="M428.375 358.375 499.375 340.125 616 529.375 610.125 338.25 671.75 343.5 664.125 597.5 623.125 602.75 504.125
+                    453.25 510.75 600.25 460.75 605.5 444.25 378.25Z"/>
+              <path id="y" data-unlit="#8de5c1" fill="var(--ink, #91f2cb)"
+                data-fold="M596.75 267.25 676.5 260.25 732.25 387.5 822.25 262.25 868.25 272 775.25 430 765.5 521.25 701.5 525.25
+                    701.25 428.5Z"
+                d="M597.125 261.125 676.5 253.5 732.5 388 822.25 256 868 266.25 775.375 432.75 765.375 528 701.25 532.75 701.25
+                    431.375Z"/>
+              <path id="last-a" data-unlit="#b77bd9" fill="var(--ink, #c07ce3)"
+                data-fold="M710.5 584 828.75 395.5 905.25 409.25 895 421.5 997.75 598 921.75 598 907 558.75 792 552.5 761.75 590.25Z
+                    M810.25 529.5 895.75 529.25 868.5 455.25Z"
+                d="M710.375 589.75 828.5 392 904.875 405.625 895 419 997.25 604.25 921.625 604.25 906.875 562.5 791.5 556.5 761.5
+                    595.875ZM809.375 532.75 896.125 532.5 868.375 454.375Z"/>
+              <path id="five" data-unlit="#c73445" fill="var(--ink, #d93647)"
+                data-fold="M989.625 490.125 1005.25 281.25 1068.75 280.75 1067.25 297 1203 281 1203.25 340.875 1059.62 341.25 1045.38
+                    440.625C1064.75 423.75 1089.25 410.625 1124.75 414.125 1189.38 419 1228.5 465.125 1230.38 535 1232.25 621.125
+                    1177.12 676.75 1102 676.875 1050.75 677.125 1003 646 982.5 587.375L1014.25 565.5C1038.5 608.75 1066 623.25 1099.5
+                    625.25 1143.5 623.75 1169.5 593 1169.25 538.25 1169.25 484.75 1141 460.25 1108.5 458.375Q1067.75 458.375 1042.5
+                    504.625Z"
+                d="M989.75 493.375 1005.62 274.5 1069.25 274.625 1067.25 290.875 1203.5 274.625 1203.5 340.75 1060.25 340.875 1045.62
+                    442C1067.12 422.875 1092.5 410.875 1122.62 414.375 1188.75 418.75 1230 466.25 1230.5 537.75 1232.5 626.5 1177.25
+                    683.375 1100.88 683.75 1048.88 685.125 1003 649.875 982.125 592.125L1014.38 569.25C1035.75 611.5 1066.5 629.125
+                    1099.5 630.125 1143.62 629.5 1170.38 595.125 1169 543.625 1171 489.25 1141.75 461.75 1107.12 461Q1066.88 461.625
+                    1042.62 507.625Z"/>
+              <path id="four" data-unlit="#c63343" fill="var(--ink, #d93545)"
+                data-fold="M1223.62 550.25Q1294.12 416.625 1337.88 270.5L1405 291.125Q1405.75 296.625 1371.12 374.125L1436.88 377.5 1431.5
+                    543.5 1469.5 541.75 1469.75 602.875 1430 602.75 1428 666.5 1373.75 676 1373.5 602.25 1236.38 603.5 1224.38
+                    557Q1221.88 552.75 1223.62 550.25ZM1278.38 551.125 1373.25 546.375 1373.5 368.125Q1330.12 464.625 1278.38 551.125Z"
+                d="M1224.38 552.125Q1291.88 414.5 1338 268.125L1404.75 289.5Q1405.12 294.125 1372.12 369.125L1437.12 375 1430.75
+                    545.375 1469.12 542.75 1469 606 1429.12 606 1427.12 671 1372.62 681.25 1372.75 606 1236.75 606 1224.25 558Q1223.38
+                    555 1224.38 552.125ZM1277.38 553 1372.88 547.875 1373.25 366.625Q1330.38 463.75 1277.38 553Z"/>
+              <path id="festival" data-unlit="#c93090" fill="var(--ink, #d8359a)"
+                data-fold="M100.25 616 203.375 614 203.25 622 138.875 622.25 139.25 643 194.25 640.25 194.25 649.75 139.25 650 138.5 674.625
+                    114.75 676.375 110.75 621 106 622.75ZM212 616 312.5 613.75 312.25 622.125 246.75 622.125 246.75 640.75 302.25
+                    638.25 302.5 648.125 247 648.5 246.75 667.75 315.5 665.5 315.75 674.875 223 675.375 219.75 622 214.75 622.25ZM417.5
+                    633.25 407.5 633.625C399.5 613.125 352.375 617.375 354.25 627.25 352.625 642.75 425.375 636.25 424.875 658.625
+                    426.125 681.75 341.875 682.125 323.5 662.125L338 657.625C349.5 672.125 399.375 673 398.625 659.5 399.375 645.5
+                    329.75 649.5 329.5 629.875 328.25 608.5 396.5 609.5 423 620.5ZM431 615.875 534.25 613.375 534.25 622.25 497.75
+                    622.25 494.125 675.5 468.25 676.5 468 622.75 436.75 621.75ZM576.375 612 608.75 614 602.75 675.25 576.625
+                    676.5ZM647.75 614.25 676.875 612 705.25 655.75 726.75 612 755.5 614.5 714.25 669.25 716.5 674.25 694.75
+                    676.75ZM758.625 674.5 797.625 612 826.25 615.125 823.625 619.125 864.875 674.625 837.25 677 830.25 663.625 787.25
+                    663.5 776.75 677ZM794 656.25 825.75 654.75 814 630.75ZM874 612 904.25 613.75 898.625 667.25 969.75 664.75 969.75
+                    674.875 874.25 675.5Z"
+                d="M101.875 615.5 203.625 612.25 203.5 623 139 623 138.875 642.375 194.75 639.625 194.75 650.75 138.75 650.625 138.875
+                    675.75 114.125 677.375 110.625 622.75 104.875 622.875ZM210.625 615.25 312.625 612.25 312.75 622.75 246.875 622.75
+                    246.75 640.375 302.625 638 302.625 649 246.625 649 246.875 667.625 315.375 665.25 315.75 676.375 222.5 676.375 219
+                    622.75 213.625 622.5ZM418.25 633.625 407.25 633.375C399 614.375 353 616.625 353.875 628.125 353 641.75 426.25 637.5
+                    425.5 658.75 426.625 682.625 340.5 685.625 322.375 661.5L337 657.25C350.625 672.75 398.625 673.125 398.625 659.875
+                    398.75 645.25 329.125 650.625 328.5 629.875 327.75 607.75 397.875 607 423.625 620.375ZM430.5 615.375 534.875 612.25
+                    534.75 623 498 622.875 494 676.5 468 677.625 467.875 623 436.375 623ZM576.25 611.375 609 613.125 602.375 676.5
+                    576.25 677.625ZM646.875 613.125 676.875 611.5 705.125 656.125 726.5 611.625 756.625 613 714 669.5 717.25 674.875
+                    694.375 677.625ZM757.125 676.375 797.75 611.5 826.75 614.5 823.5 619.25 865.5 676.25 836.875 677.625 830.375
+                    664.375 787.125 664.375 776.75 677.625ZM793.5 656.5 825.875 655 813.875 630.875ZM873.625 611.375 904.5 613.125
+                    898.375 667.25 969.875 664.875 969.875 676.375 873.75 676.375Z"/>
+            </g>
+            <!-- During the fast part of the turn, fine strokes disappear
+                 before the heavier ink. Reveal the text in its own 781 × 140 grid. -->
+            <filter id="sweep-soft" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="1.63"/>
+            </filter>
+            <g id="sweep-tips">
+              <path d="M59 44H88V54H59ZM60 96H88V106H60Z M107 36H157V46H107Z
+                M169 34H199V44H169Z M222 35H274V44H222Z M298 36H338V45H298Z"/>
+              <path opacity=".55" d="M366 8H404V19H366Z M439 1H514V11H439Z M524 35H609V44H524Z
+                M86 126H606V137H86Z"/>
+            </g>
+            <mask id="sweep-1" mask-type="alpha">
+              <g fill="white" filter="url(#sweep-soft)">
+                <use href="#sweep-tips" opacity=".31"/>
+                <path opacity=".72" d="M0 0H70L66 23H44L25 61V85L40 114H62V140H0Z"/>
+              </g>
+            </mask>
+            <mask id="sweep-2" mask-type="alpha">
+              <g fill="white" filter="url(#sweep-soft)">
+                <use href="#sweep-tips" opacity=".51"/>
+                <path opacity=".8" d="M0 0H85L70 37H59L60 95L83 104L75 140H0Z"/>
+                <path opacity=".74" d="M110 49Q135 36 152 63L125 56Z M97 64Q101 121 139 122L118 126Q90 117 97 64Z
+                  M189 112L214 122L193 132Z M299 49L317 59H301Z"/>
+                <path opacity=".13" d="M86 32H202V136H86Z"/>
+              </g>
+            </mask>
+            <mask id="sweep-3" mask-type="alpha">
+              <g fill="white" filter="url(#sweep-soft)">
+                <path opacity=".095" d="M160 32H355V136H160ZM375 8H515V138H375Z"/>
+                <path opacity=".88" d="M0 0H89V140H0Z"/>
+                <path opacity=".51" d="M87 30H174V140H87Z"/>
+                <path d="M92 93Q95 34 154 46L162 98L148 116L126 129H106Z"/>
+                <use href="#sweep-tips" opacity=".36"/>
+                <path d="M181 42L192 47V98Q194 116 222 117L200 130L184 113Z
+                  M235 43L244 45L242 102L246 125L228 113L234 104Z
+                  M268 43L285 52L276 64V127H269Z M298 46Q330 39 333 65L329 119H326L324 72Q323 56 298 46Z
+                  M378 17L386 22V35L402 46L386 51L382 98Q382 109 400 119L393 126L379 115V61L368 52L378 46Z
+                  M435 14L448 17V60L444 48L443 25Z M469 12L496 15L505 49L502 65Q499 33 469 12Z M447 111L466 122H447Z
+                  M557 43Q594 39 597 78L588 88Q584 62 557 43Z M526 85Q538 112 557 121H533Z
+                  M611 45L621 49L623 94L631 110L626 120L619 108Z M646 45L653 50L657 78L642 66Z M658 94L677 111V123L660 120Z
+                  M701 45L717 49L711 61V121H703Z M741 44Q775 41 768 82L767 122L759 119V76Q758 60 741 44Z"/>
+              </g>
+            </mask>
+            <!-- The light bands cover each painted point once, including
+                 where two neighbouring letters overlap. -->
+            <mask id="faces" maskUnits="userSpaceOnUse" x="0" y="0" width="1594" height="722">
+              <use href="#letters" style="--ink:white"/>
+            </mask>
+          </defs>
+          <use href="#letters" class="outline" transform="translate(8 8)"/>
+          <!-- The collapsed letters have a padded back with a rounded end.
+               It sits behind all the faces, including the previous letter. -->
+          <g id="flat-backs">
+            <path fill="#9bbb77"
+              d="M51.5 464.75Q53.25 452.75 89.5 451L135.5 451.5 166.5 456.25Q284 448 329.75 457C371.75 465 373.75 492.5
+                 329.25 495.75L171 493.75Q88.5 507.25 58 484 51 476.25 51.5 464.75Z"/>
+            <path fill="#9cbc78"
+              d="M208.5 445.5Q280.25 429.75 332.25 422L417.75 423Q495 427.25 503.75 442.25C515.75 466.25 481.5 474.25
+                 402.75 464.5L373.5 464.75 283.25 477Z"/>
+            <path fill="#9ebc7a"
+              d="M409 490Q408 474.5 471.75 474.25L617.75 483.5Q637 472.25 688.5 475C727.5 474 732.5 515.75 687.25
+                 520.75L523 513.75Q410.25 536.25 409 490Z"/>
+            <path fill="#9dbd7a"
+              d="M594.5 412Q605.5 389.5 737.5 402 838.75 397.75 870.25 399.5C901.75 407.75 895.75 426.25 868.75 432.5L797.5
+                 438.75Q787.75 444 703.25 442.75L632.5 437.25Q590.25 426.75 594.5 412Z"/>
+            <path fill="#9dbd79"
+              d="M688 506Q724.75 502.5 819 495.75L863.75 497Q980 495.5 1012.25 509C1030.5 534.5 1008 543.25 868.25
+                 535.25L704.75 537.5Z"/>
+            <path fill="#9dbc77"
+              d="M957.5 500Q966.25 469.75 1056.25 480.5L1227 480C1305.25 485.5 1304.5 536.5 1206.75 527.75L1047.75
+                 527.5Q1023.75 531.75 1018.5 536.25Z"/>
+            <path fill="#9bbb74"
+              d="M1202.75 492.25Q1255 472 1374.25 472L1443 475.25C1521.5 485 1542 512.75 1473.25 519Q1413.5 529.25 1367.25
+                 518L1260.25 521.25 1221 510.75Z"/>
+          </g>
+          <!-- At the first contact only the upright strokes reach the
+               green paper. The arms of T and L are still hairlines. -->
+          <g id="festival-flat" opacity="0">
+            <path fill="#9ebc79"
+              d="M110 652.25Q111 626.75 150 635.75L179.75 646.75Q208.75 647 191 657.75C183.75 663.25 176.25 654.5 159.25
+                 665Q118.5 683.5 110 652.25Z
+                 M218 649.25Q222 628.25 267 636L300 637C330 641.75 330 665 299.25 668.5L244.75 672Q219.5 670.75 218 649.25Z
+                 M332 653C333.25 627 369.5 638.5 401.75 635.5Q431.25 633 436 650.75 436 674.75 397.75 670L355 669.5Q335
+                 666.5 332 653Z
+                 M465.25 650.25C465 620 513.25 615 515.25 646.5 522.5 678 463.75 680.75 465.25 650.25Z
+                 M576 652.25C576.5 629 621 626.75 622.5 650.5 626 676.25 577 680.5 576 652.25Z
+                 M664.5 652Q660.75 629 711.25 637.25 750 631 755.75 648C767.5 677 661.75 679.5 664.5 652Z
+                 M771.5 652.25Q771 635 816.75 634 849.5 634.25 860.5 643.75 874 651 875.25 645.25C878.5 630 916.75 628.5
+                 922 651.5Q919.25 677.5 883.5 669.5L868.5 660Q851.25 674 828 669.5 771 675.5 771.5 652.25Z"/>
+            <path fill="#6e6662"
+              d="M107.75 643.25Q108.5 633.75 135.75 636.5L151.25 641.75Q208.75 638.75 187.5 646.25L147.25 645.5Q141.75
+                 654.5 121.25 654 108 652.25 107.75 643.25Z
+                 M216.25 643.5Q221.5 630.75 254 639.25L295 638.75Q318.25 641.75 302.25 650.5L253 650.75Q220.25 660 216.25
+                 643.5Z
+                 M329.75 645.5Q331.75 632.5 375.5 640 423.25 633.25 421.75 644.25 424.75 657.75 376 649.5 332.75 655 329.75
+                 645.5Z
+                 M463.25 642.75C464.75 632.75 501.75 633.75 501 643Q499.75 654 479.5 654 463.25 653.25 463.25 642.75Z
+                 M573.5 644.25Q574 634.75 594 635.75 611.25 636.25 608 646.75 606 654 588 654 573.25 653.75 573.5 644.25Z
+                 M658 645Q665 630.25 704.75 642 735.5 631.5 746.5 643.75 704.75 661.25 658 645Z
+                 M765 648Q778.75 633.75 819 637.5 853.25 638 853.75 650.25 824.75 654.75 813.75 649.25 784.5 655.75 765
+                 648Z
+                 M870.75 643Q874.5 632.25 901 637.5 916 651 890.25 654 868.5 654.25 870.75 643Z"/>
+            <path fill="#c43b8d"
+              d="M100.75 641.5 142.75 642 212.5 642.75 139.25 644 139 647.75 114.25 648 111.75 642.75Z
+                 M210.5 640.75 313.5 646 317 647.5 247.25 643.75 247.75 647.75 223 647.75 220.5 642.5Z
+                 M326.5 646Q336.75 639.5 374.5 644 417.75 643.25 426.25 645.75 408 649.5 379 644.5 333 645 326.5 646Z
+                 M425.75 641.75 535.75 641.75 535.75 642.25 497.5 642.5 494.5 648 468.5 648 468.25 642.75Z
+                 M576.75 641.25 608.75 641.5 603.75 647.75 576.75 648.25Z
+                 M646 641.25 683.75 642 704.5 646 725.25 641.75 756.5 641.5 711.5 647.75 694.5 648Z
+                 M758.5 648.75Q798.25 638.5 830.5 643L868 649.25 810.25 645.25Z
+                 M874 641.25 903.5 641.5 900 647 970.25 646.75 970.25 647.75 874.5 648Z"/>
+          </g>
+          <!-- The five narrow openings in the bevels of F, E and S only
+               appear after the pink letters have risen to their full height. -->
+          <path id="festival-tip" data-unlit="#6c665e" fill="url(#festival-edge)" fill-rule="nonzero"
+            data-fold="M102.5 616.75Q101 604.75 113.5 598.375L193.5 599.125Q203.25 602.5 203.75 615.25 204.75 629.5 202 631.75L200
+                635.75Q200 639.5 198 643.625 195.375 659.5 185 665.875L152.25 664.5Q147.25 666.625 143.5 672.625 142.375 683.875
+                131 693.5L119 692.75Q110.75 687.5 108 672.5L103.5 640C103 633.25 101 629.5 102.5 616.75ZM210.25 623.5Q211.5 604
+                223.5 598.5L302 599.875Q311.5 600.125 311.5 616 313 629.5 310.75 633.375L309.75 636.25Q309 640 310 646 311 650
+                312.125 653.375L314.75 660.875Q318.375 664.625 315 675.5 313.625 689.75 303 689.75L228.75 692Q220.75 689 217.25
+                675.5L211.5 637C215.5 632.5 210.25 634.75 210.25 623.5ZM425.625 634.75 426.125 639.25C427 644.75 428.75 655.75 425
+                671.75 427 700.125 336.25 697 325.375 675.25Q323.5 655.5 324.875 649.625L325 648.25C325.25 646.75 326 644.5 326
+                643.75 325.75 642.25 325.75 632.5 327.75 619 324 589.375 390.75 597.75 417.25 602.5Q425.25 611.875 425.625
+                634.75ZM435.75 616.75Q437.875 605.375 453.75 600.125L520.25 598.125Q534 600.125 533.625 617.5 534.75 635.5 522.5
+                637.75L515.5 637Q505 637 502.75 646.75L500 663.5Q496.5 689.75 486.25 692L475.25 693.5Q463.375 686.75 462.125
+                664.25L460.5 652.75Q461.25 637.75 451.25 635.625 435.625 637.125 435.75 616.75ZM570.5 621.25Q575.375 594.75 587
+                595.625L600.75 596.25Q612 604 612.375 630.25L609 666.5Q604.5 688.25 595.25 692.75L583.5 692.75Q574.25 690.5 569.75
+                664.25ZM651.75 637.75Q644.5 597.875 663 595.625L674.75 596.25Q681.5 599.25 690.25 614.5L698.5 626.5Q703 632.5
+                708.75 625.75L718.25 607.75Q725.5 594.875 739.25 594.875 759.5 603.25 750.125 637.75L721.375 678.5Q717.75 689
+                699.75 693.5 689.75 691.25 678.5 675.5ZM760.5 651.875 788.375 605.625Q796.75 593.375 814.5 596.375 827.5 601
+                835.125 616.75L856.75 646.75Q866.125 667.25 863.375 671L859.625 684.5Q851 695.875 838.75 692C822.25 683 830.25 680
+                812 677.75L797.5 679.25C786.5 678.5 787.25 687.5 774.25 692.625Q753.25 692.75 760.5 651.875ZM867.75 628.75Q869
+                598.5 883 595.5L894.75 596.25Q908.25 602.5 907.25 630.25L908.5 637.75Q905.25 647.5 915.25 651.75L969.5
+                649.375Q983.75 655.5 980.5 670.25 981.25 689.75 968 689.75L882.25 691.375Q868.75 689 866 661.75Z"
+            d="M95.875 616.375Q96.875 611.125 110.125 609L195.5 606.5Q209 608.5 210.625 616.125 211.75 626.375 197.125
+                628.5L186.75 633.375Q198.125 635 199.375 644 199.75 654.5 187.5 656.75L150.875 657Q144.375 657.25 144.5 669.125
+                143.25 681 129.625 682.5L119 682.75Q107.875 680.5 107.125 667L104.875 633.5C103.5 626.125 96 623.875 95.875
+                616.375ZM201 616.5Q204.625 611.375 218.625 609.25L304.125 606.5Q316.375 608.125 316.875 616.625 318 626.25 303.875
+                629L297 631.125Q305.5 633.375 307.125 643.25 306.5 653.75 294.125 655.625L302.875 659.25Q324.875 660.5 323.625
+                667.75 319.625 681.125 307 682.375L228.875 682.25Q218 680.625 215.875 669.625L213.375 633.875C212.5 623.75 203.25
+                627.25 201 616.5ZM418.625 639.25 417.875 640.75C424.5 647.375 429.75 648.25 429.875 659.125 432.125 689.25 345.5
+                692.5 315.875 666.5Q318.125 657.375 334.625 652.125L335.625 645.875C333.625 644.75 332.125 643.625 330.75 642.5
+                325.125 638.5 323.75 634 323.75 629.125 323.25 601.25 395.375 600 426.125 615.375Q435.25 620.125 418.625
+                639.25ZM425.625 619.75Q428.375 610.375 444.875 608.75L524.25 606.5Q538.375 607.125 539 617.25 538.75 628.5 524
+                628.75L513.5 629Q503.5 627.875 502.875 636.25L500.5 666.875Q499.375 681.875 484.5 682.875L473.625 682.875Q461.25
+                681 461.75 664.75L461.625 639.375Q462.5 627.875 452.75 629 428 628.375 425.625 619.75ZM570.25 621.5Q571.125 605.875
+                586.25 606.125L601.5 606.875Q615 609.125 613.75 624.25L609.5 664.125Q608.625 682.25 592.5 682.75L580.625
+                682.75Q569.875 680.125 570.25 665.25ZM647.5 624.375Q639.375 607.375 660.5 606L672.25 606.125Q682.125 606.625 690.25
+                621.75L699.5 636Q704.25 642.75 708.25 635L718.5 614.5Q723.75 604.25 741.75 606.125 767.75 608 752 629L722.625
+                668.125Q719.25 683 700.125 682.375 689.5 683.5 679.625 667.875ZM758.875 661.875 788.625 614.375Q795.625 603.875
+                813.25 607.25 827.75 607.125 833.125 622.25L860.625 659.5Q868.625 666.875 873.5 656.75L872.125 674.875Q861.5 684.5
+                842.25 683C824.75 679.5 833.75 669.625 813.75 670.5L797.75 670.625C785.25 670.375 784.875 682.875 770.25
+                683.125Q747.375 681.75 758.875 661.875ZM867.625 621.375Q868 606.25 883.625 606.25L896.25 606.625Q912.125 608.625
+                908.5 628.625L906.5 649.125Q903.625 662.625 915.625 660.5L969.125 659Q985.375 658.875 984.875 670.5 985.375 681.875
+                970.875 682.25L884.125 682.375Q864 680.75 867.125 668.125ZM154.125 629.25Q142.375 630.125 150 635.375L186.25 633.5
+                196.5 629.5ZM261.625 629.75Q253 630.375 259.25 632.75L295 630.5ZM260.375 655.375Q252.25 656.25 257.875 660.75L302.5
+                658.75 294 655.75ZM369.5 629C375 631.875 385.875 634 397 634.375 395.75 624.625 365.75 624.75 369.5 629ZM335.75 646
+                334.875 652.5C349.5 654.25 348.75 663.375 376.625 662.875 392.75 660.5 381 656.75 370.375 654.75 353.625 651.5
+                342.625 650.375 335.75 646Z"/>
+          <!-- The bevels above K let the colour underneath show through.
+               The reflected edges brighten separately after the bounce. -->
+          <path id="k-tip" fill="#70715b" data-unlit="#6a6f5b"
+            data-fold="M70.25 351Q63 297.5 77 284.5L133 285.75Q143.25 294.75 144.5 326L148 359.75Q152.5 386.5 158 373L236.75
+                274Q242.75 271.5 248 271L296.25 276.75Q317.25 303.75 291 337.75L228.5 399.25Q209.5 418.75 228.25
+                433.5L323.25 523.5Q349 557.5 328.5 585.75L277.75 597.75Q274 596.75 268.25 596.75L170.5 487.5Q158.75 469
+                161.5 507.75L164.25 538.25Q170 589.75 157.5 604L112.25 612Q102 610.5 98.25 575.75Z"
+            d="M64.625 301Q59.375 293.625 80.375 292.625L130.5 294Q141.625 294.875 145.25 305.25L151.5 377.625Q152.375 389.875
+                159.875 379.875L231.75 285Q238.625 279.375 246.375 278.375L301 283.375Q316.875 286.25 309.25 301L205.625
+                408.125Q195.25 416.375 206 424.75L341 559Q349.625 572.25 333.625 577.25L279.25 589.25Q269.75 590.875 262
+                584.25L169.375 474.75Q157.125 459.25 160.75 482.875L169.375 582.25Q167.875 593.75 157.5 596.375L114.875 604.125Q103
+                605 99 593.75Z"/>
+          <path id="a-tip" fill-opacity=".75" fill="#61515b" data-unlit="#5a5059"
+            data-fold="M258.75 487.75 355.75 264.5Q359 263 364.25 259.5L409.5 272.75Q419.5 281.5 420.75 320.75 446 411 470.5 493
+                490 560.25 465.5 576.75L425.25 574Q416 567.5 413.75 552.25L405.5 518 318.5 510.75 296.25 551Q291 554.75 286
+                559.75L258.75 553.25Q242.75 534 258.75 487.75Z M365 422.25Q380 391 382.75 386.5 392.75 413.25 390.5
+                436L374.5 437.5Q363.25 438.5 365 422.25Z"
+            d="M246.25 531.25 351.125 277.75Q356.625 268.125 367.625 269L414 283Q429.125 288.625 418.125 311 447.5 423.375 480.125
+                530.125 489 560.75 474.25 564.5L424.75 564.125Q415 562.5 411.625 553.375L403.875 507.5 321.625 500.5 298.625
+                543.75Q292.75 552.125 282.25 551L256.625 545.875Q243.25 542 246.25 531.25ZM346.125 451.75Q380.625 379.5 384.125
+                381.5 391 416.875 395.375 452L391.75 455Q341 458 346.125 451.75Z"/>
+          <path id="n-tip" fill-opacity=".75" fill="#535865" data-unlit="#52555f"
+            data-fold="M440.5 342.5 494.5 327Q499 328.75 504 332.75L598.25 477.75Q609.75 502.5 609.25 467.5L606.5 373Q606.5 327
+                619.25 324.75L662.5 328.5Q676.75 331.25 675.5 384.25L669.75 565.5Q668.75 607.75 657.75 613.5L629.5
+                617.25Q624.5 617.75 617.5 611.25L522 497.5Q511 477.25 511.25 517.25L514 567Q514.75 607.25 505 615.5L470.5
+                620.25Q458.25 620.75 455.75 589L443.75 435.75Q440.75 394.25 432.5 380.25L432.75 347.75Q433.25 360 440.5
+                342.5Z"
+            d="M433.875 350.75 492.625 335.75Q500.125 335 507.375 341.75L597.25 487.375Q609.75 509.625 608.625 489.625L604.25
+                345.875Q605.875 334.5 615.625 333.125L668.75 335.75Q677.75 335.75 677.75 346.75L670.375 592Q667.375 601.875 658.625
+                604.5L629.25 608Q618.875 607.25 613.625 600.75L521 484.375Q510.375 470 511.75 488.25L516.5 593.125Q514.75 604.875
+                504.75 606.75L469.625 610.5Q458 610.875 454.25 600.5L439.125 392.875Q438.875 379.75 431.625 373.25L426.125
+                363.75Q423.125 356.875 433.875 350.75Z"/>
+          <path id="y-tip" fill-opacity=".75" fill="#53625e" data-unlit="#505a5a"
+            data-fold="M603.25 252.5Q608.5 241.75 666.25 240.5 674.5 238.5 680.5 247.75L722.25 341Q733 373 742 352.25L819
+                245.75Q825 242 829 242L859.75 250.5Q873.75 280.25 855.5 315L785.75 433.5Q779.5 444.75 776 468L772
+                508.25Q768.25 540.75 757.75 542L711.5 545.5Q695 546.75 697.25 490L697.25 465Q696 444.25 690 432.25L611.5
+                311.75Q594.25 282.25 603.25 252.5Z"
+            d="M598.625 256.5Q602.25 253.875 668.75 248.625 677.25 247.375 684.5 256.75L726.625 358.5Q733.25 380 741.75
+                363.625L813.75 258Q820 251.375 828.75 251.5L861.875 258.625Q877.875 262.875 868.25 278.875L784.375 429.25Q781.125
+                434 780.25 446.5L771.25 522.75Q767.125 531.75 758.25 535.125L709 538.25Q698.125 538 695.125 526.125L695
+                441.25Q695.75 432.25 686.625 419L596.625 271.875Q589.75 259.5 598.625 256.5Z"/>
+          <path id="last-a-tip" fill-opacity=".75" fill="#5b5263" data-unlit="#57515e"
+            data-fold="M719.25 548.5 826.5 377.75Q829.75 378.25 832.25 375.25L892.5 386Q902.75 394.75 907.75 422.25L985.75
+                555.5Q1004.75 603 984.5 619L927.5 619Q917.25 615.25 914.25 600.25L903.75 579.25 792.75 573.5 765 606Q760.5
+                610 754.75 610.75L719.75 605Q707.25 588 719.25 548.5Z M857.5 491.75Q864.5 472.25 870.25 489.25 877 480
+                871.75 508.25L859 507Q851.5 510.5 857.5 491.75Z"
+            d="M707.5 582.5 820.625 393.25Q827.5 386.875 835.625 387.125L896 398Q912.125 401.5 903.125 421.5L994.375 586.25Q1006
+                608.125 988 610.5L928.125 610.375Q916.75 608.625 913.625 599.75L901.75 568.5 794.75 562.75 768.5 596.125Q763.125
+                600.875 754 601.25L717 596.5Q704.5 593.5 707.5 582.5ZM824.5 523.125Q868 461.5 867.375 471.25 878.75 500.75 885.625
+                522.375L882.75 526Q818.5 528.5 824.5 523.125Z"/>
+          <path id="five-tip" fill-opacity=".75" fill="#634c4f" data-unlit="#5c4849"
+            data-fold="M987 451.75 997.375 306Q1001.62 260.125 1011.5 259.625L1060 259Q1067.75 263 1073.75 272.75L1080.25 273.375 1194.62
+                260.25Q1206.5 260 1207.38 303L1207.25 313Q1208.88 350.75 1198.12 363L1073 363.625Q1064.25 356.75 1058.12
+                386L1055.38 399Q1053.5 409.125 1061.88 404.25C1079.62 393.125 1101.5 390.375 1121.25 391.625 1191.25 393.625 1235.5
+                455 1241.5 529.5 1233 638.25 1180.5 701.625 1099.38 698.75 1042.62 700.375 994.875 657.375 981.375 600.75Q980.625
+                594.5 984.125 569.25L1003.75 549.25Q1015.75 541 1022.5 557.75C1044 587.5 1067 601.875 1100.75 602.625 1141.25
+                601.25 1163.5 570 1162.25 541.5 1164.25 507.75 1141.5 483.25 1108 480.625Q1072.25 480 1046.25 519.25 1041.25 526
+                1033.5 524.625L993.125 513.125Q983.875 497 987 451.75Z"
+            d="M983.75 482.875 998.5 282.125Q1001.75 269.125 1012.88 268.125L1060 268.125Q1071.75 270.25 1075 281.5L1075.38
+                283.375 1194.38 269.25Q1206.38 268.25 1208.88 282.5L1209.12 335.125Q1206.12 347 1193.75 347L1072.75 347Q1064.75
+                346.875 1063.75 355.25L1054.62 419.875Q1056.25 424 1058.88 423.625C1076.62 412 1098.5 406.25 1122.38 408.25 1194.12
+                412.75 1233.5 464 1239 538 1234.62 635.375 1179.62 688.875 1099.38 690.125 1043.62 689.5 1000 653.5 978.25
+                600.25Q974.25 590.75 982 584.25L1005.25 567.75Q1014.75 563 1022.5 571.5C1042.75 606.625 1069.12 623 1099.75 623.625
+                1139.38 622.75 1163.12 592.625 1162.5 543.75 1163.38 491.875 1137.62 468.75 1107.38 467.5Q1073.5 466.875 1049.62
+                506.625 1043.88 513 1034.5 511.875L994.375 501.25Q982.5 496.5 983.75 482.875Z"/>
+          <path id="four-tip" fill="url(#four-edge)" fill-rule="evenodd"
+            data-fold="M1224 532.25Q1282.62 410.375 1333.25 261.75 1337.75 250.875 1344.5 251L1395 268C1403.38 273.25 1406 292.5 1404.12
+                311.5L1400.5 329.25Q1394 351.75 1401 351.5L1429.5 355.125Q1441.25 360.5 1440.5 407.25L1437.75 493.75Q1436.75
+                518.625 1442.25 520.125L1468.75 519.25Q1483 520.5 1481.75 565.75L1481.75 576.75Q1483.12 615 1473.88 624.75L1444.5
+                625.5Q1434.5 621.25 1433 646.75L1432.25 651.5Q1432.12 679.375 1421.12 690.125L1381 697.375Q1368.75 694.875 1368.75
+                656.25L1368.5 649.75Q1366.5 620.875 1358.75 625.75L1241.75 624Q1234 616.125 1229.75 602.125L1221.88 569.75Q1219.25
+                553 1224 532.25ZM1318 504Q1337.62 465.625 1360.88 418.875 1366 403 1367.75 428.25L1368 502.75Q1366.75 525.5 1360.5
+                524.5L1320 526.375Q1307.62 529.25 1318 504Z"
+            d="M1216.75 551Q1284.25 418.75 1330 269.75 1334.88 261.625 1344.5 263L1394.5 278.625C1410 284.25 1409 289.875 1407.12
+                302.125L1384.38 355.25Q1379.88 364.25 1388.88 364.75L1429.5 368Q1441.25 370.375 1442.12 383L1437.25 530.125Q1436.88
+                538.875 1444.38 538L1466.88 537.25Q1484 537.375 1484 551.625L1484 595.875Q1484.62 611 1467.88 611.75L1443.62
+                612.25Q1435.12 611.625 1435 619.5L1433.5 663.5Q1432.25 675.875 1420 678.75L1382.75 685.75Q1367.75 687.125 1366.5
+                672.75L1366.25 622Q1367.25 611.875 1358 612L1243.12 612Q1233.38 610.5 1229.75 602.625L1215.12 559.25Q1214.38 555.25
+                1216.75 551ZM1292.38 539.125Q1328.38 476.25 1359 411.125 1366.38 396.875 1366.38 415.75L1366.38 530.875Q1367.88
+                543.5 1356.12 542.625L1296.75 545.75Q1289.25 545.75 1292.38 539.125Z"/>
+          <use href="#letters" class="paint"/>
+          <!-- A thin line of colour survives inside each compressed bevel. -->
+          <g id="flat-faces">
+            <g>
+              <path fill="#696e5b"
+                d="M45.25 463.75Q50.75 450 129.25 455.25L152.25 459.75Q275.25 451 318 460.25L224.25 458.75Q337.25 456 350.5
+                   472.25 338.25 480 168.25 472.5 151.75 481.75 80 478.25Z"/>
+              <path fill="#d7b38b"
+                d="M43 460.75 127.25 460.75 146.25 465Q284.75 458 324.75 461L150.25 467.5Q261.5 463.25 356.75 473.5L147.25
+                   467 162.5 472.25 86.5 472.5Z"/>
+            </g>
+            <g>
+              <path fill="#6d6b64"
+                d="M224 440.5Q368.75 412.75 492.25 437.25 501.25 456.5 398 445.5L380.25 444.5 341 445.75Q236.5 451.25 224
+                   440.5Z"/>
+              <path fill="#d17bc0"
+                d="M206 443Q287 436.75 355.25 431.75L417.25 432.25 509.5 443.25 428.75 443.25 388 435 328.75 440.25 290.75
+                   441.5Z"/>
+            </g>
+            <g>
+              <path fill="#657367"
+                d="M404 484Q417.25 470.5 617.25 487.5 621.25 474.75 672.75 478.25 723.5 475 693.75 501.25L634.75 499.25
+                   500.75 494.25Q491.25 504.25 425 500.25Z"/>
+              <path fill="#8cb9da"
+                d="M408 485.5Q447.5 480.75 632.25 492L623.75 484 704 484.25 693.75 494.5 629.75 494.25 485.25 488.5 494.75
+                   494.5 429.75 494.5Z"/>
+            </g>
+            <g>
+              <path fill="#647663"
+                d="M579 409.25Q617.5 393.25 733.75 406.25 879 395 881.5 411L786.25 419.75Q781.5 425 694.25 423L685.5 420.25Z"/>
+              <path fill="#8fe6c4"
+                d="M565.25 407.5Q648.75 403.25 724 411.25L914 404.5 785 414.25 772 417.25 691 417.25 690.75 413Z"/>
+            </g>
+            <g>
+              <path fill="#6a6f68"
+                d="M684.25 512Q741 500 829.75 499.25L868 500.25Q960.25 498.75 1012 511.5 990.5 524.25 866.75 514.5 715.5
+                   521.75 684.25 512Z"/>
+              <path fill="#b87ed9"
+                d="M658.75 514.5Q829 501.5 894 505.25L1034 513 924.25 513 877.75 508.25Z"/>
+            </g>
+            <g>
+              <path fill="#6d6456"
+                d="M957 497.25Q955.75 474 1062.75 484.25L1221.5 483.25Q1234.5 484 1241 488.5 1274 491.25 1269 499.75C1268.75
+                   516.5 1133 503.75 1023.5 508Q981.25 507 957 508Z"/>
+              <path fill="#c63948"
+                d="M960.75 496.75Q966.5 485.25 1027.75 487.75L1240 489.25 1044.75 491 1032 494.25 1202 493.25 1268 496.75
+                   1268 499.75 1206.5 503.5 951.25 503 1188 500.5 1194 495.25Z"/>
+            </g>
+            <g>
+              <path fill="#584543" fill-opacity=".73"
+                d="M1191.5 493.25Q1196 487 1214.25 485.25C1263.5 483.25 1323 470 1413.5 478L1439.75 479.5Q1458.5 477.75
+                   1467.25 488.75 1512.5 486 1503.5 496.25 1505.25 498.75 1462 498.5L1446.25 503.5 1382 503.75 1368.25 498.5
+                   1211.25 500.25Q1193.75 498 1191.5 493.25Z"/>
+              <path fill="#c33846"
+                d="M1191 492.75Q1204.25 489.25 1247 489 1346.25 476.25 1416 485L1460.25 485.75 1453.75 492.25 1502.75 492.5
+                   1503 494.5 1453.5 494.5 1447 497.5 1377.5 497.5 1378 485 1267.5 492.25 1378.25 492.25 1379 494 1195
+                   495.25Z"/>
+            </g>
+          </g>
+          <g class="shine">
+            <rect width="1594" height="722" fill="url(#shine)" mask="url(#faces)"/>
+            <!-- Each reflected edge stops at the inside of the adjacent
+                 bevel. The pink reflection only touches the foot of A. -->
+            <path fill="#df9a54" d="M263.25 490.5 246.25 532.25Q244 542 253.75 545.25L284.5 551.75
+              Q292.5 552.5 297.75 546L305.75 532.5 301 528 290.75 547 250.5 538.75 268.5 495.25Z"/>
+            <path fill="#d435b7" d="M442 421Q445.25 480 451.5 558.5L457.5 558.5 449.75 449Z"/>
+            <path fill="#618c9e" d="M638 341.25 645.5 341.75 670.75 383 669.5 390.5Z"/>
+            <path fill="#54f1b6" d="M771.25 476 738.75 530.5 747 529.25 769.75 491.5Z"/>
+            <path fill="#a443d7" d="M985.5 581.5 979 586.75Q971.75 590.75 975.5 598L979.75 604.5 987.5 604.75 982.75 592.25 988.75 588Z"/>
+            <!-- The fold between 5 and 4 traces the bevel of the 4.
+                 The two faces retain their separate reflections. -->
+            <path fill="#da2b3d" d="M1230 524Q1225.5 540.75 1215 550 1210.75 554.75 1215.5 562
+              1222.5 569.5 1225.25 587.25L1228 574.75 1223.5 558.25Q1222 555 1224.75 549.75L1231 537.5Z"/>
+          </g>
+        </svg>
+        <div class="countdown">
+          <span class="count-label" aria-hidden="true">CountDown</span>
+          <span class="count-edge" aria-hidden="true"></span>
+          <span class="count-title">カンヤ祭<span class="until">まで</span></span>
+          <span class="remaining"><span class="before">あと</span><strong>1</strong><span class="day">日</span></span>
+          <span class="open"><span>開</span><span>催</span><span>中</span></span>
+        </div>
+      </header>
+      <nav class="festival-nav" aria-label="メインメニュー">
+        <span class="nav-backing" aria-hidden="true">
+          <span class="nav-band"></span>
+          <span class="nav-rules"></span>
+          <span class="stack"></span>
+        </span>
+        <div class="walkers" aria-hidden="true">
+          <span class="pupil girl"></span>
+          <span class="pupil boy"></span>
+          <span class="pupil carrier"><span class="box"></span></span>
+          <span class="pupil porter"><span class="box"></span></span>
+        </div>
+        <button type="button"><span><span>TOP</span></span></button>
+        <button type="button"><span><span>日程案内</span></span></button>
+        <button type="button"><span><span>参加団体一覧</span></span></button>
+        <button type="button" class="directions"><span><span>交通アクセス</span></span></button>
+        <button type="button" class="two-lines"><span><span>来場者への</span> <span>お願い</span></span></button>
+        <button type="button" class="sale"><span><span>通信販売</span></span></button>
+        <button type="button"><span><span>リンク</span></span></button>
+      </nav>
+      <main>
+        <section class="welcome">
+          <div class="ink-window"><div>
+            <h2><span>ようこそ！</span><span>カンヤ祭特設ページへ</span></h2>
+          </div></div>
+          <img class="mascot" src="/assets/mascot.svg" width="126" height="140" alt="">
+          <p class="intro-copy">このホームページは、54回目を迎えます<br>神山高校文化祭を全面的にサポートする目的の<br>カンヤ祭公式ホームページです。<br>カンヤ祭に関する最新情報をお届けします！</p>
+        </section>
+        <section class="history">
+          <h2>
+            <span>更新履歴</span>
+            <span class="pupil" aria-hidden="true">
+              <svg viewBox="-36 0 72 96" width="72" height="96">
+                <ellipse cx=".15" cy="21.23" rx="11.72" ry="12.56"/>
+                <path d="M-2 31H3.5L5.1 52 11 66 -8 66 -3 49Z"/>
+                <path d="M-5 65H2.5L1.7 84Q0 89.5-2.9 85ZM2.5 65H11.5L9.5 84Q7 89 4.5 84Z"/>
+                <path d="M0 39Q-11 50-13.6 71" fill="none" stroke="currentColor" stroke-width="3.45" stroke-linecap="round"/>
+                <path class="wave" d="M1 39H39.25" stroke="currentColor" stroke-width="2.72" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h2>
+          <div class="log-paper">
+            <div class="ink-window"><div>
+              <ul class="updates">
+                <li><span>10月03日：来場者へのお願いを更新</span></li>
+                <li><span>10月03日：総務委員会ブログを更新</span></li>
+                <li><span>10月01日：総務委員会ブログを更新</span></li>
+                <li><span>09月27日：交通アクセス修正を更新</span></li>
+                <li><span>09月26日：総務委員会ブログを更新</span></li>
+                <li><span>09月24日：総務委員会ブログを更新</span></li>
+                <li><span>09月20日：販売コーナー開設！</span></li>
+              </ul>
+            </div></div>
+          </div>
+        </section>
+        <section class="contents">
+          <h2>
+            <span>その他Contents</span>
+            <span class="pupil girl" aria-hidden="true">
+              <svg viewBox="-36 0 72 96" width="72" height="96">
+                <ellipse cx="-.78" cy="23.7" rx="11.2" ry="12.54"/>
+                <path d="M-2.91 34H.58L3 52 12.25 71.75H-14.91L-4.83 51Z"/>
+                <path d="M-12.1 70H-3.35L-11.88 89.75Q-14.75 94.13-14.5 89ZM-7 70H2.25L1.4 90.85Q.6 94.75-1.35 91Z"/>
+                <path d="M-.75 40Q10.2 48.75 18.15 71" fill="none" stroke="currentColor" stroke-width="2.66" stroke-linecap="round"/>
+                <path class="wave" d="M-1.5 40H-36" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h2>
+          <div class="scrolls">
+            <div class="ink-window"><div>
+              <button class="blog" type="button">総務委員会Blog</button>
+            </div></div>
+            <span class="beads" aria-hidden="true"></span>
+            <div class="ink-window"><div>
+              <button class="board" type="button">カンヤ祭掲示板</button>
+            </div></div>
+            <span class="beads" aria-hidden="true"></span>
+            <div class="ink-window"><div>
+              <button class="contact" type="button">お問い合わせ</button>
+            </div></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

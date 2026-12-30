@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 192" fill="none" stroke="white" stroke-linecap="round">
+  <!-- The reflections move independently of the eight blue tiles.
+       Four rows of nine 48px cells, read from the click onwards.
+       Cells 8 and 9 have no visible reflection. -->
+  <style>
+    .fine { stroke-width: 1.25; opacity: .42; }
+    .soft { stroke-width: 2; opacity: .55; }
+    .lit { stroke-width: 2.2; opacity: .85; }
+    .bright { stroke-width: 3; opacity: .95; }
+    .flare { stroke-width: 4.3; }
+  </style>
+
+  <g transform="translate(0 0)">
+    <path class="fine" d="M8 20.5H14.5M23 38.5 29.5 38.5"/>
+    <path class="lit" d="M18 29H25"/>
+    <path class="bright" d="M16 38.5 14.5 42.5"/>
+  </g>
+  <g transform="translate(48 0)">
+    <path class="soft" d="M9.5 18H15.5M17 38H25.5"/>
+    <path class="lit" d="M24.5 18 29.5 18.5"/>
+    <path class="bright" d="M15 31 22.5 32M11 39.5 14 36.5"/>
+  </g>
+  <g transform="translate(96 0)">
+    <path class="lit" d="M11.5 16 20.5 17M28 33.5 34 34"/>
+    <path class="bright" d="M28.5 17 33 17.5M14 33.5 19.5 34"/>
+  </g>
+  <g transform="translate(144 0)">
+    <path class="soft" d="M11.5 14.5 19 15M32.5 35.5V42"/>
+    <path class="bright" d="M30.5 15.5 34.5 16.5"/>
+    <path class="lit" d="M20.5 36.5 29 35.5"/>
+  </g>
+  <g transform="translate(192 0)">
+    <path class="lit" d="M13.5 21 13 17M37 28 40 35"/>
+    <path class="soft" d="M11.5 14.5 19 10.5M24.5 9H30.5M24.5 41.5 28.5 39.5"/>
+    <path class="fine" d="M36 31 31.5 33"/>
+  </g>
+  <g transform="translate(240 0)">
+    <path class="lit" d="M12.5 13 16 15M35 28.5 33 31"/>
+    <path class="soft" d="M22.5 9.5 19 6M31 35 30.5 44M5.5 33.5H11.5"/>
+    <path class="fine" d="M27 12.5 33.5 13.5M16 33.5 15.5 29.5"/>
+  </g>
+  <g transform="translate(288 0)">
+    <path class="soft" d="M21.5 2.5 21.5 8M28.5 46.5 28 40"/>
+    <path class="lit" d="M15.5 15H20M33 33.5 36.5 40.5M8 31.5 7 27"/>
+    <path class="fine" d="M12 30.5H15"/>
+  </g>
+  <g transform="translate(336 0)">
+    <path class="soft" d="M17 17.5H22.5M1.5 22.5 8.5 20"/>
+    <path class="fine" d="M34.5 25.5H40.5"/>
+  </g>
+
+  <g transform="translate(48 48)">
+    <path class="soft" d="M4 23 12 26"/>
+    <path class="fine" d="M22 9.5V15"/>
+  </g>
+  <g transform="translate(96 48)">
+    <path class="soft" d="M22.5 2V9M18 9 19 15.5M19 17 16 19.5M27 37.5 25.5 43.5M28.5 30.5H35.5"/>
+    <path class="fine" d="M5.5 25.5 14 29M16.5 29 17.5 33.5"/>
+  </g>
+  <g transform="translate(144 48)">
+    <path class="fine" d="M4 18 13 17.5"/>
+    <path class="lit" d="M15.5 15.5V22"/>
+    <path class="soft" d="M19.5 9.5 21 3M34 32.5 35 34.5M24.5 38.5 20.5 46.5"/>
+  </g>
+  <g transform="translate(192 48)">
+    <path class="lit" d="M6.5 15.5 10.5 17.5"/>
+    <path class="bright" d="M13 19 12 23M17.5 8 25 4"/>
+    <path class="soft" d="M24 36 21 46"/>
+  </g>
+  <g transform="translate(240 48)">
+    <path class="lit" d="M25 2 23.5 11"/>
+    <path class="bright" d="M2.5 23.5 10.5 23"/>
+    <path class="soft" d="M34.5 24.5 35.5 23"/>
+  </g>
+  <g transform="translate(288 48)">
+    <path class="flare" d="M3 24 7 29.5"/>
+    <path class="soft" d="M9 28.5V34M26.5 10.5 30.5 9"/>
+    <path class="lit" d="M21 2.5 22 9.5M27 39.5 29.5 41.5"/>
+  </g>
+  <g transform="translate(336 48)">
+    <path class="lit" d="M9.5 17 16.5 13"/>
+    <path class="bright" d="M17.5 8.5 18.5 3.5"/>
+    <path class="fine" d="M30.5 32.5 36 31"/>
+    <path class="soft" d="M37.5 31 37 28.5M39 19 45 16.5"/>
+  </g>
+  <g transform="translate(384 48)">
+    <path class="lit" d="M14.5 15H20.5M5.5 27 6 33.5"/>
+    <path class="fine" d="M26 31 30 30.5M37 17.5H42.5"/>
+  </g>
+
+  <g transform="translate(0 96)">
+    <path class="fine" d="M17 18H23.5M4.5 24.5 12.5 27M40.5 22.5 46.5 21"/>
+  </g>
+  <g transform="translate(48 96)">
+    <path class="lit" d="M20 21H27.5M18.5 39 25 39.5"/>
+    <path class="soft" d="M20 26H26.5M33 12 39 7.5M38 7 43.5 11"/>
+    <path class="fine" d="M33 21H40.5"/>
+  </g>
+  <g transform="translate(96 96)">
+    <path class="soft" d="M31.5 10.5 37.5 5M9.5 32 15.5 38M20 39.5H25.5"/>
+    <path class="lit" d="M36.5 5 41.5 9.5"/>
+  </g>
+  <g transform="translate(144 96)">
+    <path class="soft" d="M10.5 26.5H17M25.5 27.5H33M15.5 22H21M29 22.5H35"/>
+    <path class="lit" d="M12 34.5 17 38.5M16.5 38 14.5 42.5M34.5 4.5 40 8"/>
+  </g>
+  <g transform="translate(192 96)">
+    <path class="lit" d="M12.5 29 19 29.5M28.5 29.5 35.5 30M14 35.5 18.5 39"/>
+    <path class="soft" d="M27.5 20H32M13.5 19.5 18.5 20"/>
+    <path class="bright" d="M32.5 3 37 6.5"/>
+  </g>
+  <g transform="translate(240 96)">
+    <path class="lit" d="M25.5 17H30.5"/>
+    <path class="bright" d="M17 32 22.5 32.5M31.5 3 34.5 7"/>
+    <path class="soft" d="M10 17.5 17.5 18M29.5 31.5H35M37.5 13.5 43.5 12"/>
+  </g>
+  <g transform="translate(288 96)">
+    <path class="bright" d="M24 14.5 27.5 15.5M17 34.5H24.5"/>
+    <path class="lit" d="M34.5 12 40 10M28.5 2 32.5 7"/>
+    <path class="soft" d="M30 35 35 32.5"/>
+  </g>
+  <g transform="translate(336 96)">
+    <path class="lit" d="M28.5 5.5 36 7.5M34.5 9.5 41 11M18.5 35H26.5"/>
+    <path class="soft" d="M35 22.5H40.5M12.5 30.5 17 35"/>
+    <path class="fine" d="M23.5 14.5 30 15"/>
+  </g>
+  <g transform="translate(384 96)">
+    <path class="lit" d="M31.5 6 39.5 13M15.5 33 19.5 36M18.5 35V39.5M28 34H22"/>
+    <path class="soft" d="M27 8V13.5"/>
+  </g>
+
+  <g transform="translate(0 144)">
+    <path class="soft" d="M28.5 3 31.5 8M32.5 9 38 13.5M31 12H37M20.5 37 20 40M16 23V30M33 14.5 33.5 19.5"/>
+    <path class="lit" d="M23.5 31.5 30.5 31M14.5 35.5 20.5 36"/>
+    <path class="fine" d="M31 16V22"/>
+  </g>
+  <g transform="translate(48 144)">
+    <path class="fine" d="M27.5 4.5 32 7M21.5 38V33"/>
+    <path class="soft" d="M32 7 31.5 14M32 28.5 32 34.5M18 25.5V31M19 30 13 29.5M22 17 19 14M30.5 16 31.5 21.5"/>
+    <path class="lit" d="M31 15 36.5 15.5M25.5 29.5 30.5 29M15 38 22.5 39"/>
+  </g>
+  <g transform="translate(96 144)">
+    <path class="lit" d="M28 12V19.5M28.5 19H35M20 29 21 34.5M17 39H24.5"/>
+    <path class="soft" d="M29 34.5V28M28 27.5H34M15.5 28H20M14.5 19.5 20 20.5M20 20.5V14.5M34.5 14.5 38.5 11.5"/>
+    <path class="fine" d="M28.5 4 31.5 5.5M39 11 42.5 13"/>
+  </g>
+  <g transform="translate(144 144)">
+    <path class="soft" d="M25 21.5H32.5M25.5 25.5 25 32M18.5 39H25M33.5 11.5 38.5 7.5M38 7.5 41.5 11M11.5 33.5 14.5 36.5"/>
+    <path class="fine" d="M16 25H21.5M22 24.5V17.5M24.5 34.5 25 39"/>
+  </g>
+  <g transform="translate(192 144)">
+    <path class="soft" d="M22 29.5V23.5M22 25H29M23.5 25V20M11.5 34.5 15 38M20.5 39 26 38.5"/>
+    <path class="lit" d="M32.5 9.5 36.5 5.5M36 6 40 8.5"/>
+  </g>
+  <g transform="translate(240 144)">
+    <path class="soft" d="M20 23V28.5M27 9.5V15.5M26 34 26.5 39M33 23H37.5M12.5 36.5 17.5 39.5M35.5 12.5 38.5 8"/>
+    <path class="lit" d="M20 28.5H27M27.5 28.5V21M27 21.5 21.5 21M16.5 39 20.5 40.5M21 39 20.5 34.5M34.5 4.5 39 7.5"/>
+    <path class="fine" d="M19.5 17.5V23"/>
+  </g>
+  <g transform="translate(288 144)">
+    <path class="lit" d="M24.5 18.5H30M29.5 15.5V12M34.5 11 37 5.5M37.5 6 32.5 3M29.5 24.5 30 30.5"/>
+    <path class="bright" d="M17 30.5 23.5 31M18 34V39.5"/>
+    <path class="soft" d="M18.5 16.5 18 24M22 44V38.5M29.5 35 30.5 38.5"/>
+  </g>
+  <g transform="translate(336 144)">
+    <path class="lit" d="M26 17 32 16.5M31.5 15 32.5 10.5M31.5 4 35 5.5M15.5 31 20 33.5M16 38H21M31 27.5 31.5 32"/>
+    <path class="soft" d="M31.5 20V15M15.5 33 14.5 37"/>
+  </g>
+  <g transform="translate(384 144)">
+    <path class="lit" d="M29 15.5 34.5 15M15 33 18.5 36.5M16 37.5 15 44.5"/>
+    <path class="soft" d="M36 14.5 41 12M30 5.5 32.5 6M21.5 15 18 12M19.5 38 25 36M34 21 33.5 15.5M24.5 34.5H30.5"/>
+  </g>
+</svg>

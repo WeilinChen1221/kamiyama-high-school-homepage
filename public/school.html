@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja" data-page="school">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>県立神山高等学校 ホームページ</title>
+  <link rel="icon" href="/assets/crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/school.css">
+  <script src="/screen.js"></script>
+  <script type="module" src="/school.js"></script>
+</head>
+<body>
+  <div class="viewport">
+    <main class="screen school-screen">
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="school-lens" x="-2%" y="-4%" width="104%" height="108%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="3" edgeMode="none" kernelMatrix="4 6 4  6 9 6  4 6 4"/>
+        </filter>
+        <!-- The centre of a brush stroke stays dark. Lighten the ink
+             near the paper, keeping the fine white rim in the font. -->
+        <filter id="brush" x="-2%" y="-12%" width="104%" height="124%" color-interpolation-filters="sRGB">
+          <feFlood flood-color="#d2d1ce" result="paper"/>
+          <feComposite in="SourceGraphic" in2="paper" operator="over"/>
+          <feGaussianBlur stdDeviation="3.789"/>
+          <feOffset dx="1.05" dy="0.083"/>
+          <feColorMatrix values="0 0 0 0 1  0 0 0 0 .99  0 0 0 0 .99  0.07816 0.15902 0.03232 0 -0.04075"/>
+          <feComposite in2="SourceGraphic" operator="atop"/>
+          <feDropShadow dx="1.298" dy="1.673" stdDeviation="3.962" flood-color="#302844" flood-opacity="0.533"/>
+        </filter>
+        <filter id="brush-lens" x="-2%" y="-8%" width="104%" height="116%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="5" edgeMode="none"
+            kernelMatrix="1 4 8 4 1  4 22 44 22 4  10 48 95 48 10  4 22 44 22 4  1 4 8 4 1"/>
+        </filter>
+        <filter id="greeting-lens" x="-2%" y="-12%" width="104%" height="124%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix edgeMode="none" order="5"
+            kernelMatrix="8 4 7 0 6  5 25 52 10 11  8 48 88 34 16  4 18 41 11 14  6 0 11 4 18"/>
+        </filter>
+        <filter id="cord-lens" x="-2%" y="-4%" width="104%" height="108%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="3" edgeMode="none" kernelMatrix="1 2 1  2 4 2  1 2 1"/>
+        </filter>
+        <filter id="notice-lens" x="-2%" y="-4%" width="104%" height="108%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="5" edgeMode="none"
+            kernelMatrix="4 42 88 42 4   42 441 924 441 42   88 924 1936 924 88   42 441 924 441 42   4 42 88 42 4"/>
+        </filter>
+        <!-- The two dates fall on opposite sides of the pixel grid. -->
+        <filter id="date-down" x="-2%" y="-8%" width="104%" height="116%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="1 3" edgeMode="none" kernelMatrix="0 33 17"/>
+        </filter>
+        <filter id="date-up" x="-2%" y="-8%" width="104%" height="116%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="1 3" edgeMode="none" kernelMatrix="7 43 0"/>
+        </filter>
+        <!-- The light around the lettering comes from the text shadow.
+             The wood and the strokes share a narrower horizontal blur. -->
+        <filter id="sign-lens" x="-8%" y="-12%" width="116%" height="124%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="5" edgeMode="none"
+            kernelMatrix="3 57 150 57 3   25 475 1250 475 25   50 950 2500 950 50   25 475 1250 475 25   3 57 150 57 3"/>
+        </filter>
+        <filter id="wood-lens" x="-8%" y="-12%" width="116%" height="124%" color-interpolation-filters="sRGB">
+          <feConvolveMatrix order="5" edgeMode="none"
+            kernelMatrix="1 4.5 10 4.5 1   6 27 60 27 6   10 45 100 45 10   6 27 60 27 6   1 4.5 10 4.5 1"/>
+        </filter>
+      </svg>
+      <header>
+        <h1><img src="/assets/crest.svg" width="160" height="160" alt=""><span>県立神山高等学校</span></h1>
+        <p>ようこそ神高ホームページへ</p>
+        <nav aria-label="サイトメニュー">
+          <button type="button">TOP</button>
+          <button type="button">サイトマップ</button>
+          <button type="button" lang="en">English</button>
+        </nav>
+      </header>
+      <div class="school-content">
+        <nav class="directory" aria-label="学校案内">
+          <button type="button"><span>学校</span></button>
+          <button type="button"><span>課外活動紹介</span></button>
+          <button type="button">行事</button>
+          <button type="button">部活動</button>
+          <button type="button">保護者の方へ</button>
+          <button type="button">学校長より</button>
+        </nav>
+        <section class="bulletin">
+          <h2>お知らせ</h2>
+          <article>
+            <h3><span>NEW</span><time datetime="10-03">10月03日</time></h3>
+            <div class="news">
+              <p>いよいよ恒例のカンヤ祭を明日から開<br>催致します。<br>ご家族、ご友人の方をお誘いの上ぜひ<br>ご来場ください。</p>
+              <p>日程　10月4日～10月6日</p>
+              <p>＊詳細はカンヤ祭特設ページへ<br><button type="button">カンヤ祭とは</button></p>
+            </div>
+          </article>
+          <article>
+            <h3><time datetime="10-27">10月27日</time></h3>
+            <p class="news">保護者会からのお知らせを更新<br>しました</p>
+          </article>
+        </section>
+      </div>
+      <a class="festival-sign" href="/" aria-label="文化祭特設ページ こちらから">
+        <span class="hanging">
+          <svg viewBox="0 0 414 86" aria-hidden="true">
+            <path d="M31 85.67 212.26 -1.16 391 85.06" fill="none" stroke="#392f27" stroke-width="1.48"/>
+          </svg>
+          <span class="wood">文化祭特設ページ<span>こちらから</span></span>
+        </span>
+      </a>
+      <span class="pin" aria-hidden="true"></span>
+    </main>
+  </div>
+</body>
+</html>

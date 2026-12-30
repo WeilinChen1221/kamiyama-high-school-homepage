@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 49">
+  <style>
+    #board:target { fill: #2f2b27; color: #d1d1cf; }
+    #blank:target { fill: #4d4d4c; color: #dad9d9; transform: translateY(.15px); }
+  </style>
+  <g id="board" fill="#31363e" color="#d2d2d5">
+    <g id="blank">
+      <path d="M0.13 3.08Q-0.31 0.24 4.73 1.01L33.51 21.47Q36.19 25.3 32.55 26.6L23.97 28.32 32.54 41.32
+        Q33.85 44.92 30.69 46.35L27.21 48.91Q23.11 49.24 22.68 46.92L15.23 34.57 10.37 41.66Q5.01 43.59 4.87 40.06Z"/>
+      <path fill="currentColor" d="M2.15 3.04 31.34 23.81 18.62 27 29.39 43.51 24.96 46.65 14.69 29.41 6.85 40.02Z"/>
+    </g>
+  </g>
+</svg>

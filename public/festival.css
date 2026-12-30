@@ -1,0 +1,1672 @@
+@font-face { font-family: Calendar; src: url('/fonts/calendar.woff2') format('woff2'); }
+@font-face { font-family: Raised; src: url('/fonts/raised.woff2') format('woff2'); }
+@font-face { font-family: KanyaTitle; src: url('/fonts/masthead.woff2') format('woff2'); }
+@font-face { font-family: KanyaMenu; src: url('/fonts/nav.woff2') format('woff2'); }
+@font-face { font-family: Directions; src: url('/fonts/directions.woff2') format('woff2'); }
+@font-face {
+  font-family: KanyaWelcome;
+  src: url('/fonts/welcome.woff2') format('woff2');
+  ascent-override: calc(100% * 71 / 84);
+  descent-override: calc(100% * 13 / 84);
+}
+@font-face { font-family: KanyaCopy; src: url('/fonts/intro.woff2') format('woff2'); }
+@font-face { font-family: KanyaHead; src: url('/fonts/contents.woff2') format('woff2'); }
+@font-face {
+  font-family: KanyaLog;
+  src: url('/fonts/history.woff2') format('woff2');
+  ascent-override: calc(100% * 38 / 45);
+  descent-override: calc(100% * 7 / 45);
+}
+@font-face { font-family: KanyaScroll; src: url('/fonts/scroll.woff2') format('woff2'); }
+@font-face { font-family: KanyaCount; src: url('/fonts/countdown.woff2') format('woff2'); }
+@font-face {
+  font-family: SchoolLink;
+  src: url('/fonts/return.woff2') format('woff2');
+  ascent-override: 86%;
+  descent-override: 14%;
+}
+
+/* The festival grille was measured at two intensities. Hard light
+   softens the bright stripes over the pale lettering and panels. */
+[data-page="festival"]:not([data-view]) body::before { mix-blend-mode: hard-light; }
+[data-episode="15"] {
+  background: radial-gradient(ellipse 72% 93% at 90% -4%, #4d4844, #413f3f 57%, #3b3a3b) fixed;
+}
+[data-episode="15"]:not([data-view]) body::before {
+  background-image: image-set(url('/assets/daylight-dark.png') var(--sample-density), url('/assets/daylight-dark@2x.png') var(--pair-density));
+}
+[data-episode="15"]:not([data-view]) body::after {
+  background-image: image-set(url('/assets/daylight-light.png') var(--sample-density), url('/assets/daylight-light@2x.png') var(--pair-density));
+}
+/* In the wider shot the darks lift slightly more on the sunlit side.
+   The highlight limit is the same across the page. Leave the pointer
+   and monitor grille outside these two layers. */
+[data-episode="15"]:not([data-view]) .page::before,
+[data-episode="15"]:not([data-view]) .page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+[data-episode="15"]:not([data-view]) .page::before {
+  /* Leave a pixel for the partially covered column at each edge when
+     the 1594px page is scaled into the camera's fractional viewport. */
+  outline: 1px solid transparent;
+  background: radial-gradient(ellipse 675px 260px at 1320px 1140px, #101010, transparent),
+              linear-gradient(#0d0d0d 1120px, #0c0c0c 1380px);
+  mix-blend-mode: plus-lighter;
+}
+[data-episode="15"]:not([data-view]) .page::after {
+  background: #eaeaea;
+  mix-blend-mode: darken;
+}
+/* Light from the upper right of the monitor in the wider festival shot. */
+[data-episode="15"]:not([data-view]) .festival-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 880px 256px at 885px 585px, #060709, transparent),
+              linear-gradient(90deg, #020000, #0c0500);
+  background-blend-mode: screen;
+  mix-blend-mode: plus-lighter;
+}
+/* Gecko repaints the gradients over the full sheet at each step.
+   Keep the two blends in place and cache the gradients as SVG. */
+@supports (-moz-appearance: none) {
+  /* Gecko snaps both edges inwards. Restore the thin line of light
+     where the sky just meets the dark surround. */
+  [data-episode="15"]:not([data-view]) .page { outline: 1px solid #7f8c99; }
+  [data-episode="15"]:not([data-view]) .page::before {
+    background: url('/assets/lift.svg') no-repeat;
+  }
+  [data-episode="15"]:not([data-view]) .festival-header::after {
+    background: url('/assets/sun.svg') no-repeat;
+    background-blend-mode: normal;
+  }
+}
+/* Preserve the horizontal scroll range during resize just as the
+   shared viewport does vertically. */
+[data-view="closeup"] .viewport {
+  width: calc(var(--width) * var(--zoom) + max(0px, 100vw - var(--view-width, 100vw)));
+}
+/* The enlarged sheet fills the horizontal scroll range. Anchoring the
+   left edge directly avoids rounding its centre a second time. */
+[data-view="closeup"] .screen {
+  transform: scale(var(--zoom));
+  transform-origin: top left;
+}
+[data-episode="15"] .screen {
+  translate: var(--paper-x, 0px) var(--paper-y, 0px);
+}
+/* Keep the 1080-line raster in step with the 1920 columns. The camera
+   scales with width, so tall screens reveal more rows of the same size.
+   All five strips have to start on the same scan line. */
+[data-view="closeup"] { --raster-height: 56.25vw; }
+@media (forced-colors: none) {
+  [data-view="closeup"]::before, [data-view="closeup"]::after,
+  [data-view="closeup"] .viewport::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-position: center top;
+    background-size: 1px var(--raster-height);
+  }
+  /* Dim first so the bend in overlay follows the exposure of the
+     paper. Colour dodge restores the highlights after the scan line. */
+  [data-view="closeup"]::before {
+    z-index: 17;
+    background-image: image-set(url('/assets/row-dim.png') var(--sample-density), url('/assets/row-dim@2x.png') var(--pair-density));
+    mix-blend-mode: multiply;
+  }
+  [data-view="closeup"]::after {
+    z-index: 18;
+    background-image: image-set(url('/assets/row-tone.png') var(--sample-density), url('/assets/row-tone@2x.png') var(--pair-density));
+    mix-blend-mode: overlay;
+  }
+  [data-view="closeup"] .viewport::before {
+    z-index: 19;
+    background-image: image-set(url('/assets/row-lift.png') var(--sample-density), url('/assets/row-lift@2x.png') var(--pair-density));
+    mix-blend-mode: color-dodge;
+  }
+  /* At 4K, tiling five full-screen blend surfaces can leave the first
+     hover partly unpainted. The three row-only passes are uniform along
+     x. Rasterise one column at the original line spacing, then expand it
+     in the compositor. Stretching the image itself averages the lines. */
+  @media (width > 1920px), (width >= 1600px) and (resolution >= 2dppx) {
+    @supports (transform: scaleX(calc(100vw / 1px))) {
+      [data-view="closeup"]::before, [data-view="closeup"]::after,
+      [data-view="closeup"] .viewport::before {
+        width: 1px;
+        transform-origin: left;
+        transform: scaleX(calc(100vw / 1px));
+        will-change: transform;
+      }
+    }
+  }
+}
+[data-view="closeup"] body::before, [data-view="closeup"] body::after {
+  background-position: center top;
+  background-size: 100% 1px, 1px var(--raster-height);
+  /* The strips straddle 128. Their difference adds the row and
+     column amplitudes without flattening the intersections. */
+  background-blend-mode: difference;
+  opacity: 1;
+}
+[data-view="closeup"] body::before {
+  background-image:
+    image-set(url('/assets/column-dark.png') var(--sample-density), url('/assets/column-dark@2x.png') var(--pair-density)),
+    image-set(url('/assets/row-dark.png') var(--sample-density), url('/assets/row-dark@2x.png') var(--pair-density));
+  mix-blend-mode: difference;
+}
+[data-view="closeup"] body::after {
+  background-image:
+    image-set(url('/assets/column-light.png') var(--sample-density), url('/assets/column-light@2x.png') var(--pair-density)),
+    image-set(url('/assets/row-light.png') var(--sample-density), url('/assets/row-light@2x.png') var(--pair-density));
+  mix-blend-mode: plus-lighter;
+}
+.page {
+  white-space: nowrap;
+}
+/* This strip cancels the residual grille in the enlarged sky. Share
+   its sampling with the sky behind the moving cutouts. On Gecko a
+   full-sheet blend would repaint every frame and miss the 24 Hz cadence. */
+@supports not (-moz-appearance: none) {
+  [data-episode="15"]:not([data-view]) .page,
+  [data-episode="15"]:not([data-view]) .arc-window::before {
+    background-image: url('/assets/sky-balance.png'), url('/assets/chains.png');
+    background-size: 100% 100%, 100% var(--height);
+    background-repeat: no-repeat;
+    background-blend-mode: overlay, normal;
+  }
+  /* Register the bare sky independently. The paper below the ribbon
+     already follows the original grid, even through its translucent edge. */
+  [data-episode="15"]:not([data-view]) .arc-window::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 956px;
+    background-position: center top, -.05px .45px;
+  }
+}
+[data-view="closeup"] .page {
+  /* Keep the small glows local. At 5× the full sheet of paper
+     is over 8,000 pixels wide. Its right edge anchors the chain.
+     Sample the inverse grille at the same position and size as the
+     sky, before the wash, cutouts and screen-space scan lines. */
+  --chain-size: calc(100% + 5.5px) calc(100% + .47px);
+  background:
+    radial-gradient(ellipse closest-side, #65cfff60, transparent) 1273px 1100px / 74px 14px no-repeat,
+    radial-gradient(ellipse closest-side, #ffcc661d 25%, transparent) 1363px 1092px / 66px 30px no-repeat,
+    radial-gradient(ellipse closest-side, #99b54419 28%, transparent) 1350px 1060px / 116px 42px no-repeat,
+    radial-gradient(ellipse closest-side, #b6c7ff18 18%, transparent) 1208px 631px / 500px 492px no-repeat,
+    url('/assets/wash.svg') right top / 128px 100% repeat-x,
+    url('/assets/sky-balance.png') right top / var(--chain-size) no-repeat,
+    #82a7cd url('/assets/chains.png') right top / var(--chain-size) no-repeat;
+  background-blend-mode: normal, normal, normal, normal, normal, overlay, normal;
+}
+[data-view="closeup"] main { filter: brightness(.958) blur(1.15px); }
+/* During the handover only the lit sky is visible. Zero opacity also
+   avoids rasterising the hidden filters on the very first paint. */
+[data-enter] .page > :not(.lights, .arc-window) { visibility: hidden; opacity: 0; }
+[data-enter] .lower-arc { transform: rotate(3.375deg); }
+.festival-header {
+  position: relative;
+  height: 955px;
+  overflow: clip;
+}
+.school-return {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  position: absolute;
+  right: 24px;
+  top: 0;
+  font: 50px/1 SchoolLink, serif;
+  /* The blue sky shows a cyan fringe to the left of the dark brush. */
+  color: #000001a7;
+  text-shadow: -1px 0 #0057bd15, 1px 0 #9f928950;
+  filter: blur(1px);
+}
+.school-return:is(:hover,:focus-visible) { color: #50396b; }
+.masthead, [data-paired] .festival-header .ink-window {
+  position: absolute;
+  left: 188px;
+  top: 144px;
+}
+/* Keep the sample bounds stable while the 1174.23px title face loads. */
+[data-paired] .festival-header .ink-window { width: 1175px; }
+[data-paired] .masthead { position: static; white-space: nowrap; }
+.masthead {
+  font: 90px/1 KanyaTitle, sans-serif;
+  color: #8c82e3;
+  -webkit-text-stroke: 1.55px #515373;
+  filter: url('#masthead-lens') opacity(.947) var(--chroma,);
+}
+.bubble {
+  position: absolute;
+  z-index: -2;
+  left: 962px;
+  top: -280px;
+  width: 960px;
+  height: 1196px;
+  transform-origin: 905px 353px;
+  background: url('/assets/bubble.svg') center / contain no-repeat;
+}
+[data-episode="15"]:not([data-view]) .bubble {
+  background-image: url('/assets/bubble.svg#daylight');
+}
+/* The paper picks up colour from the title and the countdown.
+   Keep that light behind the ink as the header comes into view. */
+.reflected-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse closest-side, #ffe4a70c, transparent) -82px 243px / 594px 468px no-repeat,
+    radial-gradient(ellipse closest-side, #eb5c0807, transparent) 800px 164px / 460px 714px no-repeat,
+    radial-gradient(ellipse closest-side, #ffb4920d, transparent) 967px 128px / 624px 724px no-repeat,
+    radial-gradient(ellipse closest-side, #ffb4b90c, transparent) 398px 690px / 1418px 554px no-repeat,
+    radial-gradient(ellipse closest-side, #76773709, transparent) 1386px -24px / 364px 1058px no-repeat,
+    radial-gradient(ellipse closest-side, #ffa99203, transparent) -596px 12px / 2420px 1212px no-repeat;
+}
+[data-episode="15"] .reflected-light {
+  background:
+    radial-gradient(ellipse closest-side, #ffffae14, transparent) -143px 56px / 776px 628px no-repeat,
+    radial-gradient(ellipse closest-side, #ff7c0017, transparent) 695px 315px / 530px 356px no-repeat,
+    radial-gradient(ellipse closest-side, #ffbf8920, transparent) 1045px 197px / 562px 506px no-repeat,
+    radial-gradient(ellipse closest-side, #fff9ff07, transparent) 788px 430px / 1124px 530px no-repeat,
+    radial-gradient(ellipse closest-side, #207eff06, transparent) -714px 772px / 1798px 274px no-repeat,
+    radial-gradient(ellipse closest-side, #0e81d50b, transparent) 1175px 642px / 990px 510px no-repeat;
+}
+[data-view] .reflected-light { display: none; }
+.countdown {
+  position: absolute;
+  left: 703px;
+  top: 700px;
+  width: 800px;
+  height: 235px;
+  filter: blur(1.05px);
+  font-family: Calendar, sans-serif;
+}
+.countdown :where(span, strong) { display: block; position: absolute; }
+.countdown .until { position: static; display: inline; }
+.count-label, .count-edge, .count-strip {
+  left: 0;
+  top: 62.22px;
+  translate: .4px;
+  transform-origin: left center;
+  font-size: 140px;
+  opacity: .94;
+}
+/* Lift the blue channel without flattening the clouds behind it.
+   The grey outline and its faint warm tint sit above this blend. */
+.count-label, .count-strip.face { color: #0000e6; mix-blend-mode: lighten; }
+.count-edge, .count-strip.edge {
+  color: #ff9fbf0b;
+  -webkit-text-stroke: 2.12px #86898a;
+}
+.count-strip { opacity: 0; }
+.count-edge, .count-strip {
+  user-select: none;
+  pointer-events: none;
+}
+.count-edge::before, .count-strip::before { content: attr(data-label); }
+/* Filtering the parent would isolate the label from the sky. */
+html:not([data-episode]) .countdown { filter: none; }
+html:not([data-episode]) .countdown > span { filter: blur(1.05px); }
+/* Give the blur a real paint area. A zero-size layer can lose 1日 on
+   the first frame back in view. Leave the text behind it selectable. */
+.remaining { inset: 0; pointer-events: none; }
+.remaining > * { pointer-events: auto; }
+.count-title {
+  left: 82.7px;
+  top: 31.91px;
+  color: #e3bae1;
+  font: 98px/1 KanyaCount, sans-serif;
+  paint-order: stroke fill;
+  -webkit-text-stroke: var(--count-rim, 3.27px #6e6472);
+}
+.countdown .open, [data-episode="15"] :is(.until, .remaining) { display: none; }
+[data-episode="15"] .countdown .open {
+  display: block;
+  left: 346.8px;
+  top: 53.45px;
+  font: 140px/1 Calendar, sans-serif;
+}
+/* Keep the individually positioned characters on one line when copied. */
+.open span { display: inline-block; position: static; vertical-align: top; }
+/* The wider view shows a pale bevel inside each letter. Use the
+   three-plane alternate here, keeping the orange face selectable. */
+html:not([data-view]) .countdown .open {
+  filter: url(#raised-lens);
+  color: #d2967e;
+  font-family: Raised, Calendar, sans-serif;
+}
+html:not([data-view]) .open span { translate: .4px; }
+html:not([data-view]) .open span:nth-child(2) { translate: .8px; color: #d0957e; }
+html:not([data-view]) .open span:last-child { color: #d28c70; }
+/* The insert catches the tips of all three shadows above the walkers.
+   The tilted letters fan out and come to rest on a common baseline. */
+[data-view] .countdown { filter: blur(.75px); }
+[data-view] .countdown .open {
+  color: #d3947c;
+  text-shadow: -4.2px 0 .8px #e3d6cb, -1px -1.6px .7px #fff9e62a, 3px 2px 1.6px #92554290;
+  filter: drop-shadow(6px 18px .25px #b69e8690);
+}
+[data-view] .open span { transform-origin: left bottom; }
+[data-view] .open span:first-child { transform: translate(-1px, -1.05px) scaleX(1.012) skewY(5deg); }
+[data-view] .open span:nth-child(2) { translate: .45px; transform: translate(36.4px, 18.4px) skewY(-6.5deg); }
+[data-view] .open span:last-child { color: #d18d70; transform: translate(52.4px, 5.35px); }
+[data-episode="15"] .count-title {
+  color: #e6bce4;
+  -webkit-text-stroke: 3.13px #6c606e;
+}
+:where(html[data-detail]) {
+  &:not([data-episode]) .countdown .count-title { filter: url('#count-lens') var(--chroma,); }
+  &:not([data-episode]) .countdown .remaining { filter: blur(1.05px) var(--chroma,); }
+  /* Keep the outlined title, translucent label and bevel on separate
+     layers. Only the raised letters need the second pass. */
+  &[data-episode="15"]:not([data-view]) .countdown { filter: none; }
+  &[data-episode="15"]:not([data-view]) .count-label { --soften: blur(1.36px); }
+  &[data-episode="15"]:not([data-view]) .count-title {
+    -webkit-text-stroke: 3.24px #6b6876;
+    filter: url('#wide-count-lens') var(--chroma,);
+  }
+  &[data-episode="15"]:not([data-view]) .countdown .open {
+    filter: url('#wide-raised-lens') var(--chroma,);
+  }
+  /* At 1× WebKit rounds the outlined text and its shadow together.
+     Keep the correction local to the lettering in each wide shot. */
+  @supports (font: -apple-system-body) {
+    @media (resolution: 1dppx) {
+      &:not([data-episode]) .countdown .count-title { translate: .2px; }
+      &[data-episode="15"]:not([data-view]) .count-title { translate: .25px .26px; }
+    }
+  }
+  /* At this scale Blink rounds the colour glyphs to whole pixels.
+     WebKit and Gecko keep the fractional baseline. */
+  @supports (font: -apple-system-body) or (-moz-appearance: none) {
+    &:not([data-view]) .open span:first-child { translate: .09px .25px; }
+    &:not([data-view]) .open span:nth-child(2) { translate: .44px .25px; }
+    &:not([data-view]) .open span:last-child { translate: .4px .21px; }
+  }
+}
+[data-episode="15"] .count-label {
+  color: transparent;
+  background-clip: text;
+  mix-blend-mode: normal;
+}
+[data-view] .count-label {
+  background-image: linear-gradient(90deg, #a0a0cc 33%, #b0a0b9 58%, #9697e7 91%);
+  -webkit-text-stroke: 2.1px #828377;
+  translate: .4px .5px;
+  opacity: .28;
+}
+/* In the wide shot the pale letters run from blue-grey into violet.
+   Composite the ink and outline before applying the transparency.
+   Otherwise Gecko attenuates the clipped gradient twice. */
+[data-episode="15"]:not([data-view]) .count-label {
+  background-image: linear-gradient(90deg, #a2a3ce 33%, #9b9fc5 58%, #9d9ae2 91%);
+  -webkit-text-stroke: 2.97px #8a8d92;
+  translate: .77px .15px;
+  opacity: 1;
+  filter: opacity(.313) var(--soften,);
+}
+[data-episode="15"] .count-edge { display: none; }
+.before {
+  left: 382px;
+  top: 131px;
+  translate: -.3px -.15px;
+  font-size: 76px;
+  color: #dd6f84;
+  -webkit-text-stroke: 1.1px #976d75;
+  text-shadow: 2px 4px .7px #9fafce, 3px 6px .7px #75687e80;
+}
+.remaining strong {
+  left: 502px;
+  top: -.42px;
+  font-size: 216px;
+  font-weight: normal;
+  background: linear-gradient(60.8deg, #93b5da 19%, #96b8dc 30%, #9ec0e4 42%,
+                              #b5d8e6 62.5%, #a0c2e2 80%, #96b8e0 92%);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 3.45px #4e4248a3;
+  transform-origin: center bottom;
+}
+/* Both shadows have a translucent face with its own fine outline.
+   They appear at different points in the opening sequence. */
+@media (forced-colors: none) {
+  .countdown [data-shadow]::before {
+    content: attr(data-shadow) / "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    paint-order: stroke fill;
+    pointer-events: none;
+    user-select: none;
+  }
+  .count-title::before {
+    translate: 2.95px 4.95px;
+    color: #d0c5ca;
+    -webkit-text-stroke: 2.54px #5e4b55;
+    opacity: var(--cast, .33);
+  }
+  [data-episode="15"] .count-title::before {
+    translate: 3.03px 4.81px;
+    color: #ddd5de;
+    -webkit-text-stroke: 2.65px #61525f;
+  }
+  .remaining strong::before {
+    translate: 5.5px 4.5px;
+    color: #b6c8da;
+    -webkit-text-stroke: 2.5px #59586c;
+    opacity: var(--cast, .48);
+  }
+}
+.day {
+  left: 607px;
+  top: 84.35px;
+  font-size: 122px;
+  color: #d96c7b;
+}
+@media (forced-colors: none) {
+  .day {
+    font-family: Raised, Calendar, sans-serif;
+    filter: url('#day-ink');
+  }
+}
+
+/* The card stays inside a stationary hit target when it flips edge on. */
+.festival-nav {
+  --label-shadow: url('#menu-shadow');
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  padding: 6px 87px 6px 83px;
+  height: 96px;
+  font: 70px/1 KanyaMenu, sans-serif;
+  filter: blur(1px);
+}
+.nav-backing, .nav-band, .nav-rules {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Keep the blur within the paper at the two ends of the ribbon.
+   Leave space vertically for the pupils, parcels and double rule. */
+html:not([data-view]) .festival-nav { clip-path: inset(-150px -.3px -20px); }
+.nav-band {
+  background:
+    linear-gradient(#858cc16b, transparent 12% 89%, #858cc162),
+    linear-gradient(90deg, #7b82bc, #8187be 6%, #9095c4 17% 83%, #8188be 94%, #7c83bb);
+}
+html:not([data-view]) .nav-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform-origin: center 59px;
+  transform: scaleY(var(--spread, 1));
+  background:
+    radial-gradient(ellipse 4.3px 58px at 1.05px 25px, rgb(255 249 236 / .47) 8%, transparent),
+    radial-gradient(ellipse 114px 5px at 54px 0, #edf0eb88, transparent),
+    radial-gradient(ellipse 162px 4px at calc(100% - 37px) 95px, #e6e7ee 24%, transparent),
+    linear-gradient(157deg, #9fa6db, #b5bbe4 20px, #8c93c8 59px, transparent 83px),
+    linear-gradient(337deg, #a5aae0, #b0b5e2 18px, #8e92c9 52px, transparent 73px);
+  background-repeat: no-repeat;
+}
+.nav-rules {
+  inset: 99px 0 auto;
+  height: 8px;
+  border-block: 3px solid #878fc0;
+}
+html:not([data-view]) .nav-rules { transform: scaleY(1.05); }
+/* A trace of warm light falls on the sky just below the double rule. */
+html:not([data-view]) .nav-rules::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0 -29px;
+  background: radial-gradient(ellipse closest-side, #ffbf970a 30%, transparent);
+}
+html:not([data-episode]) .nav-rules {
+  border-color: #8991c0;
+  transform: translateY(.18px);
+}
+.festival-nav button {
+  --paper: #bdbcd2;
+  --highlight: #e4caca;
+  --card: var(--paper);
+  position: relative;
+  height: 84px;
+}
+html:not([data-view]) .festival-nav button { font-feature-settings: "ss01"; }
+.festival-nav button:first-of-type { --paper: #bbbad2; --highlight: #e1c5c5; }
+.festival-nav button:nth-of-type(3) { --paper: #bdbcd3; --highlight: #e5cccb; }
+.festival-nav .directions { --paper: #bdbdd3; --highlight: #e7cbca; }
+.festival-nav .two-lines { --paper: #bdbcd3; --highlight: #e4ced1; }
+.festival-nav .sale { --paper: #bdbdd4; --highlight: #dfcdcf; }
+.festival-nav button:last-child { --paper: #bcbad2; --highlight: #e1ced0; }
+[data-episode="15"] #menu-bevel feFlood { flood-color: #d67887; }
+[data-episode="15"] #nav-bevel feFlood { flood-color: #d87c8a; }
+[data-episode="15"]:not([data-view]) .festival-nav {
+  --label-shadow: url('#wide-shadow');
+  translate: 0 .25px;
+  button { --paper: #bdbad2; --highlight: #ddc7c7; }
+  button:first-of-type { --paper: #bab9d1; --highlight: #d7c1c4; }
+  button:nth-of-type(3) { --paper: #bebbd2; --highlight: #e2caca; }
+  .directions { --paper: #bfbcd3; --highlight: #e5cbca; }
+  .two-lines { --paper: #bfbcd3; --highlight: #e2ccce; }
+  .sale { --paper: #c1bed5; --highlight: #ddd2ce; }
+  button:last-child { --paper: #c0bdd4; --highlight: #dfd4d5; }
+}
+.festival-nav button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+  pointer-events: none;
+}
+/* Inset the painted card without moving its label or the hit area. */
+html:not([data-view]) .festival-nav button::before {
+  left: 1.25px;
+  right: -.1px;
+  translate: .14px;
+}
+/* The violet band behind a folding card is darker than the seams.
+   Fade it at both edges so the corner highlights still show through. */
+html:not([data-view]) .festival-nav button:is(:hover, :focus-visible, :active) {
+  background: linear-gradient(transparent, #858cc0 15% 85%, transparent);
+}
+.festival-nav button > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: #db99a3;
+  text-shadow: -1px -1px 1px #e0c0bd, 1.7px 3.3px 1.2px #6f5462;
+}
+.festival-nav button > span > span { position: relative; top: -2px; translate: 0 .16px; }
+/* Only the text can start a drag. The transparent, moving wrapper
+   must never capture the gap between two buttons. */
+@media (any-pointer: fine) {
+  .festival-nav button > span > span { pointer-events: auto; }
+}
+.festival-nav button:first-of-type span span { left: 2.25px; --letters: 3; }
+.festival-nav button:nth-of-type(2) span span { left: -1px; --letters: 4; }
+.festival-nav button:nth-of-type(3) span span { left: .75px; }
+.festival-nav .directions { font-family: Directions, sans-serif; }
+.festival-nav .directions span span { left: 3px; }
+.festival-nav .sale span span { left: -4.8px; top: -2.6px; --letters: 4; }
+.festival-nav button:last-child span span { left: -4px; translate: -.3px; --letters: 3; }
+.festival-nav .two-lines span span {
+  --letters: 5;
+  position: absolute;
+  top: 21px;
+  margin-left: -2px;
+  translate: 0 -.32px;
+  transform: translateY(-50%) scaleY(.51);
+}
+.festival-nav .two-lines span span + span {
+  --letters: 3;
+  top: 60.75px;
+  translate: 0 -.16px;
+}
+.festival-nav button:is(:hover, :focus-visible, :active) {
+  --card: #a1d2ba;
+}
+/* The green face carries the two rows slightly lower. Keep the
+   correction on the glyphs so neither row shifts the flip axis. */
+html:not([data-view]) .festival-nav .two-lines:is(:hover, :focus-visible, :active) span span {
+  translate: -.23px .035px;
+}
+html:not([data-view]) .festival-nav .two-lines:is(:hover, :focus-visible, :active) span span + span {
+  translate: -.15px .05px;
+}
+.festival-nav button:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 3px dotted #50396b;
+  pointer-events: none;
+}
+/* The bevel is rasterised before the page zoom. Correct the text
+   layers independently of the card faces and their fixed hit areas. */
+@supports (-moz-appearance: none) {
+  html:not([data-view]) .festival-nav {
+    button > span { translate: .72px .18px; }
+    button:is(.two-lines, .sale, :last-of-type) > span { translate: .22px .4px; }
+    button.two-lines > span { translate: .18px .7px; }
+    button.two-lines span span { translate: -.48px -.45px; }
+    button.two-lines span span + span { translate: 0 .16px; }
+  }
+  @media (resolution < 1.5dppx) {
+    #nav-shadow feDropShadow, #line-shadow feDropShadow { flood-color: #675260; }
+  }
+  [data-episode="15"]:not([data-view]) .festival-nav { filter: blur(.86px); }
+  @media (min-resolution: 1.5dppx) {
+    html:not([data-view]) .festival-nav {
+      button > span { translate: .53px .59px; }
+      button:is(.two-lines, .sale, :last-of-type) > span { translate: .12px .78px; }
+      button.two-lines > span { translate: .07px .25px; }
+    }
+  }
+}
+@supports (font: -apple-system-body) {
+  /* Cache the title separately so the moving light behind it does
+     not force WebKit to blur every letter again on each frame. */
+  html:not([data-view]) .logo { will-change: transform; }
+  html:not([data-view]) .festival-nav {
+    button > span { translate: .24px .34px; }
+    button:is(.two-lines, .sale, :last-of-type) > span { translate: .39px .44px; }
+  }
+  @media (min-resolution: 1.5dppx) {
+    [data-episode="15"]:not([data-view]) .festival-nav { filter: blur(.88px); }
+  }
+  @media (resolution < 1.5dppx) {
+    html:not([data-view]) .festival-nav {
+      filter: url('#menu-lens');
+      button > span { translate: .12px -.03px; }
+      button:is(:nth-of-type(2), :nth-of-type(3)) > span { translate: .22px -.03px; }
+      .directions > span { translate: .34px -.03px; }
+      button:is(.two-lines, .sale, :last-of-type) > span { translate: .35px .15px; }
+      button.two-lines > span { --tilt-y: -.14px; }
+      button.two-lines span span { translate: 0 -.69px; }
+      button.two-lines span span + span { translate: 0 .21px; }
+      button.two-lines:is(:hover, :focus-visible, :active) span span { translate: 0 -.44px; }
+      button.two-lines:is(:hover, :focus-visible, :active) span span + span { translate: 0 .19px; }
+    }
+    html:not([data-episode]) .festival-nav button.sale > span { translate: .35px .44px; }
+    #nav-shadow feDropShadow, #line-shadow feDropShadow { flood-color: #6e5867; }
+  }
+}
+/* In Blink, a blur this small jumps from a crisp edge to a soft one.
+   Filter the two axes of each card separately. The moving figures must
+   not force all seven cards through the filters on every footfall. */
+@supports not ((font: -apple-system-body) or (-moz-appearance: none)) {
+  :where(html[data-detail]) {
+    &:not([data-view]) .festival-nav {
+      filter: none;
+      /* Blur after the band opens and the pile unfolds. Blurring the
+         individual cutouts first would squash the glow with the paper. */
+      .nav-backing, .walkers .pupil { filter: blur(1px); }
+      button { filter: var(--opening-lens, url('#card-lens') var(--fold-colour, var(--chroma,))); }
+    }
+    &[data-episode="15"]:not([data-view]) .festival-nav {
+      button { filter: url('#wide-card-lens') var(--fold-colour, var(--chroma,)); }
+      button::before { scale: 1 .996; translate: .14px -.1px; }
+    }
+  }
+}
+/* At insert scale the entire strip would exceed 8,000 device pixels.
+   Keep each card and each moving figure on a separate blur surface. */
+[data-view] .festival-nav { filter: none; }
+[data-view] .festival-nav button:not(.sale) { filter: blur(.85px); }
+[data-view] .festival-nav button:is(.two-lines, :last-child) { filter: url('#side-lens'); }
+[data-view] .festival-nav .sale { filter: url('#close-lens'); }
+[data-view] .walkers .pupil { filter: blur(1.33px); }
+[data-view] .walkers .carrier { filter: blur(.7px); }
+/* The full stride fits in the 64-unit viewBox. Keep the glow in those
+   fixed coordinates, independent of the changing bounds of the arms. */
+[data-view] .walkers .carrier > svg > g { filter: url('#walker-lens'); }
+@supports (font: -apple-system-body) {
+  /* WebKit already softens the enlarged vector at the inner edge. */
+  [data-view] .walkers .carrier { filter: none; }
+}
+/* In the insert the planted foot reaches just below the top of the band. */
+[data-view] .walkers { bottom: 92px; }
+[data-view] .walkers .pupil { bottom: 4px; }
+/* The green card casts a faint reflection on the band and double rule. */
+[data-view] .festival-nav:has(.sale:is(:hover, :focus-visible, :active)) {
+  --band-light: #709fa914;
+  --rule-light: #64bdc304;
+}
+/* The soft borders run across more than 8,000 device pixels. Draw their
+   measured falloff in the gradient to avoid blurring the whole strip. */
+[data-view] .nav-band {
+  inset: -4px 0;
+  background:
+    linear-gradient(90deg, #9a75e808 1093px, var(--band-light, #9a75e808) 1104px 1302px, #a391e814 1313px),
+    linear-gradient(transparent, #829dba40 2.4px, #888cbbeb 5.08px, #878bbc 6.6px 16%,
+      #858abb 96.2px, #868ab9f5 99.27px, #8299bb8c 101.17px, transparent);
+}
+[data-view] .nav-rules {
+  inset: 96px 0 auto;
+  height: 15px;
+  border: none;
+  background:
+    linear-gradient(90deg, #c5c0aa04 1094px, var(--rule-light, #c5c0aa04) 1105px 1301px, #a8a9e80c 1310px),
+    linear-gradient(transparent, #809bc5 1.73px, #848abd 4.35px 5.2px, #819ac5 7.4px,
+      #848abe 9.6px 10.4px, #8296c4b8 12.2px, transparent);
+}
+[data-view] .festival-nav button { --paper: #b6b3cf; }
+[data-view] .festival-nav .two-lines { --paper: #b6b4cf; }
+[data-view] .festival-nav button:last-of-type { --paper: #b8b5d1; }
+/* Extend the painted edges about one screen pixel above and below
+   the labels. The flip axis and pointer targets stay put. */
+[data-view] .festival-nav button:is(.two-lines, :last-child)::before {
+  scale: 1 1.0065;
+  box-shadow: inset 0 -1px 6px #6875891b;
+}
+[data-view] .festival-nav .two-lines::before { right: 1.4px; translate: .52px .025px; }
+[data-view] .festival-nav .sale::before {
+  left: -.45px;
+  scale: .9986 1.0065;
+  transform-origin: right center;
+  box-shadow: inset 0 -1.4px 6px #8b6fb124;
+}
+[data-view] .festival-nav button:last-child::before { left: .48px; translate: .8px .025px; }
+[data-episode="15"] .festival-nav button.sale:is(:hover, :focus-visible, :active) {
+  --paper: var(--card);
+  --card: #a5d5bd;
+}
+[data-view] .festival-nav button.sale:is(:hover, :focus-visible, :active) { --card: #9dceb3; }
+[data-view] .festival-nav button > span {
+  color: #d5989d;
+  text-shadow: -1.4px -1px 1.4px #d8bcb9, 1.3px 3.4px .74px #614f4a;
+}
+[data-episode="15"] .festival-nav .sale span span { top: -3px; }
+[data-view] .festival-nav .sale span span { left: -5.6px; top: -2px; translate: -.63px -.47px; }
+/* WebKit samples a filter before applying the ancestor's transform.
+   Rasterise the cards at their final size, then cancel the extra zoom
+   in the grid so the button bounds and hit areas stay the same. */
+@supports (font: -apple-system-body) {
+  [data-view] .festival-nav {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: 84px;
+    align-items: start;
+  }
+  [data-view] .festival-nav button {
+    width: calc((1594px - 170px - 30px) / 7);
+    zoom: var(--zoom);
+    transform: scale(calc(1 / var(--zoom)));
+    transform-origin: top left;
+  }
+  [data-view] .festival-nav .sale span span { translate: -.51px .09px; }
+}
+[data-view] .festival-nav .two-lines span span {
+  margin-left: -5px;
+  translate: -.01px -.3px;
+}
+[data-view] .festival-nav .two-lines span span + span { translate: .04px .825px; }
+[data-view] .festival-nav button:last-of-type span span { translate: -.328px .86px; }
+/* In the insert a rounded text baseline moves the ink several pixels.
+   Shift only the ink and card edges so the hover targets stay aligned. */
+@supports (font: -apple-system-body) or (-moz-appearance: none) {
+  [data-view] .festival-nav .two-lines span span { translate: -.12px .06px; }
+  [data-view] .festival-nav .two-lines span span + span { translate: .42px 1.22px; }
+  [data-view] .festival-nav button:last-of-type span span { translate: -.34px 1.31px; }
+}
+@supports (font: -apple-system-body) {
+  [data-view] .festival-nav .two-lines::before { translate: -.36px .025px; }
+  [data-view] .festival-nav .two-lines span span + span { translate: -.15px 1.5px; }
+  @media (min-resolution: 1.5dppx) {
+    [data-view] .festival-nav .two-lines::before { translate: .15px .025px; }
+    [data-view] .festival-nav .two-lines span span { translate: .13px .05px; }
+    [data-view] .festival-nav .two-lines span span + span { translate: .16px 1.48px; }
+    [data-view] .festival-nav .sale span span { translate: -.11px .04px; }
+  }
+}
+/* The insert resolves the individual highlights on the four sale
+   characters. The adjacent pink faces catch a second, vertical highlight. */
+@media (forced-colors: none) {
+  .festival-nav button > span > span {
+    color: var(--highlight);
+    text-shadow: none;
+    filter: url('#menu-bevel') var(--label-shadow);
+  }
+  .festival-nav .two-lines span span {
+    filter: url('#menu-bevel') url('#request-shadow');
+  }
+  html:not([data-view]) .festival-nav button:is(.sale, :last-child) span span {
+    filter: url('#nav-bevel') url('#nav-shadow') var(--sale-edge,);
+  }
+  [data-episode="15"]:not([data-view]) .festival-nav .two-lines span span:first-child {
+    filter: url('#menu-bevel') url('#line-shadow');
+  }
+  [data-episode="15"]:not([data-view]) .festival-nav .sale span span {
+    color: #dbc9ca;
+    filter: url('#post-bevel');
+  }
+  [data-episode="15"]:not([data-view]) .festival-nav .sale:is(:hover, :focus-visible, :active) span span {
+    color: var(--highlight);
+    translate: -.21px .22px;
+    filter: url('#nav-bevel') url('#sale-shadow') var(--sale-edge,);
+  }
+  /* The bevel rounds to whole rows in Blink. At the standard
+     magnification keep the shadow attached to the moving face. */
+  @media (resolution < 1.5dppx) {
+    html:not([data-episode]) .festival-nav .sale span span { translate: -.12px .02px; }
+    @supports (font: -apple-system-body) {
+      html:not([data-episode]) .festival-nav .sale span span { translate: 0 -.78px; }
+      [data-episode="15"]:not([data-view]) .festival-nav .sale:is(:hover, :focus-visible, :active) span span {
+        translate: .19px .19px;
+      }
+    }
+    @supports not ((font: -apple-system-body) or (-moz-appearance: none)) {
+      html:not([data-view]) .festival-nav .sale { --sale-edge: url('#sale-edge'); }
+    }
+  }
+  [data-view] .festival-nav button > span > span {
+    background-image: linear-gradient(90deg, #e6bbbf 10%, #e19aa4 53%);
+    background-size: calc(100% / var(--letters, 6)) 100%;
+    background-clip: text;
+    color: transparent;
+    filter: url('#close-shadow');
+  }
+  [data-view] .festival-nav .two-lines span span {
+    background-image:
+      linear-gradient(#dfbbc82e 10%, transparent 34% 60%, #e8d4c33d 86%),
+      linear-gradient(90deg,
+        #e0b0ba 2%, #da979e 12% 20%, #e0b0ba 22%, #da979e 32% 40%,
+        #e0b0ba 42%, #da979e 52% 60%, #dba7ab 63%, #da9faa 67%,
+        #dda5ac 79%, #dda6ac 83%, #d89ba1 92%, #db9da5);
+    background-size: 100% 100%;
+    filter: url('#close-lines') var(--side-colour,);
+  }
+  [data-view] .festival-nav .two-lines span span + span {
+    filter: url('#close-request') var(--side-colour,);
+    background-image: linear-gradient(90deg,
+      #e1b1ba 4%, #db989e 19% 33%, #e1b1ba 37%, #db989e 52% 66%,
+      #e0a1a3 70%, #d99aa2 84%, #dba5ab 87%, #dfb8bf 90%, #da9da7 98%);
+  }
+  [data-view] .festival-nav button:last-child span span {
+    background-image:
+      linear-gradient(#e18f972e 8%, #dce0ce30 45% 55%, #d49ead2e 84%),
+      linear-gradient(90deg, #dfb5b9 12%, #dfaeb3 45%, #ddb6bb 60%, #dbabb5 83%);
+    filter: url('#close-links') var(--side-colour,);
+  }
+  [data-view] .festival-nav .sale span span {
+    --gloss: 227 216 212;
+    background-color: #e1929a;
+    background-image:
+      /* 通 */
+      radial-gradient(12.5px 18.6px at 11.82% -.7%, rgb(var(--gloss) / .48), transparent),
+      radial-gradient(9.2px 9.1px at 9.64% 32.17%, rgb(var(--gloss) / .22), transparent),
+      radial-gradient(13.2px 54.5px at 2.89% 52.5%, rgb(var(--gloss) / .87), transparent),
+      /* 信 */
+      radial-gradient(8.1px 16.5px at 40.32% 6.92%, rgb(var(--gloss) / .42), transparent),
+      radial-gradient(11.8px 205.5px at 30.37% 45.35%, rgb(var(--gloss) / .47), transparent),
+      radial-gradient(6.5px 20.7px at 39.95% 46.97%, rgb(var(--gloss) / .43), transparent),
+      radial-gradient(9.1px 23.3px at 43.68% 49.93%, rgb(var(--gloss) / .15), transparent),
+      radial-gradient(12.4px 13.5px at 30.89% 64.61%, rgb(var(--gloss) / .23), transparent),
+      /* 販 */
+      radial-gradient(9.3px 106px at 53.08% 5.67%, rgb(var(--gloss) / .38), transparent),
+      radial-gradient(10.5px 16.7px at 52.54% 54.76%, rgb(var(--gloss) / .33), transparent),
+      radial-gradient(4.7px 43.3px at 57.2% 81.8%, rgb(var(--gloss) / .27), transparent),
+      /* 売 */
+      radial-gradient(18.2px 24.5px at 80.85% -6.13%, rgb(var(--gloss) / .41), transparent),
+      radial-gradient(16px 6.8px at 81.4% 32.28%, rgb(var(--gloss) / .4), transparent),
+      radial-gradient(15.6px 151.7px at 79.63% 38.67%, rgb(var(--gloss) / .31), transparent),
+      radial-gradient(11.2px 20px at 79.99% 68.94%, rgb(var(--gloss) / .68), transparent),
+      radial-gradient(12.3px 39.2px at 89.57% 110.42%, rgb(var(--gloss) / .56), transparent);
+    background-size: 100% 100%;
+  }
+  @supports (font: -apple-system-body) {
+    [data-view] #close-shadow feDropShadow { flood-color: #645949; }
+    [data-view] .festival-nav .sale span span {
+      --gloss: 227 215 212;
+      background-color: #e2939b;
+    }
+  }
+  /* At 5×, Gecko repaints the full gradient and SVG colour spread on
+     pointer motion. Shade just the edges and let two shadows carry the
+     dark stroke and the softer pink bleed separately. */
+  @supports (-moz-appearance: none) and (zoom: 1) {
+    [data-view] .nav-band { inset: 3px 0 4px; background: #878bba; }
+    [data-view] .nav-band::before, [data-view] .nav-band::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 100%;
+      height: 7px;
+      background: linear-gradient(transparent, #829dba40 2.4px, #888cbbeb 5.08px, #878bba 6.6px);
+    }
+    [data-view] .nav-band::after {
+      inset: 100% 0 auto;
+      height: 8px;
+      background: linear-gradient(#878bba, #868ab9f5 3.27px, #8299bb8c 5.17px, transparent);
+    }
+    [data-view] .nav-rules {
+      background: linear-gradient(#8391be, #819bc5 1.73px, #848abd 4.35px 5.2px,
+        #819ac5 7.4px, #848abe 9.6px 10.4px, #8198c8 12.2px, #809ccb);
+    }
+    /* Give Gecko the final text resolution up front. Blur the individual
+       countdown items so moving the pointer never blurs the full row. */
+    [data-view] .page {
+      zoom: var(--zoom);
+      transform: none;
+      /* CSS zoom also magnifies the fractional pan. */
+      translate: calc(var(--paper-x, 0px) / var(--zoom)) calc(var(--paper-y, 0px) / var(--zoom));
+      isolation: isolate;
+    }
+    /* Gecko omits CSS zoom from a path's screen matrix. Scale each
+       figure about its feet so the limb pivots stay in SVG units. */
+    [data-view] .walkers .pupil > svg {
+      zoom: calc(1 / var(--zoom));
+      transform: scale(var(--zoom));
+    }
+    [data-view] .countdown { filter: none; }
+    [data-view] .countdown > span:not(.open) { filter: blur(.75px); }
+    [data-view] .countdown .open { filter: drop-shadow(6px 18px .25px #b69e8690) blur(.75px); }
+    [data-view] .festival-nav .two-lines span span { translate: .095px .075px; }
+    [data-view] .festival-nav .two-lines span span + span { translate: .19px 1.48px; }
+    [data-view] .festival-nav button:is(.two-lines, :last-child) {
+      --side-colour: saturate(.87);
+      filter: blur(.92px);
+    }
+    [data-view] .festival-nav .sale { filter: blur(.91px); }
+    [data-view] .festival-nav .sale span span {
+      translate: -.293px -.118px;
+      --gloss: 215 221 211;
+      background-color: #d79599;
+      filter: drop-shadow(1.75px 3.23px .1px #6d5b50) drop-shadow(-.7px -2.6px 3.75px #c3c1b2a7);
+    }
+  }
+}
+[data-episode="15"] .sale { cursor: default; }
+/* At insert scale Blink rounds the baseline differently when the turn
+   animation has no layer. Keep the ink in the same place in still mode. */
+@media (prefers-reduced-motion: reduce) and (forced-colors: none) {
+  @supports not ((font: -apple-system-body) or (-moz-appearance: none)) {
+    [data-view] .festival-nav .sale:is(:hover, :focus-visible, :active) > span {
+      will-change: transform;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Tilt away from the centre of the ribbon. Keep the hit area still
+     while the paper and the lettering turn through different angles. */
+  .festival-nav button {
+    --turn-angle: 0deg;
+    --ink-shift: -.3px;
+    --tilt-y: .15px;
+    --turn: .20854s steps(1) both;
+  }
+  .festival-nav button:first-of-type { --turn-angle: -3deg; }
+  .festival-nav button:nth-of-type(2) { --turn-angle: -2deg; }
+  .festival-nav button:nth-of-type(3) { --turn-angle: -1deg; }
+  .festival-nav .two-lines { --turn-angle: 1deg; --fold: .305; }
+  .festival-nav .sale { --turn-angle: 2deg; }
+  .festival-nav button:last-child { --turn-angle: 3deg; }
+  .festival-nav button:last-child, [data-episode="15"] .sale { --fold: .337; }
+  [data-episode="15"] .festival-nav button {
+    --ink-shift: 0px;
+    --tilt-y: -.16px;
+  }
+  html:not([data-view]) .festival-nav button:is(:hover, :focus-visible, :active) {
+    animation: turn-back var(--turn);
+    --fold-colour: var(--turn-chroma);
+  }
+  .festival-nav button:is(:hover, :focus-visible, :active)::before {
+    animation: turn var(--turn);
+  }
+  .festival-nav button:is(:hover, :focus-visible, :active) > span {
+    animation: turn-type var(--turn);
+  }
+}
+/* As the paper folds away, its shadow reaches the edges of the band. */
+@keyframes turn-back {
+  0%, 100% { box-shadow: none; }
+  20%, 80% { background-color: #858cc0; box-shadow: 0 4px #858cc0, 0 -4px #858cc0; }
+}
+@keyframes turn {
+  0% {
+    background: var(--paper);
+    transform: translateY(var(--tilt-y)) skewX(calc(-.56 * var(--turn-angle))) scale(1.003, .975);
+    filter: url('#tilt-blur');
+  }
+  20% {
+    background: var(--paper);
+    transform: skewX(calc(-5 * var(--turn-angle))) scaleY(var(--fold, .315));
+    filter: url('#fold-blur');
+  }
+  40% {
+    background: var(--card);
+    transform: translateY(var(--tilt-y)) skewX(calc(3 * var(--turn-angle))) scale(1.003, .682);
+    filter: url('#flip-blur');
+  }
+  60% {
+    transform: translateY(var(--tilt-y)) skewX(calc(-.5 * var(--turn-angle))) scale(1.003, .994);
+    filter: none;
+  }
+  80% { transform: skewX(calc(-.73 * var(--turn-angle))) scale(1.003, .89); filter: url('#turn-blur'); }
+  100% { transform: none; filter: none; }
+}
+@keyframes turn-type {
+  0% {
+    transform: translate(var(--ink-shift), var(--tilt-y)) skewX(calc(-.56 * var(--turn-angle))) scaleY(.82);
+    filter: url('#tilt-ink');
+  }
+  20% {
+    transform: translate(var(--ink-shift), var(--tilt-y)) skewX(calc(-4.5 * var(--turn-angle))) scaleY(.11);
+    filter: none;
+    opacity: .54;
+  }
+  40% {
+    transform: translateX(var(--ink-shift)) skewX(calc(2 * var(--turn-angle))) scaleY(.35);
+    filter: url('#flip-ink');
+    opacity: .91;
+  }
+  60% {
+    transform: translate(var(--ink-shift), var(--tilt-y)) skewX(calc(-.52 * var(--turn-angle))) scaleY(.985);
+    filter: none;
+    opacity: 1;
+  }
+  80% {
+    transform: translate(var(--ink-shift), var(--tilt-y)) skewX(calc(-1.45 * var(--turn-angle))) scaleY(.87);
+    filter: url('#turn-ink');
+  }
+  100% { transform: none; filter: none; }
+}
+
+main {
+  position: relative;
+  margin: 39px 22px 0 32px;
+  height: 1381px;
+}
+/* The moving lights pass behind the two headings and update entries. */
+main::before {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  --paper-tint: rgb(231 181 186 / 46%);
+  background: var(--paper-tint);
+}
+/* Keep the tint behind the moving lights. Reuse the edges of a single
+   blurred rectangle without filtering the whole paper on each scroll. */
+html:not([data-view]) main::before { translate: 1.1px -.68px; }
+[data-episode="15"]:not([data-view]) main::before { translate: 1.42px -.42px; }
+@supports not (font: -apple-system-body) {
+  html:not([data-view]) main::before {
+    inset: -6px;
+    background: transparent;
+    border-image: url('/assets/paper.svg') 12 fill / 12px;
+  }
+  /* At native size the inner edges of the slices meet the fill on
+     whole pixels. Keep the SVG blur off the flat centre while the
+     animated layers are composited. Without motion the SVG fill
+     blends slightly differently, so keep that sheet in one piece. */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-paired] main::before {
+      border: 12px solid transparent;
+      border-image: url('/assets/paper.svg') 12;
+      background: var(--paper-tint) padding-box;
+    }
+  }
+}
+/* WebKit leaves seams between stretched slices. At 3x, blurring the
+   full sheet can drop the layer, so only soften its perimeter there. */
+@supports (font: -apple-system-body) {
+  html:not([data-view]) main::before {
+    filter: blur(1.4px);
+    @media (resolution > 2dppx) {
+      filter: none;
+      background-clip: padding-box;
+      border: 1px solid rgb(231 181 186 / 31%);
+      box-shadow: 0 0 2.3px rgb(231 181 186 / 39%);
+    }
+  }
+}
+/* At native resolution the outer layer selects one set of colour
+   samples from the inner layer. Only the ink moves inside the filter.
+   Selection, button bounds and focus still follow the original DOM. */
+.ink-window, .ink-window > div { display: contents; }
+[data-paired] .ink-window, [data-paired] .ink-window > div {
+  display: block;
+  will-change: opacity;
+}
+[data-paired] .ink-window { clip-path: inset(-5px -6px); }
+/* Keep the paint and its cache on separate elements. Asking Blink
+   to promote the live SVG filter itself would rerun it every frame.
+   A single cache for the entire list can leave rows blank on Page Down. */
+[data-paired] .updates li, [data-paired] .scrolls .ink-window > div {
+  will-change: filter;
+}
+/* Fit both colour samples side by side. Trim the unused margins of
+   the heading before applying its convolution and shadow. */
+[data-paired] .welcome .ink-window { margin-inline: 160px; }
+/* Cache the fixed paper and paragraph separately from the heading.
+   The seven cards also change state independently. */
+[data-paired] :is(.festival-nav button, .intro-copy),
+[data-paired] .welcome::before { will-change: opacity; }
+.welcome {
+  position: absolute;
+  left: 135px;
+  top: 13px;
+  width: 1258px;
+  height: 510px;
+}
+/* The thinner paper around the edge lets more of the chains show through.
+   Blur this layer independently of the lettering and illustration. */
+.welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 1px;
+  translate: 1px 1px;
+  pointer-events: none;
+  border: solid rgb(223 218 226 / 47%);
+  border-width: 7px 9px 8px;
+  border-top-color: rgb(223 218 226 / 42%);
+  border-bottom-color: rgb(223 218 226 / 44%);
+  background: rgb(221 220 223 / 68%) padding-box;
+  filter: blur(.94px);
+}
+/* The insert has a warmer right edge. Its lens already softens both
+   sheets together, so leave the inner border unfiltered here. */
+[data-view="closeup"] main::before {
+  background: linear-gradient(90deg, rgb(221 173 174 / 46%) 65%,
+    rgb(224 175 174 / 46%) 78%, rgb(230 181 178 / 46%) 90%);
+}
+[data-view="closeup"] .welcome { top: 14px; }
+[data-view="closeup"] .welcome::before {
+  translate: 1px .53px;
+  border-color: rgb(226 222 223 / 42%);
+  background-color: rgb(236 236 237 / 56%);
+  filter: none;
+}
+.welcome h2 {
+  height: 177px;
+  font: 84px/1 KanyaWelcome, sans-serif;
+  color: #e5d8b6;
+  --stroke: #686062;
+  --shade: #9d8dc9;
+  paint-order: stroke fill;
+  translate: .04px .2px;
+  -webkit-text-stroke: 3.18px var(--stroke);
+  filter: blur(1px);
+}
+/* Project the shadow from the finished outline. The two pink swashes
+   belong to the paper and cast no shadow of their own. */
+.welcome h2 span {
+  position: absolute;
+  left: calc(50% - 207px);
+  top: 10px;
+  filter: drop-shadow(0 4.65px .4px var(--shade));
+}
+.welcome h2 span + span { top: 93px; left: calc(50% - 445px); }
+.welcome h2::before, .welcome h2::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 10% / 50%;
+  background: var(--underline, #e4bbd5);
+}
+.welcome h2::before {
+  left: calc(50% - 227px);
+  top: 73px;
+  width: 461px;
+  height: 19px;
+  border-radius: 13% / 50%;
+}
+.welcome h2::after { left: calc(50% - 457px); top: 128px; width: 916px; height: 46px; }
+[data-episode="15"] .welcome h2 {
+  color: #ddd7b5;
+  --stroke: #6b6462;
+  --shade: #9d8dc8;
+  --underline: #dabad3;
+}
+[data-episode="15"] .welcome h2::after { top: 128.5px; height: 45.5px; }
+.mascot {
+  position: absolute;
+  top: 238px;
+  left: 46px;
+  filter: blur(.93px);
+}
+.intro-copy {
+  position: absolute;
+  left: 208px;
+  top: 236.8px;
+  translate: .125px;
+  font: 45px/54px KanyaCopy, sans-serif;
+  --face: #b7c7e2;
+  --stroke: #696b74;
+  color: var(--face);
+  -webkit-text-stroke: 3px var(--stroke);
+  paint-order: stroke fill;
+  filter: blur(.82px);
+}
+[data-episode="15"] .intro-copy {
+  --face: #b5c7dc;
+  --stroke: #686c76;
+}
+/* Each typeface includes an alternate outline for the dark edge.
+   Keep both inks on the same fractional baseline and letter spacing. */
+@supports (content: attr(data-stroke) / "") {
+  .welcome h2 span[data-stroke],
+  .intro-copy[data-stroke] { -webkit-text-stroke: 0; }
+  .welcome h2 span[data-stroke]::before,
+  .intro-copy[data-stroke]::before {
+    content: attr(data-stroke) / "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    white-space: pre;
+    font-feature-settings: "ss01";
+    color: var(--stroke);
+    pointer-events: none;
+    user-select: none;
+  }
+}
+:where(html[data-detail]) {
+  .school-return { filter: url('#return-lens'); }
+  &:not([data-view]) .mascot { filter: url('#mascot-lens'); }
+  &:not([data-view]) .welcome h2 { filter: url('#copy-lens') var(--chroma,); }
+  &[data-episode="15"]:not([data-view]) .welcome h2 { filter: url('#wide-copy-lens') var(--chroma,); }
+  /* Match the two inks on the same device pixel grid. Only the heading
+     moves, so neither the panel nor the paragraph changes its baseline. */
+  @supports (font: -apple-system-body) {
+    &:not([data-view]) .welcome h2 { translate: .5px; }
+    &[data-episode="15"]:not([data-view]) .welcome h2 { translate: .48px .2px; }
+  }
+  @supports (-moz-appearance: none) {
+    &:not([data-episode]) .welcome h2 { translate: 0 -.04px; }
+    &[data-episode="15"]:not([data-view]) .welcome h2 { translate: -.02px .16px; }
+  }
+  &:not([data-episode]) .intro-copy { filter: url('#paragraph-lens'); }
+  &[data-episode="15"]:not([data-view]) .intro-copy {
+    filter: url('#wide-paragraph-lens');
+  }
+}
+/* Retain the static lettering when the welcome panel comes into view.
+   Promoting the filtered heading itself would repeat the pass on each tick. */
+[data-chroma] .welcome { will-change: transform; }
+@media (resolution: 2dppx) {
+  /* At half scale keep the ink on one surface without forcing the
+     compositor to resample it as the panel enters the viewport. */
+  [data-chroma] .welcome { will-change: opacity; }
+}
+/* Gecko rounds this baseline down one row. In the wider shot its SVG
+   filter also rounds the last two lines in the opposite direction. */
+@supports (-moz-appearance: none) {
+  .intro-copy { translate: .2px -1px; }
+  @media (min-width: 1100px) {
+    [data-episode="15"]:not([data-view]) .intro-copy {
+      translate: .1px -.9px;
+      filter: blur(.8px);
+      @media (max-resolution: 1.5dppx) {
+        translate: .083px -.83px;
+        filter: url('#wide-paragraph-lens') url('#line-rise');
+      }
+    }
+  }
+}
+/* WebKit rasterizes filtered text before scaling the page. Give narrow
+   counters two samples even on a 1x monitor, keeping the same line box. */
+@supports (font: -apple-system-body) {
+  .intro-copy { translate: .32px -.48px; }
+  :where(html[data-detail]) {
+    &[data-page="festival"]:not([data-view]) .intro-copy {
+      width: max-content;
+      font-size: 90px;
+      line-height: 108px;
+      transform: scale(.5);
+      transform-origin: top left;
+      filter: blur(1.56px);
+    }
+  }
+}
+.history, .contents {
+  position: absolute;
+  top: 547px;
+  left: 43px;
+  width: 680px;
+}
+.history h2, .contents h2 {
+  position: relative;
+  translate: 0 .4px;
+  text-align: left;
+  padding-left: 171px;
+  height: 84px;
+  font: 84px/1 KanyaHead, sans-serif;
+  color: #5b5351;
+  filter: blur(1.1px);
+}
+/* Rasterise the two-colour type at double size before the independent
+   letter transforms. Keep both lines on the same 84px baseline grid. */
+.history h2 > span:first-child, .contents h2 > span:first-child {
+  display: block;
+  width: max-content;
+  font-size: 168px;
+  transform: scale(.5);
+  transform-origin: top left;
+}
+.history h2 > span:first-child { translate: .45px -.52px; }
+.contents h2 > span:first-child { translate: .54px -.52px; }
+.history h2 span span, .contents h2 span span {
+  display: inline-block;
+  transform-origin: 50% 87%;
+}
+.history h2::before, .contents h2::before {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 680px;
+  height: 83px;
+  translate: 0 .43px;
+  background: url('/assets/flourish.svg') center / 100% 100% no-repeat;
+  z-index: -1;
+}
+.history::before, .updates {
+  width: 677px;
+  filter: blur(1px);
+}
+.history::before {
+  content: "";
+  position: absolute;
+  top: 94px;
+  height: 676px;
+  translate: 0 -.29px;
+  left: 0;
+  z-index: -2;
+  /* The link behind the top left of the paper darkens the top rail. */
+  background:
+    linear-gradient(105deg, #645f6440, transparent 37%) left top / 100% 11px no-repeat,
+    linear-gradient(90deg, rgb(220 219 219 / 97%), rgb(223 222 222 / 97%) 25%);
+  box-shadow: inset 7px 12px 3.5px #635f61b3, 0 -1px #524e4c2e;
+}
+.log-paper {
+  position: relative;
+  width: 677px;
+  margin-top: 9px;
+  --alignment: .2px 0;
+}
+.updates {
+  position: relative;
+  height: 677px;
+  padding: 3px 0 0 16px;
+  font: 45px/1 KanyaLog, sans-serif;
+  translate: var(--alignment);
+  color: #dc7480;
+}
+.log-paper::before, .log-paper::after {
+  translate: var(--alignment);
+  pointer-events: none;
+  filter: blur(1px);
+}
+.log-paper::before {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  width: 38px;
+  height: 685px;
+  border-right: 3px solid #e3cccd;
+  background:
+    linear-gradient(#e1cdd0, #e1cdd0) 8px 6px / 26px 126px no-repeat,
+    linear-gradient(#e2c9cb 2px, #dfdede 5px calc(100% - 6px), #e2c9cb calc(100% - 2px));
+  box-shadow: inset 2px 0 1.5px #b6afb540, 2px 2px 4px #f6d4d478;
+}
+.log-paper::after {
+  content: "";
+  position: absolute;
+  right: 11px;
+  top: 58.65px;
+  width: 14px;
+  height: 10px;
+  background: repeating-linear-gradient(to bottom, #988c8b 0 1.8px, transparent 1.8px 4px);
+}
+/* The camera sees each two-pixel rule at a slightly different height.
+   A light and a dark edge keep the dashes on the same horizontal grid. */
+.updates li {
+  position: relative;
+  height: 89px;
+  line-height: 91px;
+  --rule: #afadab 50%, #72706e 50%;
+}
+.updates li:nth-child(2) { line-height: 97px; --rule: #999795 50%, #898785 50%; }
+.updates li:nth-child(3) { line-height: 95px; --rule: #868482 50%, #9d9b99 50%; }
+.updates li:nth-child(4) { height: 86px; line-height: 93px; }
+.updates li:nth-child(n+5) { height: 83px; line-height: 87px; }
+.updates li:nth-child(5) { --rule: #615f5d 50%, #bcbab8 50%; }
+.updates li:nth-child(6) { --rule: #c4c2c0 50%, #615f5d 50%; }
+.updates li:last-child { line-height: 89px; --rule: #585654 50%, #d0cecc 50%; }
+/* Keep each entry inline so WebKit copies it without an extra newline. */
+.updates li > span {
+  display: inline-block;
+  vertical-align: top;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.updates li > span::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 6px;
+  width: 615px;
+  height: 2px;
+  background: linear-gradient(var(--rule));
+  mask: repeating-linear-gradient(90deg, transparent .2px, #000 1.2px 18.2px, transparent 19.2px 22.7px);
+}
+.updates li:first-child > span::after, .updates li:last-child > span::after { bottom: 0; }
+.contents { left: 800px; width: 700px; }
+.contents h2 { padding-left: 67px; }
+.contents h2::before { translate: 2.34px -.88px; }
+.scrolls { position: relative; margin-top: 25px; }
+.scrolls button {
+  display: block;
+  width: 700px;
+  height: 124px;
+  margin-left: -1px;
+  padding-bottom: 15px;
+  background: url('/assets/scroll.svg') center / 100% 100% no-repeat;
+  font: 80px/1 KanyaScroll, sans-serif;
+  color: #b04e59;
+  filter: url('#scroll-lens');
+}
+.scrolls .blog { background-image: url('/assets/scroll.svg#blog'); }
+.scrolls .board {
+  position: relative;
+  top: -1px;
+  padding: 0 4px 11px 0;
+}
+.scrolls .contact { padding: 0 0 7px 2px; }
+:where(html[data-detail]) {
+  /* Keep the moving headings on fractional baselines. Promoting the
+     stationary roll too would rerun its filter on every animation frame. */
+  &:not([data-view]) :is(.history h2, .contents h2) {
+    filter: url('#heading-lens');
+    will-change: transform;
+  }
+  .updates { filter: none; }
+  .log-paper::before, .log-paper::after { filter: blur(1.05px); }
+  @media (forced-colors: none) {
+    &:not([data-view]) .updates { --fringe: url('#history-ink'); }
+  }
+  .updates li > span { filter: var(--row-lens, url('#history-lens')) var(--chroma, var(--fringe,)); }
+  .updates li:nth-child(3) { --row-lens: url('#history-rise'); }
+  .updates li:nth-child(6) { --row-lens: url('#history-drop'); }
+  .scrolls button { filter: url('#scroll-lens') url('#scroll-ink') var(--chroma,); }
+  .scrolls .blog { translate: 0 .25px; filter: url('#blog-lens') url('#scroll-ink') var(--chroma,); }
+  @supports (-moz-appearance: none) {
+    &:not([data-view]) :is(.history h2, .contents h2) { filter: blur(.94px); }
+    .scrolls .blog { translate: none; }
+  }
+  @supports (font: -apple-system-body) {
+    &:not([data-view]) :is(.history h2, .contents h2) { filter: url('#heading-detail'); }
+    .log-paper { --alignment: .63px .1px; }
+    .scrolls button, .scrolls .blog { translate: .5px; }
+  }
+}
+.scrolls button:active { transform: translateY(3px); }
+.beads {
+  --orbit-x: 0px;
+  --orbit-y: 38.6px;
+  --tilt: 1;
+  display: block;
+  margin: 40px 0 41px 325px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e19aa6;
+  filter: blur(1.5px);
+  translate: -.4px -1.7px;
+}
+.beads::before, .beads::after {
+  content: "";
+  position: absolute;
+  left: 7.2px;
+  top: 8.4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: inherit;
+  transform: scaleY(var(--tilt)) translate(var(--orbit-x), var(--orbit-y));
+}
+.beads::after {
+  transform: scaleY(var(--tilt)) translate(calc(-1 * var(--orbit-x)), calc(-1 * var(--orbit-y)));
+}
+.beads:nth-of-type(2) { margin-bottom: 44px; translate: -.4px -.6px; }
+.scrolls::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  bottom: -74px;
+  right: -2px;
+  width: 677px;
+  height: 83px;
+  background: url('/assets/flourish.svg') left / 677px 82px no-repeat;
+  transform: rotate(180deg);
+  filter: blur(1.2px);
+}
+
+.logo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  filter: blur(1.16px) var(--chroma,);
+}
+#flat-backs > path, #flat-faces > g { opacity: 0; }
+.paint use[href="#festival"] { --ink: url('#festival-pink'); }
+[data-episode="15"] .logo {
+  --pink-left: #c72a91;
+  --pink-right: #c82e93;
+  --edge-left: #676557;
+  --edge-right: #6b675a;
+  --green-left: #9abc71;
+  --green-right: #9dbc74;
+}
+/* The wide festival shot has a different balance of red and blue.
+   Keep the mask and the specular edges independent of the local ink. */
+[data-episode="15"] .outline use[href="#k-backing"] { --ink: #9dbd72; }
+[data-episode="15"] .outline use[href="#a-backing"] { --ink: #9fbd77; }
+[data-episode="15"] .outline use[href="#n-backing"] { --ink: #9fbd75; }
+[data-episode="15"] .outline use[href="#y-backing"] { --ink: #9ebc74; }
+[data-episode="15"] .outline use[href="#last-a-backing"] { --ink: #9ebc72; }
+[data-episode="15"] .outline use[href="#five-backing"] { --ink: #9ebd74; }
+[data-episode="15"] .outline use[href="#four-backing"] { --ink: #9ebf73; }
+[data-episode="15"] .paint use[href="#k"] { --ink: #e1bb84; }
+[data-episode="15"] .paint use[href="#a"] { --ink: #de79c6; }
+[data-episode="15"] .paint use[href="#n"] { --ink: #8dc1e5; }
+[data-episode="15"] .paint use[href="#last-a"] { --ink: #c279e8; }
+[data-episode="15"] .paint use[href="#five"] { --ink: #df3645; }
+[data-episode="15"] .paint use[href="#four"] { --ink: #e13846; }
+[data-episode="15"] #last-a-tip { fill: #594f5b; }
+[data-episode="15"] #five-tip { fill: #5f4c4d; }
+#shine stop { stop-color: #e6e6e6; }
+
+/* Paper figures walk along the upper rule and wave above the two columns. */
+.walkers {
+  position: absolute;
+  inset: -130px 0 96px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.stack {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  pointer-events: none;
+  width: 128px;
+  height: 121px;
+  transform-origin: center bottom;
+  background: #e1c580;
+  clip-path: polygon(1px 100%, 1px 92px, 17px 87px, 18px 65px, 29px 62px, 30px 34px,
+    46px 29px, 55px 32px, 64px 30px, 65px 5px, 81px 0, 102px 8px,
+    99px 34px, 110px 39px, 107px 63px, 123px 72px, 120px 93px, 100% 97px, 100% 100%);
+}
+.pupil {
+  position: absolute;
+  bottom: 0;
+  color: #aaafe4;
+  width: 0;
+  height: 84px;
+  transform-origin: bottom left;
+  pointer-events: none;
+}
+.pupil > svg {
+  position: absolute;
+  overflow: visible;
+  left: -32px;
+  bottom: 0;
+  fill: currentColor;
+  transform-origin: center bottom;
+}
+.pupil.girl, [data-episode="15"] .carrier { color: #dc9099; }
+.walkers .girl { left: 326.25px; scale: .96 .975; color: #de8e9a; }
+.boy { left: 485.65px; scale: 1 .995; color: #a8ace4; }
+.carrier { left: 1000.25px; scale: 1.055 1.064; color: #a9ace4; }
+.porter { left: 1438.05px; scale: 1.06 1.077; color: #a5a9e2; }
+.box {
+  position: absolute;
+  left: -43.25px;
+  top: 30.3px;
+  width: 33.4px;
+  height: 35.85px;
+  background: #e3c789;
+  clip-path: polygon(0 24%, 50% 0, 97% 12%, 100% 80%, 55% 100%, 11% 91%);
+}
+.porter .box {
+  left: 11px;
+  top: 31.9px;
+  width: 28.5px;
+  height: 31px;
+  opacity: 0;
+  background: #e1c583;
+  clip-path: polygon(0 7%, 58% 0, 100% 16%, 96% 100%, 3% 99%);
+}
+.porter :is(.arms, .grip) { transform-origin: 0 27px; }
+[data-episode="15"] .walkers .girl { left: 282px; scale: .935 .971; color: #d58d98; }
+[data-episode="15"] .boy { left: 467.9px; scale: none; color: #a7ace3; }
+[data-episode="15"] .carrier { left: 1198.2px; scale: .935 .976; color: #da919a; }
+[data-episode="15"] .porter { left: 1322.75px; scale: none; color: #acaee5; }
+.passerby { left: 853.45px; color: #acaee5; }
+[data-view] .walkers .pupil { scale: none; }
+[data-view] { --cutout-pink: #dd8c96; }
+[data-view] .carrier { left: 1199.65px; color: var(--cutout-pink); }
+[data-view] .porter { left: 1320.2px; color: #a9a9e6; }
+[data-episode="15"] :is(.stack, .box) { display: none; }
+h2 .pupil { top: 12px; height: 96px; }
+h2 .pupil > svg { left: -36px; }
+.history .pupil { left: 567px; translate: -.3px .12px; color: #acafe3; }
+.contents .pupil { left: 645px; translate: .32px .18px; color: #df7d8a; }
+.history .wave { transform-origin: 1px 39px; transform: rotate(-36deg); }
+.contents .wave { transform-origin: -1.5px 40px; transform: rotate(40deg); }
+
+/* WebKit snaps the blur to discrete radii on a 2× surface. The
+   narrow type needs a smaller radius than the large red roll labels. */
+@supports (font: -apple-system-body) {
+  @media (resolution: 2dppx) {
+    html:not([data-view]) {
+      .welcome h2, .history h2, .contents h2, .updates { filter: blur(.75px); }
+      .scrolls button { filter: blur(.95px); }
+    }
+  }
+}
+
+@media (max-width: 899px) and (max-resolution: 1.5dppx) {
+  .updates, .intro-copy, .history h2, .contents h2, .scrolls button { filter: none; }
+}
+@media (forced-colors: active) {
+  .remaining strong { color: CanvasText; -webkit-text-stroke: 0; }
+  .count-label, .count-edge, .count-strip { display: none; }
+}

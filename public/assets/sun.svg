@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1594 955" width="1594" height="955">
+  <linearGradient id="rise">
+    <stop stop-color="#020000"/>
+    <stop offset="1" stop-color="#0c0500"/>
+  </linearGradient>
+  <radialGradient id="glow">
+    <stop stop-color="#060709"/>
+    <stop offset="1" stop-color="#060709" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1594" height="955" fill="url(#rise)"/>
+  <ellipse cx="885" cy="585" rx="880" ry="256" fill="url(#glow)" style="mix-blend-mode:screen"/>
+</svg>

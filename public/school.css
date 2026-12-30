@@ -1,0 +1,495 @@
+@font-face { font-family: Kamiyama; src: url('/fonts/brush.woff2') format('woff2'); }
+/* The design uses an integer baseline within each line. Split the em
+   there so rounding goes the same way before the screen is scaled. */
+@font-face {
+  font-family: Greeting;
+  src: url('/fonts/greeting.woff2') format('woff2');
+  ascent-override: calc(100% * 64 / 75);
+  descent-override: calc(100% * 11 / 75);
+}
+@font-face {
+  font-family: Toolbar;
+  src: url('/fonts/tools.woff2') format('woff2');
+  ascent-override: calc(100% * 40 / 47);
+  descent-override: calc(100% * 7 / 47);
+}
+@font-face {
+  font-family: Sign;
+  src: url('/fonts/sign.woff2') format('woff2');
+  ascent-override: calc(100% * 71 / 84);
+  descent-override: calc(100% * 13 / 84);
+}
+@font-face {
+  font-family: Directory;
+  src: url('/fonts/directory.woff2') format('woff2');
+  ascent-override: calc(100% * 48 / 56);
+  descent-override: calc(100% * 8 / 56);
+}
+@font-face {
+  font-family: Bulletin;
+  src: url('/fonts/bulletin.woff2') format('woff2');
+  ascent-override: calc(100% * 39 / 46);
+  descent-override: calc(100% * 7 / 46);
+}
+@font-face {
+  font-family: Dates;
+  src: url('/fonts/dates.woff2') format('woff2');
+  ascent-override: calc(100% * 38 / 45);
+  descent-override: calc(100% * 7 / 45);
+}
+@font-face {
+  font-family: News;
+  src: url('/fonts/news.woff2') format('woff2');
+  ascent-override: calc(100% * 27 / 32);
+  descent-override: calc(100% * 5 / 32);
+}
+
+.viewport { --width: 1920px; --height: 1080px; background: #dedddd; }
+body {
+  --blank-dark: image-set(url('/assets/blank-dark.png') var(--sample-density), url('/assets/blank-dark@2x.png') var(--pair-density));
+  --blank-light: image-set(url('/assets/blank-light.png') var(--sample-density), url('/assets/blank-light@2x.png') var(--pair-density));
+}
+body::before {
+  background-image: image-set(url('/assets/school-dark.png') var(--sample-density), url('/assets/school-dark@2x.png') var(--pair-density));
+  --blank: var(--blank-dark);
+}
+body::after {
+  background-image: image-set(url('/assets/school-light.png') var(--sample-density), url('/assets/school-light@2x.png') var(--pair-density));
+  --blank: var(--blank-light);
+}
+.school-screen {
+  color: #272725;
+  background: #858e65 url('/assets/campus.png') center / cover;
+  white-space: nowrap;
+}
+h1, header p, header nav { position: absolute; }
+header nav { filter: blur(.94px); }
+h1 {
+  top: 80px;
+  left: 425px;
+  font: 160px/1 Kamiyama, serif;
+  color: #21201e;
+  transform: translate(.58px, .1px);
+}
+h1 span { display: block; }
+/* Colour glyphs snap to device pixels. Move the text alone to compensate
+   for each engine's rounding without moving the crest. */
+@media (forced-colors: none) {
+  h1 span {
+    --lens: blur(.975px);
+    filter: url('#brush') var(--lens);
+    translate: -.24px -.11px;
+  }
+  [data-large-type] h1 span { translate: -.58px -.11px; }
+  @supports (font: -apple-system-body) {
+    h1 span { --lens: blur(.9px); translate: -.58px -.1px; }
+  }
+  @supports (-moz-appearance: none) {
+    h1 span { --lens: blur(.9px); translate: -.58px -.11px; }
+  }
+}
+h1 img {
+  position: absolute;
+  left: -163px;
+  top: -3px;
+  translate: .77px -.28px;
+  filter: url('#school-lens');
+}
+header p {
+  left: 535px;
+  top: 255px;
+  font: 75px/1 Greeting, serif;
+  color: #191915d5;
+  text-shadow: -1px 0 #371e0007, 1px 0 #5a59774d;
+  filter: blur(.98px);
+}
+header nav {
+  display: flex;
+  top: 425px;
+  left: 258px;
+  font: 47px/1 Toolbar, serif;
+  color: #303028;
+}
+header nav button + button {
+  position: relative;
+  margin-left: 18px;
+  padding-left: 24px;
+}
+header nav button + button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 45px;
+  width: 3px;
+  background: #312f27;
+}
+header nav button:last-child::before {
+  top: -2px;
+  height: 44px;
+  /* Give the rule its two partial edges explicitly. Firefox rounds
+     a fractional translation on this pseudo-element at native scale. */
+  width: 4px;
+  background: linear-gradient(90deg, #3f3b35a1 1px, #3f3b35 1px 3px, #3f3b355e 3px);
+}
+header nav button:first-child { color: #2d3027; translate: .25px -1px; }
+header nav button:nth-child(2) { translate: 2.0625px -2px; }
+header nav button:last-child { color: #34332d; }
+header nav button:hover, .news button:hover { text-decoration: underline; }
+.school-content {
+  position: absolute;
+  left: 261px;
+  top: 471px;
+  width: 1384px;
+  height: 632px;
+  /* The strip between the two rules admits more of the photograph. */
+  background: rgb(191 206 103 / 48%) padding-box;
+  border: 6px solid rgb(191 206 103 / 28.5%);
+  filter: blur(1px);
+}
+.school-content::before, .school-content::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid rgb(55 58 30 / 29%);
+  translate: 0 .45px;
+  pointer-events: none;
+}
+.school-content::before {
+  inset: -8px;
+  border-color: rgb(57 53 30 / 33%);
+  border-left-color: rgb(75 69 37 / 39%);
+  border-right-color: rgb(75 69 37 / 45%);
+}
+.school-content::after {
+  border-left-color: rgb(55 58 30 / 18%);
+  border-right-color: rgb(55 58 30 / 24%);
+}
+.directory {
+  position: absolute;
+  left: 70px;
+  top: 19px;
+  display: grid;
+  row-gap: 2px;
+  font: 56px/1 Directory, "Hiragino Mincho ProN", serif;
+  translate: .06px;
+  color: #30160c;
+}
+.directory button {
+  display: block;
+  text-align: left;
+  padding-bottom: 6px;
+  width: 376px;
+  height: 76px;
+  background: rgb(121 89 65 / 53%);
+  border: 2px solid;
+  border-color: #54351c23 #54351c5e #54351c3d #54351c31;
+  box-shadow: inset 2px 2px .65px var(--highlight, #fff9a62e), -1px 0 #54351c32,
+              0 -1px var(--top-edge, #54351c15), 0 1px #5a35206a, 4px 6px .71px #4126193f;
+}
+/* The first bevel is in shadow and the lower two catch more light. */
+.directory button:first-child {
+  --highlight: #fff9a61e;
+  --top-edge: #54351c38;
+  border-color: #54351c39 #54351c6c #54351c51 #54351c37;
+}
+.directory button:nth-child(n+5) {
+  --highlight: #fff9a638;
+  border-top-color: #54351c14;
+}
+.directory button::before { content: "・"; }
+.directory button:not(:first-child)::before { position: relative; left: .6px; top: .48px; }
+.directory button:nth-child(3)::before { top: 1.5px; }
+/* The brush ink grows redder towards the bottom of the directory. */
+.directory button:nth-child(2) { color: #37160e; margin-top: 23px; padding-bottom: 2px; }
+.directory button:nth-child(3) { color: #45150d; margin-top: 27px; padding-bottom: 8px; translate: 0 -1px; }
+.directory button:nth-child(4) { color: #4a170f; margin-top: 30px; padding-bottom: 0; }
+.directory button:nth-child(5) { color: #4c170f; margin-top: 32px; padding-bottom: 4px; }
+.directory button:nth-child(6) { color: #4f170f; margin-top: 40px; padding-bottom: 2px; text-indent: 1px; }
+.directory button:is(:nth-child(2), :nth-child(6)) { font-feature-settings: "ss01"; }
+.directory button:nth-child(5)::before { top: 1px; }
+.directory button:last-child::before { left: 0; }
+/* The first two lines cross alternating windows and sunlit pillars.
+   Confine the variation in red ink to the lettering, clear of the
+   bullet and bevel. Hover, print and forced colours use solid type. */
+@supports (background-clip: text) {
+  @media screen and (forced-colors: none) {
+    .directory button:first-child {
+      --ink: linear-gradient(90deg, #351910 2px, #2d1209 23px, #28150f 46px,
+        #351204 60px, #40100c 75px, #27130a 91px, #341610 113px);
+    }
+    .directory button:nth-child(2) {
+      --ink: linear-gradient(90deg, #34160e 8px, #3d0e09 33px, #3b180f 60px,
+        #47110f 88px, #33160e 125px, #48120d 156px, #240f09 189px,
+        #30140f 214px, #39160e 238px, #30180d 254px, #46110e 278px,
+        #2b150e 300px, #30140e 328px);
+    }
+    .directory button:nth-child(-n+2):not(:hover) > span {
+      background-image: var(--ink);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+.directory button:hover {
+  color: #3a1308;
+  background: rgb(156 110 75 / 60%);
+}
+.directory button:active { transform: translate(2px, 2px); box-shadow: none; }
+/* The notice frame has a bright gap between the rules. Use translucent
+   edge pixels so the window frames still show through the narrow lines. */
+.bulletin {
+  position: absolute;
+  left: 516px;
+  top: 44px;
+  width: 780px;
+  border: solid;
+  border-width: 2px 3px 3px 2px;
+  border-color: #2a2816 transparent #3a3520 #3a3520;
+  background:
+    linear-gradient(90deg, #35312099 1px, #353120 1px) right / 3px 100% no-repeat border-box,
+    rgb(163 128 93 / 53%);
+  box-shadow: -1px 0 #3c39213b, 0 -1px #3c392197;
+  color: #484030;
+}
+.bulletin::before {
+  content: "";
+  position: absolute;
+  inset: -10px -8px -9px;
+  border: solid;
+  border-width: 3px 1px 3px 2px;
+  border-color: #3e3e27 #171709 #393822 #15150acc;
+  box-shadow: -1px 0 #0f0e073d, 1px 0 #0c0b079e,
+              inset -1px 0 #1010093e, inset 0 2px #faf9e128;
+  translate: 0 .26px;
+  pointer-events: none;
+}
+.bulletin h2 {
+  height: 50px;
+  padding: 1px 0 0 5px;
+  border-bottom: 3px solid #4d402a;
+  font: 46px/1 Bulletin, serif;
+  color: #403c31;
+}
+.bulletin::after {
+  content: "";
+  position: absolute;
+  top: 50px;
+  bottom: 0;
+  right: 0;
+  width: 36px;
+  /* The three-pixel rule is darker beside the filled part of the track. */
+  background:
+    linear-gradient(90deg, #393319 2px, #554f35 2px) left top / 3px 225px no-repeat,
+    linear-gradient(90deg, #494328 2px, #585237 2px) left / 3px 100% no-repeat,
+    linear-gradient(#9e8a51 224px, #6d6035 225px, transparent 227px) right / 33px 100% no-repeat;
+}
+article {
+  display: grid;
+  grid-template-columns: 207px 1fr;
+  height: 426px;
+}
+h3 {
+  position: relative;
+  margin: 0;
+  border-right: 2px solid #3b3220;
+  box-shadow: inset -1px 0 #453b2661;
+  padding: 28px 0 0 9px;
+  font: 45px/1 Dates, serif;
+  font-kerning: normal;
+  color: #4c473b;
+}
+h3 time { display: block; }
+h3 span {
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  translate: .25px;
+  font: 30px/1 Dates, serif;
+  color: #be4f51;
+}
+article + article h3 { padding-top: 30px; color: #534b3e; }
+.news {
+  padding: 29px 0 0 15px;
+  font: 32px/38px News, serif;
+  font-kerning: normal;
+  color: #51493c;
+}
+.news p + p { margin-top: 38px; }
+.news p + p, article + article .news { color: #554c40; }
+.news button {
+  vertical-align: top;
+  height: 32px;
+  line-height: 32px;
+  margin: 3px 0 0 269px;
+  translate: .5px;
+  padding: 0 15px 0 14px;
+  border-inline: 2px solid;
+}
+.festival-sign {
+  position: absolute;
+  left: 1205px;
+  top: 344px;
+  width: 414px;
+  height: 176px;
+}
+.hanging {
+  position: absolute;
+  inset: 0;
+  transform-origin: 215.4px -75.04px;
+}
+.hanging svg {
+  position: absolute;
+  width: 414px;
+  bottom: 173px;
+  left: 0;
+  overflow: visible;
+  filter: url('#cord-lens');
+  pointer-events: none;
+}
+.wood {
+  display: block;
+  position: absolute;
+  inset: 0 0 2px 1px;
+  padding: 7px 0 0 16px;
+  font: 84px/1 Sign, serif;
+  color: #dadbd9;
+  text-shadow: 0 0 7.55px #b9d9dd66;
+  filter: blur(.78px);
+}
+/* Composite the wood behind the two lines. Keeping the grain on its
+   own layer preserves its half-pixel offset from the type baseline. */
+.wood::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(.48px);
+  background:
+    url('/assets/wood.svg') center top / 414px 176px no-repeat,
+    radial-gradient(ellipse 138px 42px at 34% 30%, #5c3d30, transparent),
+    radial-gradient(ellipse 161px 47px at 78% 76%, #5b3c2c, transparent), #573829;
+  box-shadow: inset 0 1px #e8c59e0c, inset 2px 0 #f4c69933,
+              inset 4px 0 1px #3b3027, inset 0 -2px 1px #413327,
+              -1px 3px #130c0696;
+  pointer-events: none;
+}
+@supports (-moz-appearance: none) {
+  /* Let Gecko sample the thin grain between device pixels. */
+  .wood::before { filter: blur(.22px); }
+}
+.wood::selection, .wood span::selection { text-shadow: none; }
+.wood span { display: block; margin: -2px 0 0 178px; }
+/* Keep WebKit from snapping both lines one column to the left. */
+@supports (font: -apple-system-body) {
+  .wood { padding-left: 16.25px; }
+  /* WebKit rounds the start of 活動 down after 部. */
+  .directory button:nth-child(4) { text-indent: .25px; }
+  /* A quarter pixel keeps the narrow kana in いよいよ on their columns. */
+  .news { padding-left: 15.25px; }
+  /* WebKit blurs the full-size paper before applying the outer scale.
+     At 2× the wider kernel closes the small gaps in the brush lettering. */
+  @media (resolution: 2dppx) {
+    header nav, .school-content { filter: blur(.75px); }
+  }
+}
+:where(html[data-detail]) {
+  h1 span { --lens: url('#brush-lens'); }
+  header p { filter: url('#greeting-lens') var(--chroma,); }
+  /* Resolve the ink first. The long convolution over both columns
+     then runs once, even when the board starts swinging. */
+  .school-content { filter: var(--chroma,) url('#notice-lens'); }
+  h3 time { filter: url('#date-down'); }
+  article + article time { filter: url('#date-up'); }
+  header nav { filter: url('#wood-lens') var(--chroma,); }
+  .wood { filter: url('#sign-lens'); }
+  .pin { filter: url('#school-lens') var(--chroma,); }
+  .festival-sign { filter: var(--chroma, none); }
+}
+.pin {
+  position: absolute;
+  left: 1400px;
+  top: 245px;
+  width: 52px;
+  height: 46px;
+  translate: .04px -.2px;
+  background: url('/assets/pin.svg') center / contain no-repeat;
+  filter: url('#school-lens');
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .festival-sign:is(:hover, :focus-visible) .hanging, .loading .hanging {
+    animation: swing 1.33467s steps(1) 41.7083ms infinite;
+  }
+}
+@keyframes swing {
+  0%, 50%, 100% { transform: rotate(0); }
+  3.125%, 46.875% { transform: rotate(-1.07deg); }
+  6.25%, 43.75% { transform: rotate(-2.24deg); }
+  9.375% { transform: rotate(-3.39deg); }
+  12.5% { transform: rotate(-4.45deg); }
+  15.625% { transform: rotate(-5.42deg); }
+  18.75% { transform: rotate(-6.23deg); }
+  21.875% { transform: rotate(-6.8deg); }
+  25% { transform: rotate(-7deg); }
+  28.125% { transform: rotate(-6.73deg); }
+  31.25% { transform: rotate(-6.11deg); }
+  34.375% { transform: rotate(-5.35deg); }
+  37.5% { transform: rotate(-4.52deg); }
+  40.625% { transform: rotate(-3.65deg); }
+  53.125%, 96.875% { transform: rotate(1.1deg); }
+  56.25%, 93.75% { transform: rotate(2.2deg); }
+  59.375%, 90.625% { transform: rotate(3.4deg); }
+  62.5%, 87.5% { transform: rotate(4.4deg); }
+  65.625%, 84.375% { transform: rotate(5.45deg); }
+  68.75%, 81.25% { transform: rotate(6.2deg); }
+  71.875%, 78.125% { transform: rotate(6.78deg); }
+  75% { transform: rotate(7deg); }
+}
+.loading .hanging { animation-play-state: paused !important; }
+/* Catch a second click above the paper without invalidating the
+   hit-testing region of every control in the school directory. The
+   cover inherits the hidden cursor when the drawn pointer is active. */
+.loading .viewport { cursor: progress; }
+.loading .viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  /* Request both pairs at click time so the paper is never painted
+     without the grille on the first refresh after either cut. */
+  background-image: var(--blank-dark), var(--blank-light), var(--grille-dark), var(--grille-light);
+  background-size: 0 0;
+  background-repeat: no-repeat;
+}
+.loading::before, .loading::after { animation: clear-screen 166.833ms step-end forwards; }
+@keyframes clear-screen { to { background-image: var(--blank); } }
+/* A single cut after four frames. Switching a discrete value avoids
+   allocating a new composited opacity layer on the first busy frame. */
+.loading .school-screen {
+  --board-opacity: 1;
+  opacity: var(--board-opacity);
+  animation: fade 166.833ms step-end forwards;
+}
+@keyframes fade { to { --board-opacity: 0; } }
+
+@media (max-width: 899px) and (max-resolution: 1.5dppx) {
+  .school-content, header nav { filter: none; }
+}
+
+/* Hand the viewport over to the paper at its incoming size. */
+.opening-sky {
+  z-index: 10;
+  visibility: hidden;
+  pointer-events: none;
+}
+.opening-sky .lower-arc { transform: rotate(3.375deg); }
+.opening { --zoom: var(--opening-scale); }
+.opening .viewport { background: transparent; }
+.opening .opening-sky { visibility: visible; }
+.opening::before, .opening::after {
+  animation: none;
+  background-image: var(--grille);
+}
+.opening::before { mix-blend-mode: hard-light; }
+.opening #screen-pointer::before, .opening #screen-pointer::after { translate: none; }

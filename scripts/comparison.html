@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神山高校 · 逐帧比对</title>
+<style>
+  * { box-sizing: border-box }
+  :root { color-scheme: dark; --ink: #e9eaed; --muted: #a6adb7; --accent: #f7c777; accent-color: var(--accent) }
+  body { margin: 0; padding: 22px clamp(12px, 2vw, 36px); background: #101215; color: var(--ink);
+    font: 14px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums }
+  main { max-width: 1920px; margin: auto }
+  header, nav, footer, .controls, .metrics { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px }
+  header, nav, footer { justify-content: space-between }
+  h1 { margin: 0; font-size: 18px; font-weight: 600 }
+  a { color: var(--accent); text-underline-offset: 3px }
+  small, footer, #overall { color: var(--muted); font-size: 13px }
+  nav { margin: 16px 0 10px }
+  button, select { font: inherit; padding: 5px 10px; color: inherit; background: #22262b;
+    border: 1px solid #383e47; border-radius: 6px; cursor: pointer }
+  button[aria-pressed=true] { color: #1b1e22; background: var(--accent); border-color: var(--accent) }
+  button:disabled { opacity: .45; cursor: auto }
+  button:enabled:hover, select:hover { border-color: var(--accent) }
+  :focus-visible { outline: 2px solid #87bae8; outline-offset: 2px }
+  .controls { gap: 6px }
+  #viewport { background: #08090b; overflow: auto; border: 1px solid #343941; border-radius: 6px; max-height: max(245px, 100dvh - 275px) }
+  #frame { position: relative; width: min(100%, max(425px, (100dvh - 279px) * 16 / 9)); aspect-ratio: 16/9;
+    margin: auto; user-select: none; isolation: isolate }
+  #viewport[data-zoom] #frame { width: 1920px; cursor: grab; touch-action: none }
+  #viewport[data-zoom="3"] #frame { width: 5760px }
+  #viewport[data-zoom="3"] img { image-rendering: pixelated }
+  #viewport[data-zoom] #frame.panning { cursor: grabbing }
+  img, #images, #wipe { position: absolute; width: 100%; height: 100%; inset: 0 }
+  img { pointer-events: none }
+  [data-mode=split] img + img { clip-path: inset(0 0 0 var(--split)) }
+  [data-mode=source] img + img, [data-mode=browser] img:first-child { visibility: hidden }
+  [data-mode=diff] img + img { mix-blend-mode: difference }
+  [data-mode=diff] #images { isolation: isolate; filter: brightness(4) }
+  #wipe { display: none; margin: 0; opacity: 0; cursor: ew-resize; touch-action: none }
+  [data-mode=split] #wipe { display: block }
+  /* When enlarged, only the separator takes over the drag. Leave the
+     rest of the frame free for panning, including on touch screens. */
+  #viewport[data-zoom] #wipe {
+    left: var(--offset); width: var(--track);
+    clip-path: inset(0 calc(100% - var(--handle) - 16px) 0 calc(var(--handle) - 16px))
+  }
+  [data-mode=split] #images::after { content: ""; position: absolute; height: 100%; width: 2px; top: 0; left: var(--split);
+    background: var(--accent); box-shadow: 0 0 4px #0007; transform: translateX(-50%) }
+  #frame:has(#wipe:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px }
+  #scrub { display: grid; grid-template-columns: auto auto 1fr auto auto; gap: 10px; align-items: center; margin: 12px 0 }
+  #trend { position: relative; min-width: 0; height: 34px; background: #1c2026; border-radius: 4px }
+  #trend svg { position: absolute; inset: 3px 4px; width: calc(100% - 8px); height: 28px }
+  #trend polygon { fill: #528eb7; stroke: #8fcbee; stroke-width: 1.2; vector-effect: non-scaling-stroke }
+  #trend polygon[data-episode="15"] { fill: #448678; stroke: #96e2cc }
+  #hint { position: absolute; z-index: 1; bottom: calc(100% + 6px); padding: 4px 8px; background: #101215;
+    color: var(--ink); border: 1px solid #505763; border-radius: 4px; pointer-events: none; white-space: nowrap;
+    font-size: 12px; transform: translateX(-50%); left: clamp(100px, var(--x), 100% - 100px) }
+  #timeline { position: absolute; inset: 0; margin: 0; cursor: pointer; min-width: 0; width: 100%; height: 100% }
+  @media (forced-colors: none) {
+    #timeline { appearance: none; background: transparent }
+    #timeline::-webkit-slider-thumb { appearance: none; background: var(--accent); border-radius: 2px;
+      width: 8px; height: 34px; box-shadow: 0 0 0 1px #16181d }
+    #timeline::-moz-range-thumb { background: var(--accent); border: none; border-radius: 2px;
+      width: 8px; height: 34px; box-shadow: 0 0 0 1px #16181d }
+    #timeline::-moz-range-track { background: transparent }
+  }
+  #play { min-width: 4em }
+  strong { color: var(--ink); font-weight: 600 }
+  #number { color: var(--accent) }
+  #alert { color: #ffa399; margin: 0 }
+  .metrics { margin-block: 10px; padding-bottom: 10px; border-bottom: 1px solid #343941 }
+  @media (max-width: 760px) {
+    body { padding-top: 12px; font-size: 13px }
+    header { gap: 6px }
+    header .controls { flex-wrap: nowrap; width: 100%; justify-content: space-between }
+    #overall, footer { font-size: 12px }
+    button, select { padding-inline: 7px }
+    #scrub { grid-template-columns: auto auto 1fr auto; gap: 8px }
+    #trend { grid-column: 1 / -1; grid-row: 1 }
+    #next { justify-self: start }
+    .metrics { gap: 4px 12px }
+  }
+</style>
+<main>
+  <header>
+    <h1>神山高校 · 逐帧比对</h1>
+    <div class="controls"><span id="overall"></span><a href="frames.csv" download>下载 CSV</a></div>
+  </header>
+  <nav aria-label="查看方式">
+    <div class="controls">
+      <select id="scene" aria-label="跳至片段"></select>
+      <button id="peak">本段最大误差</button>
+    </div>
+    <div class="controls" id="modes">
+      <button data-set="split">左右对照</button><button data-set="source">原片</button>
+      <button data-set="browser">网页</button><button data-set="diff">差异 ×4</button>
+      <button id="zoom" aria-pressed="false" title="按原始像素尺寸查看">1:1</button>
+      <button id="detail" aria-pressed="false" title="放大三倍查看像素">3:1</button>
+    </div>
+  </nav>
+  <div id="viewport">
+    <div id="frame" data-mode="split" style="--split: 50%">
+      <div id="images"></div>
+      <input id="wipe" type="range" value="50" aria-label="左侧原片所占百分比">
+    </div>
+  </div>
+  <p id="alert" role="alert"></p>
+  <div id="scrub">
+    <button id="play" title="播放或暂停本集网页画面（空格键）" aria-pressed="false">播放</button>
+    <button id="back" aria-label="上一帧">←</button>
+    <div id="trend">
+      <svg aria-hidden="true" preserveAspectRatio="none"></svg>
+      <span id="hint" hidden aria-hidden="true"></span>
+      <input id="timeline" type="range" min="0" value="0" aria-label="画面帧">
+    </div>
+    <button id="next" aria-label="下一帧">→</button>
+    <select id="speed" aria-label="播放速度">
+      <option value="1">1×</option>
+      <option value=".5">0.5×</option>
+      <option value=".25">0.25×</option>
+    </select>
+  </div>
+  <div class="metrics" aria-live="polite">
+    <strong id="number"></strong><span id="time"></span>
+    <span>平均绝对误差 <strong id="mae"></strong></span><span>均方根误差 <strong id="rmse"></strong></span>
+    <span>RGB 完全相同的像素 <strong id="identical"></strong></span>
+    <span>通道误差超过 16 的像素 <strong id="rate"></strong></span>
+  </div>
+  <footer>
+    <span>进度条越高，平均误差越大。空格键播放或暂停，左右键逐帧切换。拖动分隔线对照左侧原片与右侧网页。</span>
+    <span>双击画面放大局部，拖动画面平移。再次双击还原，按 Esc 也可退出放大。</span>
+    <span>以片段起点为第 0 帧。逐像素比较 1920 × 1080 原图的 RGB，差异模式将色差放大四倍。</span>
+  </footer>
+</main>
+<script>
+  const rows = /*ROWS*/[];
+  const frames = rows.filter(r => r.scene !== 'non-web');
+  const names = { school: '学校首页', loading: '页面切换', intro: '标题入场', scroll: '页面滚动',
+    countdown: '倒计时与导航', open: '開催中', closeup: '通信販売特写' };
+  const get = id => document.getElementById(id);
+  const idOf = r => r.episode + '-' + String(r.frame).padStart(3, '0');
+  const mean = frames.reduce((sum, f) => sum + f.mae, 0) / frames.length;
+  get('overall').textContent = frames.length + ' 帧 · 平均误差 ' + mean.toFixed(3) +
+    ' · 跳过 ' + (rows.length - frames.length) + ' 帧非网页镜头';
+  for (const [key, name] of Object.entries(names)) {
+    const row = frames.find(r => r.scene === key);
+    if (row) get('scene').add(new Option('第 ' + row.episode + ' 集 · ' + name, key));
+  }
+  let current = 0, displayed = -1, ticket = 0;
+  let playing = false, timer, due;
+  const pending = new Map();
+  const timeline = get('timeline');
+  timeline.max = frames.length - 1;
+  // Draw each scene separately. A cut between shots has no intermediate
+  // frame, and the non-page shots use no space on the slider.
+  const plot = document.querySelector('#trend svg');
+  const ceiling = Math.max(1, Math.ceil(Math.max(...frames.map(f => f.mae))));
+  plot.setAttribute('viewBox', `0 0 ${frames.length - 1} ${ceiling}`);
+  for (let start = 0; start < frames.length;) {
+    let end = start;
+    const points = [[start - .5, ceiling]];
+    while (frames[end]?.scene === frames[start].scene) {
+      points.push([end, ceiling - frames[end].mae]);
+      end++;
+    }
+    points.push([end - .5, ceiling]);
+    const area = document.createElementNS(plot.namespaceURI, 'polygon');
+    area.dataset.episode = frames[start].episode;
+    area.setAttribute('points', points.join(' '));
+    plot.append(area);
+    start = end;
+  }
+  const hint = get('hint');
+  timeline.onpointermove = e => {
+    if (e.pointerType !== 'mouse') return;
+    const box = plot.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+    const f = frames[Math.round(t * (frames.length - 1))];
+    hint.textContent = `${f.episode} 集 · ${f.frame} 帧　误差 ${f.mae.toFixed(3)}`;
+    hint.style.setProperty('--x', t * 100 + '%');
+    hint.hidden = false;
+  };
+  timeline.onpointerleave = () => { hint.hidden = true; };
+  function mode(name) {
+    get('frame').dataset.mode = name;
+    for (const btn of document.querySelectorAll('[data-set]')) {
+      btn.setAttribute('aria-pressed', btn.dataset.set === name);
+    }
+  }
+  // Decode the two images as a pair. Limit lookahead to a few frames,
+  // as each uncompressed pair uses about 16 MiB.
+  function loadPair(index) {
+    if (pending.has(index)) return pending.get(index);
+    const id = idOf(frames[index]);
+    const layers = ['source', 'browser'].map((layer, i) => {
+      const img = new Image();
+      img.alt = id + (i ? ' 网页截图' : ' 原片');
+      img.src = id + '-' + layer + '.png';
+      return img;
+    });
+    const pair = Promise.all(layers.map(img => img.decode())).then(() => layers, () => null);
+    pending.set(index, pair);
+    return pair;
+  }
+  let positionTimer;
+  function savePosition() {
+    clearTimeout(positionTimer);
+    if (displayed < 0) return;
+    const hash = '#' + idOf(frames[displayed]);
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+  }
+  function pause() {
+    if (!playing) return;
+    playing = false;
+    clearTimeout(timer);
+    ++ticket;
+    pending.clear();
+    if (displayed >= 0) current = displayed;
+    get('play').textContent = '播放';
+    get('play').setAttribute('aria-pressed', 'false');
+    document.querySelector('.metrics').setAttribute('aria-live', 'polite');
+    savePosition();
+  }
+  async function present(i) {
+    clearTimeout(positionTimer);
+    current = Math.min(frames.length - 1, Math.max(0, i));
+    const r = frames[current], request = ++ticket;
+    const images = loadPair(current);
+    if (playing) {
+      for (let next = current + 1; next <= current + 3 && frames[next]?.episode === r.episode; next++) {
+        loadPair(next);
+      }
+    }
+    const layers = await images;
+    if (ticket !== request) return;
+    pending.delete(current);
+    if (!layers) {
+      pause();
+      get('alert').textContent = '无法读入 ' + idOf(r) + '，请确认两张 PNG 与报告放在同一目录。';
+      return;
+    }
+    displayed = current;
+    get('scene').value = r.scene;
+    timeline.value = current;
+    timeline.setAttribute('aria-valuetext', `第 ${r.episode} 集第 ${r.frame} 帧，平均误差 ${r.mae.toFixed(3)}`);
+    get('back').disabled = current === 0;
+    get('next').disabled = current === frames.length - 1;
+    get('alert').textContent = '';
+    get('images').replaceChildren(...layers);
+    get('number').textContent = '第 ' + r.episode + ' 集 · 第 ' + r.frame + ' 帧';
+    get('time').textContent = (r.frame * 1001 / 24000).toFixed(3) + ' 秒';
+    get('mae').textContent = r.mae.toFixed(3);
+    get('rmse').textContent = r.rmse.toFixed(3);
+    get('identical').textContent = (r.identical * 100 / (1920 * 1080)).toFixed(2) + '%';
+    get('rate').textContent = (r.over16 * 100).toFixed(2) + '%';
+    if (!playing) {
+      // Browsers rate-limit history updates during a continuous scrub.
+      positionTimer = setTimeout(savePosition, 100);
+      return;
+    }
+    if (frames[current + 1]?.episode !== r.episode) return pause();
+    // Keep every frame, slowing down on a busy disk instead of skipping
+    // a short pose. The two episodes have independent clocks.
+    const now = performance.now();
+    const interval = 1001 / (24 * Number(get('speed').value));
+    due = Math.max(now + interval / 2, due + interval);
+    timer = setTimeout(() => present(current + 1), due - now);
+  }
+  function show(i) {
+    pause();
+    pending.clear();
+    present(i);
+  }
+  function toggle() {
+    if (playing) return pause();
+    const episode = frames[current].episode;
+    if (frames[current + 1]?.episode !== episode) {
+      current = frames.findIndex(r => r.episode === episode);
+    }
+    playing = true;
+    get('play').textContent = '暂停';
+    get('play').setAttribute('aria-pressed', 'true');
+    document.querySelector('.metrics').setAttribute('aria-live', 'off');
+    due = performance.now();
+    present(current);
+  }
+  get('play').onclick = toggle;
+  document.onvisibilitychange = () => { if (document.hidden) pause(); };
+  get('scene').onchange = e => show(frames.findIndex(f => f.scene === e.target.value));
+  get('peak').onclick = () => {
+    const group = frames.filter(f => f.scene === frames[current].scene);
+    show(frames.indexOf(group.reduce((a, b) => a.mae > b.mae ? a : b)));
+  };
+  timeline.oninput = e => show(Number(e.target.value));
+  get('modes').onclick = e => { if (e.target.dataset.set) mode(e.target.dataset.set); };
+  const view = get('viewport'), frame = get('frame'), wipe = get('wipe');
+  function alignWipe() {
+    const fraction = wipe.valueAsNumber / 100;
+    const split = view.scrollLeft + view.clientWidth * fraction;
+    frame.style.setProperty('--split', view.dataset.zoom ? split + 'px' : wipe.value + '%');
+    frame.style.setProperty('--offset', view.scrollLeft + 'px');
+    frame.style.setProperty('--track', view.clientWidth + 'px');
+    frame.style.setProperty('--handle', wipe.value + '%');
+  }
+  wipe.oninput = view.onscroll = alignWipe;
+  new ResizeObserver(alignWipe).observe(view);
+
+  // Keep the same point on both images when changing magnification,
+  // switching between comparison modes or stepping to another frame.
+  function magnify(level, point) {
+    const rect = frame.getBoundingClientRect();
+    const x = point ? (point.clientX - rect.left) / rect.width :
+      view.dataset.zoom ? (view.scrollLeft + view.clientWidth / 2) / rect.width : .5;
+    const y = point ? (point.clientY - rect.top) / rect.height :
+      view.dataset.zoom ? (view.scrollTop + view.clientHeight / 2) / rect.height : .5;
+    if (level && level !== Number(view.dataset.zoom)) view.dataset.zoom = level;
+    else delete view.dataset.zoom;
+    get('zoom').setAttribute('aria-pressed', view.dataset.zoom === '1');
+    get('detail').setAttribute('aria-pressed', view.dataset.zoom === '3');
+    view.scrollTo(Math.round(x * frame.clientWidth - view.clientWidth / 2),
+      Math.round(y * frame.clientHeight - view.clientHeight / 2));
+    alignWipe();
+  }
+  get('zoom').onclick = () => magnify(1);
+  get('detail').onclick = () => magnify(3);
+  frame.ondblclick = e => magnify(view.dataset.zoom ? 0 : 3, e);
+  let drag;
+  frame.onpointerdown = e => {
+    if (!view.dataset.zoom || e.target === wipe || !e.isPrimary || e.button !== 0) return;
+    frame.setPointerCapture(e.pointerId);
+    frame.classList.add('panning');
+    drag = { id: e.pointerId, x: e.clientX + view.scrollLeft, y: e.clientY + view.scrollTop };
+  };
+  frame.onpointermove = e => {
+    if (drag?.id === e.pointerId) view.scrollTo(drag.x - e.clientX, drag.y - e.clientY);
+  };
+  frame.onlostpointercapture = () => {
+    drag = null;
+    frame.classList.remove('panning');
+  };
+  get('back').onclick = () => show(current - 1);
+  get('next').onclick = () => show(current + 1);
+  document.onkeydown = e => {
+    if (e.key === 'Escape' && view.dataset.zoom) magnify(0);
+    if (e.target.matches('select,input') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.code === 'Space' && !e.target.matches('button,a')) {
+      e.preventDefault();
+      if (!e.repeat) toggle();
+    }
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      show(current + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
+  };
+  function openFrame() {
+    const index = frames.findIndex(r => idOf(r) === location.hash.slice(1));
+    show(index < 0 ? frames.findIndex(r => r.scene === 'countdown') : index);
+  }
+  mode('split');
+  window.addEventListener('hashchange', openFrame);
+  openFrame();
+</script>
+</html>

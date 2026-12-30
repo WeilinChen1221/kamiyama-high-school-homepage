@@ -1,0 +1,263 @@
+* { box-sizing: border-box; }
+html {
+  --zoom: 1;
+  --sample-density: 1x;
+  --pair-density: 2x;
+  background: #353536;
+  scrollbar-width: none;
+}
+/* A tablet at 2× can display one sample per physical pixel. At 3×
+   keep the 2x strips available. Gecko can round a one-pixel strip
+   with a 4x density descriptor down to zero on the short axis. */
+@media (width <= 1151px) and (resolution <= 2dppx),
+       (width <= 1280px) and (resolution <= 1.5dppx),
+       (width <= 1536px) and (resolution <= 1.25dppx) {
+  html { --sample-density: 2x; --pair-density: 4x; }
+}
+/* A 4K display can also be a wide 1× desktop. Use the paired strips
+   there to keep adjacent phosphor samples from blending together. */
+@media (width > 1920px) {
+  html { --sample-density: .5x; --pair-density: 1x; }
+}
+/* Match the intrinsic density to the actual width of the glass. This
+   avoids a soft first frame in WebKit at fractional display scales. */
+@supports (background-image: image-set(linear-gradient(black, white) calc(1920px / 100vw * 1x))) {
+  html {
+    --sample-density: calc(1920px / 100vw * 1x);
+    --pair-density: calc(3840px / 100vw * 1x);
+  }
+}
+html::-webkit-scrollbar { display: none; }
+body, h1, h2, p, ul { margin: 0; }
+body {
+  display: grid;
+  min-height: 100svh;
+  align-content: center;
+  font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  font-synthesis: none;
+  line-height: 1;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+h1, h2 { font-size: inherit; font-weight: normal; }
+a, button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (any-pointer: fine) {
+  button, button span {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+:focus-visible {
+  outline: 3px dotted #50396b;
+  outline-offset: -4px;
+}
+ul { padding: 0; list-style: none; }
+::selection { background: #a6b8f4; color: #2d2140; }
+[data-page="festival"] .viewport, .opening .viewport {
+  --width: 1594px;
+  --height: 2646px;
+}
+.viewport {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  /* On enlargement, keep the previous scroll range until fitScreen()
+     has read the visitor's position. The extra space goes back to zero
+     when the paper and the viewport dimensions update together. */
+  height: calc(var(--height) * var(--zoom) + max(0px, 100dvh - var(--view-height, 100dvh)));
+}
+.page, .opening-sky {
+  background: #82a7cd url('/assets/chains.png') top center / 100% auto no-repeat;
+  box-shadow: 0 0 9px #eee4;
+}
+.lights, .arc-window {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: -1;
+}
+.lights span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1.15px);
+}
+/* The tint of the paper covers the arc, while the small lights drift
+   above the paper and behind the type. Both stop at the edge of the sky. */
+.arc-window { z-index: -4; }
+.lower-arc {
+  position: absolute;
+  left: -163px;
+  top: 1880px;
+  width: 1000px;
+  height: 996px;
+  transform-origin: -174px 867px;
+  background: url('/assets/lower-arc.svg') center / contain no-repeat;
+}
+.screen {
+  position: absolute;
+  left: 0;
+  width: var(--width);
+  height: var(--height);
+  /* Centre and scale in one pass. At an odd window width a 50% left
+     offset can snap to the next CSS pixel before the scale is applied. */
+  transform: translateX(calc(50vw - var(--width) / 2)) scale(var(--zoom));
+  transform-origin: top center;
+}
+body::before, body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background-position: center;
+  /* The dark glass and the lit paper occupy different columns of the
+     grille. Keep both edges registered with the page at any DPI. */
+  background-size: 100% 1px;
+}
+body {
+  --grille-dark: image-set(url('/assets/grille-dark.png') var(--sample-density), url('/assets/grille-dark@2x.png') var(--pair-density));
+  --grille-light: image-set(url('/assets/grille-light.png') var(--sample-density), url('/assets/grille-light@2x.png') var(--pair-density));
+}
+body::before {
+  --grille: var(--grille-dark);
+  background-image: var(--grille);
+  mix-blend-mode: multiply;
+}
+body::after {
+  --grille: var(--grille-light);
+  background-image: var(--grille);
+  mix-blend-mode: color-dodge;
+}
+@media (max-width: 1151px) and (max-resolution: 1.1dppx) {
+  body::before, body::after { opacity: .78; }
+}
+@media (max-width: 899px) {
+  /* On phones the page expands into the margins. Crop the dimmer
+     outer columns and soften the pattern instead of compressing it. */
+  body::before, body::after { background-size: 1152px 1px; opacity: .48; }
+}
+@media (forced-colors: active) {
+  body::before, body::after { display: none; }
+}
+
+#screen-pointer { display: none; }
+@media (any-pointer: fine) and (forced-colors: none) {
+  html[data-pointing], html[data-pointing] :is(body, a, button, .viewport, .sale) { cursor: none; }
+  [data-pointing] #screen-pointer { visibility: visible; }
+  #screen-pointer {
+    --unit: 1px;
+    display: block;
+    visibility: hidden;
+    position: fixed;
+    z-index: 15;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform: scale(max(.42, var(--zoom)));
+    transform-origin: top left;
+    pointer-events: none;
+    user-select: none;
+  }
+  #screen-pointer::before, html:not([data-episode]) #screen-pointer::after {
+    content: "";
+    position: absolute;
+    left: calc(-2 * var(--unit));
+    top: calc(-2 * var(--unit));
+    width: calc(35 * var(--unit));
+    height: calc(49 * var(--unit));
+    background-repeat: no-repeat;
+    filter: url('#pointer-lens');
+  }
+  /* Both cursors are ready before the first hover. Only the active
+     layer takes up space in the pointer's box. */
+  #screen-pointer::before {
+    background-image: var(--arrow, url('/assets/arrow.svg')), var(--hand, url('/assets/hand.svg'));
+    background-size: 100% 100%, 0 0;
+    opacity: calc(1 - var(--waiting, 0));
+  }
+  /* Keep the waiting arrow ready while the hand is over the sign.
+     It appears on the same frame as the first blue tile. */
+  html:not([data-episode]) #screen-pointer::after {
+    background-image: var(--waiting-arrow, url('/assets/wait-arrow.svg'));
+    opacity: var(--waiting, 0);
+  }
+  html:not([data-episode]) #screen-pointer { margin: -.5px 0 0 .5px; }
+  [data-page="school"] #screen-pointer {
+    --arrow: url('/assets/arrow.svg#campus');
+    --hand: url('/assets/hand.svg#board');
+    --waiting-arrow: url('/assets/wait-arrow.svg#board');
+  }
+  [data-page="school"] #screen-pointer::before,
+  [data-page="school"] #screen-pointer::after { translate: -.1px -.12px; }
+  html:not([data-episode]) body:not(.loading):has(:is(button, a):hover) #screen-pointer {
+    margin: .5px 0 0 -.5px;
+  }
+  [data-episode="15"]:not([data-view]) #screen-pointer {
+    /* In the wide shot the visible tip enters the card one frame
+       before the hot spot crosses its upper edge. */
+    --arrow: url('/assets/arrow.svg#wide');
+    margin: 2px 0 0 .75px;
+    filter: brightness(1.065);
+  }
+  [data-episode="15"]:not([data-view]) #screen-pointer::before {
+    translate: -.22px .04px;
+    filter: url('#wide-pointer-lens');
+  }
+  /* Draw at the insert's resolution so the browser never has to enlarge
+     an already blurred pointer. The hot spot stays in viewport pixels. */
+  [data-view="closeup"] #screen-pointer {
+    --unit: max(.58px, 1px * var(--zoom));
+    --arrow: url('/assets/arrow.svg#detail');
+    transform: none;
+    filter: blur(calc(.68 * var(--unit)));
+  }
+  [data-view="closeup"] #screen-pointer::before { filter: none; }
+  body:not(.loading):has(:is(button:not(.sale), a):hover) #screen-pointer::before,
+  html:not([data-episode]) body:not(.loading):has(.sale:hover) #screen-pointer::before {
+    width: calc(33 * var(--unit));
+    height: calc(52 * var(--unit));
+    left: calc(-12 * var(--unit));
+    top: calc(-4 * var(--unit));
+    background-size: 0 0, 100% 100%;
+  }
+  #screen-pointer span {
+    position: absolute;
+    z-index: 1;
+    left: 33px;
+    top: -1.5px;
+    width: 48px;
+    height: 48px;
+    opacity: var(--ring, 0);
+    translate: var(--shift, none);
+    filter: blur(.86px);
+  }
+  /* The blue tiles turn under fixed highlights. Soften the silhouette
+     together with the inner folds. */
+  #screen-pointer span::before, #screen-pointer span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  #screen-pointer span::before {
+    mask: url('/assets/busy.svg') var(--phase, 0%) center / 1100% 100% no-repeat;
+    background: repeating-conic-gradient(#7ebbd7, #91cae4 30deg, #8bcce2 46deg,
+      #62abd0 90deg, #519ec6 123deg, #559fc7 137deg, #7ebbd7 180deg);
+  }
+  #screen-pointer span::after {
+    mask: url('/assets/glints.svg') var(--glint, 0 0) / 900% 400% no-repeat;
+    background: var(--reflection, transparent);
+  }
+}

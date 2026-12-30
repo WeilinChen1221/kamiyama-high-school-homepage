@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <radialGradient id="gold" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="196.9" gradientTransform="matrix(1 0 -0.680 1.361 -3.2 -45.3)">
+      <stop offset="0.4" stop-color="#e1d281"/>
+      <stop offset="0.49" stop-color="#e4e9a4"/>
+      <stop offset="0.54" stop-color="#e4e7b2"/>
+      <stop offset="0.59" stop-color="#e4e9a4"/>
+      <stop offset="0.68" stop-color="#dfca87"/>
+      <stop offset="0.77" stop-color="#c6b270"/>
+      <stop offset="0.86" stop-color="#b5a262"/>
+      <stop offset="1" stop-color="#a49152"/>
+    </radialGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="30.5" y1="25.0" x2="129.5" y2="135.0">
+      <stop offset="0" stop-color="#dad89f"/>
+      <stop offset="0.125" stop-color="#d9dcb8"/>
+      <stop offset="0.25" stop-color="#c5be8e"/>
+      <stop offset="0.375" stop-color="#919369"/>
+      <stop offset="0.5" stop-color="#979470"/>
+      <stop offset="0.625" stop-color="#7d7b5c"/>
+      <stop offset="0.75" stop-color="#6e6d49"/>
+      <stop offset="0.875" stop-color="#5f5c43"/>
+      <stop offset="1" stop-color="#423f2d"/>
+    </linearGradient>
+    <radialGradient id="leaves" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="158.0" gradientTransform="matrix(1 0 0.142 0.806 -21.7 10.5)">
+      <stop offset="0" stop-color="#8d805b"/>
+      <stop offset="0.42" stop-color="#d4c884"/>
+      <stop offset="0.53" stop-color="#b2a669"/>
+      <stop offset="0.65" stop-color="#93884d"/>
+      <stop offset="0.76" stop-color="#7c7037"/>
+      <stop offset="0.88" stop-color="#797143"/>
+      <stop offset="1" stop-color="#6a5f28"/>
+    </radialGradient>
+    <linearGradient id="inlay" gradientUnits="userSpaceOnUse" x1="55" y1="39" x2="73" y2="109">
+      <stop stop-color="#948b7d"/>
+      <stop offset=".4" stop-color="#676555"/>
+      <stop offset="1" stop-color="#5b5b50"/>
+    </linearGradient>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x2="102" y2="140">
+      <stop offset=".35" stop-color="#7b7e5c"/>
+      <stop offset=".68" stop-color="#3f3326"/>
+      <stop offset="1" stop-color="#363426"/>
+    </linearGradient>
+  </defs>
+  <!-- The rim is cut at the three leaf tips. The short strokes below
+       pick up the opposite side of the bevel inside the lower cuts. -->
+  <path fill="url(#gold)" stroke="url(#edge)" stroke-width="2.82" stroke-linejoin="round"
+    d="M74.6 3.15Q75.6 23.05 79.8 22.95 83.1 22.25 84.2 3.55
+       C109.35 5.45 134.3 20 144.55 41.05 157.15 61.9 160.25 90.2 148.55 115.4L128.6 108 144.3 122.2
+       C131.7 142.7 104.55 156.6 80.45 156.55 53.35 157.25 29.75 141.9 14.85 121.85L29.9 107.95 11.1 115.5
+       C1.05 92.1 2.35 64.85 15.8 43.05 28 20.65 52.8 4.9 74.6 3.15Z"/>
+  <path fill="url(#leaves)" stroke="url(#rim)" stroke-width="0.83"
+    d="M78.55 78.7Q76.2 31.9 13.1 41.55 36.15 100.5 78.55 78.7Z
+       M80.75 79.9Q39.15 106.45 79.35 156.85 117.85 109.45 80.75 79.9Z
+       M80.2 78.1Q123.05 100.8 146.1 41.45 84 31.05 80.2 78.1Z"/>
+  <path fill="none" stroke="#54533e" stroke-width="2.75" d="M11.1 115.5L29.9 107.95"/>
+  <path fill="#726a33" stroke="#6b5629" stroke-width="0.81" stroke-linejoin="round"
+    d="M76.4 74.4Q78.3 77.9 83.05 74.95L85.6 78.4 90.15 80.8 88.4 85.65 81.75 82.65Q79.95 81.95 75.2 84.3
+       L69.6 86 67.75 82.35 74.55 79.3Z"/>
+  <path fill="#b3a069" stroke="#5d572c" stroke-width="1.80"
+    d="M67.85 82.7 74.75 79.25Q76.2 78.75 77.85 83.2L70 87.6Z
+       M88.3 81.55 83.7 79.05Q81 80.3 81.7 83.9L87.55 86.1Z"/>
+  <path fill="none" stroke="#918a62" stroke-width="0.90" stroke-linecap="round"
+    d="M14.85 121.85L29.9 107.95"/>
+  <path fill="none" stroke="#837f46" stroke-width="1.70" d="M128.6 108L144.3 122.2"/>
+  <g fill="#e3e4e1" stroke="url(#inlay)" stroke-width="1.10">
+    <ellipse cx="57.7" cy="38.75" rx="14.05" ry="3.35"/>
+    <ellipse cx="57.55" cy="56.95" rx="16.75" ry="3.45"/>
+    <ellipse cx="57.8" cy="94.65" rx="4" ry="31.4"/>
+    <ellipse cx="46.15" cy="101.4" rx="2.95" ry="18.1"/>
+    <ellipse cx="68.65" cy="101.45" rx="2.85" ry="17.75"/>
+    <path d="M89.3 38.3C91.25 63.25 108.25 57.05 113.55 39.95 123.15 45.35 131.7 66.2 108.8 76.55
+       Q85.65 85.7 88.05 106.05C96.55 80.55 125.6 92.1 118.5 113.35Q114.25 123.9 97.45 127
+       C118.65 113.05 115.7 96.25 100.3 100.3Q94.25 104.7 89.3 120.65
+       C83.3 125.95 77.45 92.95 87.65 83.8 96.4 68.15 123.6 71.7 114.35 49.5 109.65 66.5 89.5 65.45 87.4 55.5
+       Q85.05 48.3 89.3 38.3Z"/>
+  </g>
+</svg>

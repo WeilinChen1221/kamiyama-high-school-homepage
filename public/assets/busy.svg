@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 48">
+  <!-- Eleven phases of a quarter turn. Opposite tiles move in pairs.
+       The page paints fixed highlights across the folding faces. -->
+  <defs><rect id="tile" width="1" height="1" x="-.5" y="-.5" rx=".06"/></defs>
+  <g transform="translate(24 24)">
+    <g id="phase0">
+      <use href="#tile" transform="translate(19.6 -0.4) rotate(-1) scale(8.3 7.5)" opacity=".86"/>
+      <use href="#tile" transform="translate(14.5 13.6) rotate(43) scale(7.5 8)" opacity=".54"/>
+      <use href="#tile" transform="translate(17.5 -1.8) rotate(-6) scale(8.7 7.5)" opacity=".25"/>
+      <use href="#tile" transform="translate(12.6 13.6) rotate(46) scale(7.8 7.3)" opacity=".56"/>
+      <use href="#tile" transform="translate(.6 19.1) rotate(90) scale(7.9 7.6)" opacity=".91"/>
+      <use href="#tile" transform="translate(-13.2 14.8) rotate(129) scale(8.2 10.2)" opacity=".36"/>
+      <use href="#tile" transform="translate(.3 17.4) rotate(77) scale(10.5 10.2)" opacity=".13"/>
+      <use href="#tile" transform="translate(-12.2 13.9) rotate(132) scale(7.7 7.3)" opacity=".81"/>
+    </g>
+    <use href="#phase0" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(72 24)">
+    <g id="phase1">
+      <use href="#tile" transform="translate(19.5 2) rotate(2) scale(8.6 7.8)" opacity=".85"/>
+      <use href="#tile" transform="translate(11.1 15.6) rotate(55) scale(7.6 7.7)" opacity=".79"/>
+      <use href="#tile" transform="translate(13.2 -0.4) rotate(-36) scale(6 9.4)" opacity=".19"/>
+      <use href="#tile" transform="translate(12.2 13.8) rotate(47) scale(9.2 8.5)" opacity=".2"/>
+      <use href="#tile" transform="translate(-2.3 18.9) rotate(95) scale(8.2 8)" opacity=".88"/>
+      <use href="#tile" transform="translate(-15.1 12.1) rotate(141) scale(7.8 8)" opacity=".71"/>
+      <use href="#tile" transform="translate(.3 13.4) rotate(57) scale(9.6 8.9)" opacity=".13"/>
+      <use href="#tile" transform="translate(-13 12.4) rotate(139) scale(7.8 7.6)" opacity=".49"/>
+    </g>
+    <use href="#phase1" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(120 24)">
+    <g id="phase2">
+      <use href="#tile" transform="translate(18.6 4.8) rotate(16) scale(8.4 9)" opacity=".78"/>
+      <use href="#tile" transform="translate(9.2 16.6) rotate(62) scale(8.4 8.5)" opacity=".87"/>
+      <use href="#tile" transform="translate(17.5 1.6) rotate(22) scale(9.4 12.2)" opacity=".42"/>
+      <use href="#tile" transform="translate(5.1 6.5) rotate(22) scale(10.3 11.9)" opacity=".12"/>
+      <use href="#tile" transform="translate(-5.4 18.4) rotate(105) scale(8.1 8.3)" opacity=".92"/>
+      <use href="#tile" transform="translate(-16.5 9.5) rotate(153) scale(8.2 8)" opacity=".95"/>
+      <use href="#tile" transform="translate(-1.7 17.6) rotate(93) scale(9.2 11.5)" opacity=".23"/>
+      <use href="#tile" transform="translate(-8.6 6.3) rotate(100) scale(8.8 13)" opacity=".18"/>
+    </g>
+    <use href="#phase2" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(168 24)">
+    <g id="phase3">
+      <use href="#tile" transform="translate(17.3 6.7) rotate(21) scale(8.7 10)" opacity=".84"/>
+      <use href="#tile" transform="translate(6.3 17.2) rotate(68) scale(9.3 8.5)" opacity=".86"/>
+      <use href="#tile" transform="translate(19.8 1.7) rotate(-8) scale(6.9 4.1)" opacity=".51"/>
+      <use href="#tile" transform="translate(9.2 6.7) rotate(17) scale(7.6 6)" opacity=".44"/>
+      <use href="#tile" transform="translate(-7.8 16.8) rotate(113) scale(8.4 9)" opacity=".88"/>
+      <use href="#tile" transform="translate(-17.4 6.2) rotate(160) scale(9.3 9)" opacity=".92"/>
+      <use href="#tile" transform="translate(-1.8 19.2) rotate(118) scale(7.2 4.2)" opacity=".27"/>
+      <use href="#tile" transform="translate(-6 7.6) rotate(136) scale(7.3 7.1)" opacity=".45"/>
+    </g>
+    <use href="#phase3" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(216 24)">
+    <g id="phase4">
+      <use href="#tile" transform="translate(15.5 8.9) rotate(50) scale(9 10.1)" opacity=".71"/>
+      <use href="#tile" transform="translate(3.2 17.8) rotate(81) scale(9 8.2)" opacity=".81"/>
+      <use href="#tile" transform="translate(15.6 3.3) rotate(-28) scale(13 13)" opacity=".28"/>
+      <use href="#tile" transform="translate(6.5 12.5) rotate(33) scale(8.4 13)" opacity=".46"/>
+      <use href="#tile" transform="translate(-9.9 14.6) rotate(124) scale(8 9.1)" opacity=".77"/>
+      <use href="#tile" transform="translate(-18.7 2.7) rotate(176) scale(9.5 10.5)" opacity=".79"/>
+      <use href="#tile" transform="translate(-5.6 14.1) rotate(102) scale(13 11.5)" opacity=".31"/>
+      <use href="#tile" transform="translate(-11.1 8.4) rotate(122) scale(10.8 13)" opacity=".3"/>
+    </g>
+    <use href="#phase4" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(264 24)">
+    <g id="phase5">
+      <use href="#tile" transform="translate(15.2 11.1) rotate(49) scale(8.1 13)" opacity=".38"/>
+      <use href="#tile" transform="translate(.7 17.5) rotate(79) scale(11.2 6.6)" opacity=".84"/>
+      <use href="#tile" transform="translate(15.2 -2) rotate(-7) scale(12.3 13)" opacity=".3"/>
+      <use href="#tile" transform="translate(12 10.2) rotate(55) scale(7.4 12.4)" opacity=".72"/>
+      <use href="#tile" transform="translate(-12.2 13) rotate(123) scale(7.2 13)" opacity=".64"/>
+      <use href="#tile" transform="translate(-18.2 1) rotate(178) scale(11.4 6.9)" opacity=".83"/>
+      <use href="#tile" transform="translate(1.3 14.3) rotate(86) scale(8.6 13)" opacity=".58"/>
+      <use href="#tile" transform="translate(-10.7 10.7) rotate(117) scale(7 9)" opacity=".82"/>
+    </g>
+    <use href="#phase5" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(312 24)">
+    <g id="phase6">
+      <use href="#tile" transform="translate(10.3 13.5) rotate(21) scale(8.6 13)" opacity=".49"/>
+      <use href="#tile" transform="translate(-0.6 17.1) rotate(93) scale(12.2 6.1)" opacity=".83"/>
+      <use href="#tile" transform="translate(14.3 6.9) rotate(-5) scale(8.9 13)" opacity=".57"/>
+      <use href="#tile" transform="translate(8.2 13.8) rotate(112) scale(9.1 5.4)" opacity=".67"/>
+      <use href="#tile" transform="translate(-14.1 11.3) rotate(120) scale(7.1 13)" opacity=".61"/>
+      <use href="#tile" transform="translate(-18.8 -0.7) rotate(179) scale(10.2 6.2)" opacity=".89"/>
+      <use href="#tile" transform="translate(-1.4 14.1) rotate(94) scale(7 13)" opacity=".71"/>
+      <use href="#tile" transform="translate(-12.2 9.1) rotate(202) scale(8.8 6.6)" opacity=".85"/>
+    </g>
+    <use href="#phase6" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(360 24)">
+    <g id="phase7">
+      <use href="#tile" transform="translate(9.6 15.1) rotate(48) scale(8.5 13)" opacity=".56"/>
+      <use href="#tile" transform="translate(-3.2 17.2) rotate(113) scale(10.1 9.3)" opacity=".69"/>
+      <use href="#tile" transform="translate(18 -6.5) rotate(38) scale(9.1 11.8)" opacity=".27"/>
+      <use href="#tile" transform="translate(10.8 9.5) rotate(47) scale(9.9 9)" opacity=".53"/>
+      <use href="#tile" transform="translate(-15.4 8.5) rotate(137) scale(7.5 9.3)" opacity=".84"/>
+      <use href="#tile" transform="translate(-18.6 -3.2) rotate(177) scale(10.2 6.9)" opacity=".83"/>
+      <use href="#tile" transform="translate(1.2 14.9) rotate(116) scale(10 13)" opacity=".35"/>
+      <use href="#tile" transform="translate(-9.2 9.6) rotate(129) scale(8.6 10)" opacity=".53"/>
+    </g>
+    <use href="#phase7" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(408 24)">
+    <g id="phase8">
+      <use href="#tile" transform="translate(8.5 16) rotate(63) scale(8.2 9.2)" opacity=".79"/>
+      <use href="#tile" transform="translate(-6.3 17.3) rotate(106) scale(8.5 9.8)" opacity=".63"/>
+      <use href="#tile" transform="translate(19.8 -3.6) rotate(-2) scale(7.7 13)" opacity=".3"/>
+      <use href="#tile" transform="translate(7.7 8.9) rotate(66) scale(7.3 9)" opacity=".44"/>
+      <use href="#tile" transform="translate(-16.3 6.9) rotate(159) scale(8.4 9.5)" opacity=".82"/>
+      <use href="#tile" transform="translate(-18.1 -5.5) rotate(191) scale(9.4 8.5)" opacity=".77"/>
+      <use href="#tile" transform="translate(-0.2 17.4) rotate(111) scale(6.9 13)" opacity=".43"/>
+      <use href="#tile" transform="translate(-7 7.5) rotate(128) scale(7.3 9.3)" opacity=".5"/>
+    </g>
+    <use href="#phase8" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(456 24)">
+    <g id="phase9">
+      <use href="#tile" transform="translate(6 17.5) rotate(70) scale(8.4 8.3)" opacity=".89"/>
+      <use href="#tile" transform="translate(-8.4 16.6) rotate(120) scale(8.1 8.3)" opacity=".77"/>
+      <use href="#tile" transform="translate(18.2 .5) rotate(30) scale(8.5 11.6)" opacity=".44"/>
+      <use href="#tile" transform="translate(4.5 8.6) rotate(101) scale(11.3 8.8)" opacity=".18"/>
+      <use href="#tile" transform="translate(-18.1 5.5) rotate(156) scale(8.2 7.9)" opacity=".89"/>
+      <use href="#tile" transform="translate(-16.8 -8.8) rotate(208) scale(8.8 7.5)" opacity=".75"/>
+      <use href="#tile" transform="translate(-2.4 17.3) rotate(119) scale(7.4 13)" opacity=".37"/>
+      <use href="#tile" transform="translate(-8.7 5.2) rotate(181) scale(12.3 5.7)" opacity=".36"/>
+    </g>
+    <use href="#phase9" transform="rotate(180)"/>
+  </g>
+  <g transform="translate(504 24)">
+    <g id="phase10">
+      <use href="#tile" transform="translate(3.5 18.7) rotate(79) scale(7.9 8.1)" opacity=".93"/>
+      <use href="#tile" transform="translate(-10.8 16) rotate(129) scale(7.9 6.8)" opacity=".8"/>
+      <use href="#tile" transform="translate(16.1 -0.9) rotate(-2) scale(13 9.2)" opacity=".2"/>
+      <use href="#tile" transform="translate(14.3 10.5) rotate(36) scale(7.2 9.8)" opacity=".28"/>
+      <use href="#tile" transform="translate(-18.8 3.1) rotate(173) scale(8.8 8.1)" opacity=".87"/>
+      <use href="#tile" transform="translate(-15.7 -11.5) rotate(219) scale(7.7 7.2)" opacity=".7"/>
+      <use href="#tile" transform="translate(-0 16) rotate(94) scale(9.7 7.6)" opacity=".22"/>
+      <use href="#tile" transform="translate(-10.3 14.9) rotate(122) scale(8.4 10.9)" opacity=".4"/>
+    </g>
+    <use href="#phase10" transform="rotate(180)"/>
+  </g>
+</svg>

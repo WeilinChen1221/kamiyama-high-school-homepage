@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1" height="2646" viewBox="0 0 1 2646" preserveAspectRatio="none">
+  <linearGradient id="wash" gradientUnits="userSpaceOnUse" x1="0" y1="950" x2="0" y2="1100">
+    <stop offset="3.333%" stop-color="#9c8ec8" stop-opacity=".2784"/>
+    <stop offset="67.333%" stop-color="#8692bb" stop-opacity=".3373"/>
+    <stop offset="86.667%" stop-color="#977fbf" stop-opacity=".2118"/>
+    <stop offset="86.8%" stop-color="#62007a" stop-opacity=".0588"/>
+  </linearGradient>
+  <rect width="1" height="2646" fill="url(#wash)"/>
+</svg>

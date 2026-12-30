@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 49">
+  <style>
+    #detail, #wide { display: none; }
+    #detail:target, #wide:target { display: inline; }
+    #detail:target ~ #campus, #wide:target ~ #campus { display: none; }
+    #campus:target { fill: #343027; color: #d2d0ce; }
+  </style>
+  <!-- At this scale the rim picks up the colour of the card. Draw
+       the sharp inner corners separately from the rounded outline.
+       The magnified diagonal advances in small, uneven steps. -->
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#100d03"/>
+      <stop offset="1" stop-color="#10020d"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#ced0d0"/>
+      <stop offset="1" stop-color="#cac7cc"/>
+    </linearGradient>
+  </defs>
+  <g id="detail">
+    <path fill="url(#rim)" opacity=".807"
+      d="M0.33 4.16Q-0.28 1.66 1.46 1.23Q2.48 0.24 4.79 2.14L6.63 3.52 16.65 10.71 18.51 12.01 24.62 16.29
+         26.66 17.9 32.75 22.03Q34.34 22.96 33.92 24.64Q34.13 25.34 31.68 26.31L29.22 26.72 24.41 27.84
+         21.86 27.92 23.48 30.32 29.75 39.78 31.32 42.01Q32.25 43.02 31.83 44.17Q31.9 45.3 30.44
+         45.78L26.81 48.34Q25.68 49.18 24.84 48.88Q23.77 48.9 23.3 47.47L21.8 45.06 19.09 40.31
+         17.49 37.81 14.78 32.97 13.3 35.16 11.97 37.16 8.97 41.24Q7.59 42.91 6.42 42.22Q5.16 41.86 5.1
+         40.01L4.66 37.48 4.35 34.73 4.16 32.16 3.4 27.29 3.18 24.59 2.4 19.58 1.88 14.56 1.37 11.87
+         0.79 6.89Z"/>
+    <path fill="url(#face)"
+      d="M2.11 3.01 4.45 4.42 8.71 7.35 12.93 10.31 21.37 16.35 25.8 19.47 32.04 24.13 28.94 24.7 22.24
+         26.5 19.13 27.16 20.92 29.79 22.68 32.57 24.57 35.42 29.98 43.7 25.26 46.98 18.37 35.52
+         16.58 32.66 14.94 29.81 13.13 32.39 9.07 37.62 7.17 40.34 6.31 34.9 6.07 32.27 5.59 29.6 5.2
+         26.89 5.01 24.29 4.22 19.05 4 16.32 3.21 10.98 3.05 8.36 2.74 5.65Z"/>
+  </g>
+  <!-- On the smaller arrows the rim flares out at the foot. -->
+  <g id="wide">
+    <path fill="#434449" d="M0.78 3.84Q0.44 -0.43 4.46 1.85L32.81 22.02Q36.08 25.17 32.41 26.4L22.6 28.47 31.71 42.17
+      Q33.28 44.58 30.63 46.04L26.84 48.67Q24.42 49.73 23.46 47.6L15.1 33.44 9.47 41.52Q6.13 44.29 5.4 40.06Z"/>
+    <path fill="#d6d4d4" d="M2.74 3.23 32.07 24.09 19.29 27.24 30.1 43.81 25.54 46.85 15.3 29.73 7.48 40.2Z"/>
+  </g>
+  <g id="campus" fill="#3c3b40" color="#d5d3d5">
+    <path d="M0.48 3.33Q0.53 -0.34 3.84 1.46L32.59 22.02Q35.89 24.41 32.29 26.07L22.33 28.35 31.32 41.96
+      Q32.91 44.76 30.14 45.93L26.29 48.61Q23.91 49.56 23.09 47.21L14.82 33.23 9.05 41.38Q5.97 44.1 5.1 39.75Z"/>
+    <path fill="currentColor" d="M2.51 3.06 31.78 23.91 18.99 27.03 29.8 43.53 25.3 46.75 15.03 29.55 7.22 40.1Z"/>
+  </g>
+</svg>

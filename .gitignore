@@ -1,0 +1,7 @@
+node_modules/
+reference/
+test-results/
+playwright-report/
+.DS_Store
+*.m2ts
+__pycache__/

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 1881 1000 996">
+  <defs>
+    <filter id="soft" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4.1"/>
+    </filter>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="2090" y2="2400">
+      <stop stop-color="#59657a"/>
+      <stop offset="1" stop-color="#5e7297"/>
+    </linearGradient>
+    <linearGradient id="tint" href="#rim">
+      <stop stop-color="#bca25e"/>
+      <stop offset="1" stop-color="#be984f"/>
+    </linearGradient>
+  </defs>
+  <!-- The leading edge shows in the narrow gap left of the log.
+       The turn on the right is hidden behind the list of dates. -->
+  <path filter="url(#soft)" stroke="url(#rim)" stroke-opacity=".24" stroke-width="8"
+        fill="url(#tint)" fill-opacity=".14"
+        d="M0 2645.5Q275 2437 550 2819.8L632.8 2897Q847.9 2572 651 2247
+           C592 2149.6 466 2118.5 360 2059.3Q180 1958.8 0 2011.2Z"/>
+</svg>
